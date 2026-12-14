@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Fanstodo Bootstrapper — Theme Management, Render Loop, Midnight Rollover
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Fanstodo = (global.Fanstodo = global.Fanstodo || {});
+  var U = Fanstodo.Utils;
+  var S = Fanstodo.Store;
+  var R = Fanstodo.Render;
+  var D = Fanstodo.Detail;
+  var I = Fanstodo.Interactions;
+
+  var THEME_KEY = 'fanstodo_theme';
+  var lastKnownToday = U.todayISO();
+
+  function getStoredTheme() {
+    try { return localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { return 'system'; }
+  }
+
+  function getResolvedTheme(pref) {
+    var mode = pref || getStoredTheme();
+    if (mode === 'system') {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    }
+    return mode === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme() {
+    var pref = getStoredTheme();
+    var resolved = getResolvedTheme(pref);
+    document.documentElement.setAttribute('data-theme', resolved);
+
+    var btn = document.getElementById('theme-toggle-btn');
+    if (btn) {
+      btn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;
+      btn.setAttribute('title', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
+      btn.setAttribute('aria-label', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
+    }
+  }
+
+  function setThemePreference(pref) {
+    try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+    applyTheme();
+  }
+
+  function toggleQuickTheme() {
+    var resolved = getResolvedTheme();
+    setThemePreference(resolved === 'dark' ? 'light' : 'dark');
+  }
+
+  function renderAll(meta) {
+    var source = (meta && meta.source) || '';
+
+    // Keep sidebar counts & project progress rings live
+    R.renderSidebar();
+
+    // Avoid re-rendering main view if editing project title/notes or Kanban column title inline
+    var activeEl = document.activeElement;
+    var editingProjectHeader = activeEl && (activeEl.id === 'project-title-edit' || activeEl.id === 'project-notes-edit');
+    var editingKanbanCol = activeEl && activeEl.hasAttribute('data-rename-col');
+    var typingKanbanSearch = source === 'kanban-search' && activeEl && activeEl.id === 'kanban-quick-search-input';
+    var selStart = typingKanbanSearch ? activeEl.selectionStart : null;
+    var selEnd = typingKanbanSearch ? activeEl.selectionEnd : null;
+
+    if (!(source === 'update-project' && editingProjectHeader) && !(source === 'kanban-col-rename' && editingKanbanCol)) {
+      R.renderMainView();
+      if (typingKanbanSearch) {
+        var nextSearch = document.getElementById('kanban-quick-search-input');
+        if (nextSearch) {
+          nextSearch.focus();
+          if (selStart !== null && nextSearch.setSelectionRange) {
+            try { nextSearch.setSelectionRange(selStart, selEnd); } catch (e) {}
+          }
+        }
+      }
+    }
+
+    // Re-render detail panel (preserving focus when user is actively typing inside it)
+    var forceDetail = source === 'select' ||
+      source === 'detail-update' ||
+      source === 'checklist' ||
+      source === 'undo' ||
+      source === 'import' ||
+      source === 'completing-start' ||
+      source === 'cancel-complete' ||
+      source === 'complete-task' ||
+      source === 'restore-task';
+    D.renderDetail(forceDetail);
+  }
+
+  function startPeriodicWatchers() {
+    // Watch for midnight rollover & reminders every 30s
+    setInterval(function () {
+      var nowToday = U.todayISO();
+      if (nowToday !== lastKnownToday) {
+        lastKnownToday = nowToday;
+        renderAll({ source: 'midnight-rollover' });
+      }
+      S.checkReminders();
+    }, 30000);
+
+    // Watch OS theme changes when preference is 'system'
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) {
+        mq.addEventListener('change', applyTheme);
+      }
+    }
+
+    // Re-sync detail backdrop when crossing tablet/desktop breakpoint
+    window.addEventListener('resize', function () {
+      var backdrop = document.getElementById('detail-backdrop');
+      if (!backdrop) return;
+      if (S.getUI().selectedTaskId && window.innerWidth <= 1024) {
+        backdrop.classList.add('visible');
+      } else {
+        backdrop.classList.remove('visible');
+      }
+    });
+  }
+
+  function bootstrap() {
+    S.load();
+    applyTheme();
+
+    var hash = (window.location.hash || '').replace('#', '').toLowerCase();
+    var validHashes = ['dashboard', 'todo'];
+    if (validHashes.indexOf(hash) !== -1) {
+      S.setActiveView(hash);
+    }
+
+    var themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) themeBtn.addEventListener('click', toggleQuickTheme);
+
+    S.subscribe(renderAll);
+    if (Fanstodo.Sheets) Fanstodo.Sheets.init();
+    I.init();
+    renderAll({ source: 'init' });
+    startPeriodicWatchers();
+  }
+
+  Fanstodo.App = {
+    setThemePreference: setThemePreference,
+    toggleQuickTheme: toggleQuickTheme
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
+  }
+})(window);
