@@ -133,7 +133,15 @@
       window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1';
     if (!isHttp) return;
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
 
   function bootstrap() {
