@@ -212,6 +212,16 @@
       '</div>' +
 
       '<div class="detail-field-row">' +
+      '<label for="detail-recurrence-select" class="detail-field-label">Pengulangan (Berulang)</label>' +
+      '<select id="detail-recurrence-select" class="compact-select">' +
+      '<option value="none"' + (!task.recurrence || task.recurrence === 'none' ? ' selected' : '') + '>Tidak berulang</option>' +
+      '<option value="daily"' + (task.recurrence === 'daily' ? ' selected' : '') + '>Harian (Setiap hari)</option>' +
+      '<option value="weekly"' + (task.recurrence === 'weekly' ? ' selected' : '') + '>Mingguan (Setiap minggu)</option>' +
+      '<option value="monthly"' + (task.recurrence === 'monthly' ? ' selected' : '') + '>Bulanan (Setiap bulan)</option>' +
+      '</select>' +
+      '</div>' +
+
+      '<div class="detail-field-row">' +
       '<div class="detail-field-label"><span>Pengingat</span>' +
       (task.reminderAt ? '<button type="button" class="section-add-btn" id="detail-clear-reminder">Hapus</button>' : '') +
       '</div>' +
@@ -241,6 +251,7 @@
     var whenInput = document.getElementById('detail-when-date');
     var deadlineInput = document.getElementById('detail-deadline-date');
     var clearDeadline = document.getElementById('detail-clear-deadline');
+    var recurrenceSelect = document.getElementById('detail-recurrence-select');
     var reminderInput = document.getElementById('detail-reminder-time');
     var clearReminder = document.getElementById('detail-clear-reminder');
     var contextSelect = document.getElementById('detail-context-select');
@@ -399,6 +410,12 @@
     if (clearDeadline) {
       clearDeadline.addEventListener('click', function () {
         S.updateTask(taskId, { deadline: null }, { source: 'detail-update' });
+      });
+    }
+
+    if (recurrenceSelect) {
+      recurrenceSelect.addEventListener('change', function () {
+        S.updateTask(taskId, { recurrence: recurrenceSelect.value || 'none' }, { source: 'detail-update' });
       });
     }
 

@@ -817,6 +817,11 @@
   color: var(--text-secondary);
 }
 
+.task-row.is-overdue {
+  box-shadow: inset 3px 0 0 0 var(--accent-danger);
+  background: linear-gradient(90deg, var(--accent-danger-soft) 0%, transparent 45%);
+}
+
 /* Circular Checkbox (Things 3 Signature) */
 .task-checkbox {
   position: relative;
@@ -2344,6 +2349,174 @@ html[data-theme='dark'] .toast-undo-btn {
   box-shadow: 0 0 0 2px var(--accent-today-soft);
 }
 
+.kanban-card.is-overdue {
+  border-left: 3.5px solid var(--accent-danger);
+}
+
+/* Mobile-Friendly Quick Move Status Bar on Kanban Cards */
+.kanban-card-quickmove {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.kb-move-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--dur-fast) var(--ease-calm);
+}
+
+.kb-move-arrow:hover:not(:disabled) {
+  background: var(--accent-today-soft);
+  border-color: var(--accent-today);
+  color: var(--accent-today);
+}
+
+.kb-move-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.kb-move-select {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.kb-move-select:focus {
+  border-color: var(--accent-today);
+  color: var(--text-primary);
+}
+
+/* App Lock Overlay & Backup Reminder */
+.applock-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.backup-reminder {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.backup-reminder.warn {
+  background: var(--accent-warn-soft);
+  border-color: transparent;
+  color: var(--accent-warn);
+  font-weight: 500;
+}
+
+.app-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg-canvas);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-lock-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 24px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-lock-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--stat-violet-icon);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(124, 96, 234, 0.32);
+  margin-bottom: 4px;
+}
+
+.app-lock-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.app-lock-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.app-lock-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pin-input {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  padding: 11px 14px;
+}
+
+.app-lock-error {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-danger);
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.app-lock-card.shake {
+  animation: lockShake 260ms var(--ease-calm);
+}
+
 .kanban-card.dragging {
   opacity: 0.36;
 }
@@ -2914,6 +3087,20 @@ html[data-theme='dark'] .toast-undo-btn {
   .surface-card {
     padding: 16px;
     border-radius: 18px;
+  }
+
+  .applock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kb-move-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .kb-move-select {
+    height: 34px;
+    font-size: 12.5px;
   }
 
   .view-header {

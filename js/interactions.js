@@ -42,7 +42,7 @@
 
     toastTimer = setTimeout(function () {
       region.innerHTML = '';
-    }, opts.canUndo ? 5500 : 3200);
+    }, opts.canUndo ? 5000 : 3200);
   }
 
   /* ---------------- Mobile Sidebar Drawer ---------------- */
@@ -367,6 +367,56 @@
     if (Fanstodo.Sheets) {
       updateSheetsUI(Fanstodo.Sheets.getStatus(), true);
     }
+    if (Fanstodo.Security) {
+      updateAppLockUI(Fanstodo.Security.getLockStatus());
+      updateBackupReminderUI();
+    }
+  }
+
+  function updateAppLockUI(st) {
+    if (!st) return;
+    var overlay = document.getElementById('app-lock-overlay');
+    if (overlay) {
+      overlay.classList.toggle('hidden', !st.locked);
+      if (st.locked) {
+        var inp = document.getElementById('app-lock-pin-input');
+        var err = document.getElementById('app-lock-error');
+        if (err) err.classList.add('hidden');
+        if (inp) { inp.value = ''; setTimeout(function () { inp.focus(); }, 40); }
+      }
+    }
+
+    var lockHeaderBtn = document.getElementById('lock-now-btn');
+    if (lockHeaderBtn) lockHeaderBtn.classList.toggle('hidden', !st.enabled);
+
+    var dot = document.getElementById('applock-status-dot');
+    var txt = document.getElementById('applock-status-text');
+    var pinLabel = document.getElementById('applock-pin-label');
+    var saveBtn = document.getElementById('applock-save-btn');
+    var lockBtn = document.getElementById('applock-lock-btn');
+    var disBtn = document.getElementById('applock-disable-btn');
+    var idleSel = document.getElementById('applock-idle-select');
+
+    if (dot) dot.className = 'sheets-status-dot ' + (st.enabled ? 'synced' : 'disconnected');
+    if (txt) {
+      txt.textContent = st.enabled
+        ? 'App Lock aktif (SHA-256)' + (st.idleMinutes > 0 ? ' · Auto-lock ' + st.idleMinutes + ' menit.' : ' · Auto-lock nonaktif.')
+        : 'App Lock nonaktif.';
+    }
+    if (pinLabel) pinLabel.textContent = st.enabled ? 'Ganti PIN / Masukkan PIN (4–6 angka)' : 'PIN Baru (4–6 angka)';
+    if (saveBtn) saveBtn.textContent = st.enabled ? 'Ubah PIN' : 'Aktifkan PIN';
+    if (lockBtn) lockBtn.classList.toggle('hidden', !st.enabled);
+    if (disBtn) disBtn.classList.toggle('hidden', !st.enabled);
+    if (idleSel) idleSel.value = String(st.idleMinutes);
+  }
+
+  function updateBackupReminderUI() {
+    if (!Fanstodo.Security) return;
+    var el = document.getElementById('backup-reminder-banner');
+    if (!el) return;
+    var info = Fanstodo.Security.getBackupReminder();
+    el.textContent = info.label;
+    el.classList.toggle('warn', Boolean(info.needsReminder));
   }
 
   function updateSheetsUI(st, populateInputs) {
@@ -421,18 +471,78 @@
     }
   }
 
-  function triggerExportJSON() {
-    var payload = S.buildExportPayload();
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  function downloadJSONFile(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'fanstodo-backup-' + U.todayISO() + '.json';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function triggerExportJSON() {
+    var payload = S.buildExportPayload();
+    var passEl = document.getElementById('backup-password-input');
+    var password = passEl ? passEl.value.trim() : '';
+
+    if (password && Fanstodo.Security) {
+      Fanstodo.Security.encryptBackup(payload, password)
+        .then(function (encryptedObj) {
+          downloadJSONFile(encryptedObj, 'fanstodo-backup-encrypted-' + U.todayISO() + '.json');
+          if (passEl) passEl.value = '';
+          Fanstodo.Security.recordBackup();
+          updateBackupReminderUI();
+          showToast('Backup JSON terenkripsi (AES-GCM) berhasil diunduh.');
+        })
+        .catch(function (err) {
+          showToast(err.message || 'Gagal mengenkripsi backup.');
+        });
+      return;
+    }
+
+    downloadJSONFile(payload, 'fanstodo-backup-' + U.todayISO() + '.json');
+    if (Fanstodo.Security) {
+      Fanstodo.Security.recordBackup();
+      updateBackupReminderUI();
+    }
     showToast('Backup JSON berhasil diunduh.');
+  }
+
+  function renderImportPreview(res) {
+    var preview = document.getElementById('import-preview-box');
+    if (!preview) return;
+    preview.classList.remove('hidden');
+    if (!res.ok) {
+      pendingImportData = null;
+      preview.innerHTML = '<div style="color:var(--accent-danger)">' + U.escapeHTML(res.error) + '</div>';
+      return;
+    }
+    pendingImportData = res.data;
+    preview.innerHTML =
+      '<div><strong>Siap diimpor:</strong> ' +
+      '<span class="tabular-nums">' + res.counts.tasks + ' tugas</span>, ' +
+      '<span class="tabular-nums">' + res.counts.projects + ' project</span>, ' +
+      '<span class="tabular-nums">' + res.counts.areas + ' area</span>, ' +
+      '<span class="tabular-nums">' + res.counts.kanbanLists + ' kolom papan</span>.</div>' +
+      '<div class="import-preview-actions">' +
+      '<button type="button" class="btn-primary" id="import-merge-btn">Gabungkan (Merge)</button>' +
+      '<button type="button" class="btn-danger-ghost" id="import-replace-btn">Timpa Semua Data</button>' +
+      '</div>';
+
+    document.getElementById('import-merge-btn').addEventListener('click', function () {
+      if (!pendingImportData) return;
+      S.applyImport(pendingImportData, 'merge');
+      closeModal('settings-modal');
+    });
+
+    document.getElementById('import-replace-btn').addEventListener('click', function () {
+      if (!pendingImportData) return;
+      S.applyImport(pendingImportData, 'replace');
+      closeModal('settings-modal');
+    });
   }
 
   function handleImportFile(file) {
@@ -440,36 +550,40 @@
     if (!file || !preview) return;
     var reader = new FileReader();
     reader.onload = function () {
-      var res = S.validateImportJSON(String(reader.result || ''));
-      preview.classList.remove('hidden');
-      if (!res.ok) {
+      var rawText = String(reader.result || '');
+      var parsed = null;
+      try { parsed = JSON.parse(rawText); } catch (e) {}
+
+      if (parsed && Fanstodo.Security && Fanstodo.Security.isEncryptedBackup(parsed)) {
         pendingImportData = null;
-        preview.innerHTML = '<div style="color:var(--accent-danger)">' + U.escapeHTML(res.error) + '</div>';
+        preview.classList.remove('hidden');
+        preview.innerHTML =
+          '<div><strong>Berkas backup terenkripsi (AES-GCM).</strong> Masukkan password untuk membuka:</div>' +
+          '<div style="display:flex;gap:8px;align-items:center">' +
+          '<input id="import-decrypt-pass" type="password" class="text-input" placeholder="Password enkripsi..." autocomplete="off" />' +
+          '<button type="button" id="import-decrypt-btn" class="btn-primary">Dekripsi</button>' +
+          '</div>' +
+          '<div id="import-decrypt-err" class="hidden" style="color:var(--accent-danger);font-size:12.5px"></div>';
+
+        var runDecrypt = function () {
+          var pInp = document.getElementById('import-decrypt-pass');
+          var errEl = document.getElementById('import-decrypt-err');
+          Fanstodo.Security.decryptBackup(parsed, pInp ? pInp.value : '')
+            .then(function (plainText) {
+              renderImportPreview(S.validateImportJSON(plainText));
+            })
+            .catch(function (err) {
+              if (errEl) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+            });
+        };
+        document.getElementById('import-decrypt-btn').addEventListener('click', runDecrypt);
+        document.getElementById('import-decrypt-pass').addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); runDecrypt(); }
+        });
         return;
       }
-      pendingImportData = res.data;
-      preview.innerHTML =
-        '<div><strong>Siap diimpor:</strong> ' +
-        '<span class="tabular-nums">' + res.counts.tasks + ' tugas</span>, ' +
-        '<span class="tabular-nums">' + res.counts.projects + ' project</span>, ' +
-        '<span class="tabular-nums">' + res.counts.areas + ' area</span>, ' +
-        '<span class="tabular-nums">' + res.counts.kanbanLists + ' kolom papan</span>.</div>' +
-        '<div class="import-preview-actions">' +
-        '<button type="button" class="btn-primary" id="import-merge-btn">Gabungkan (Merge)</button>' +
-        '<button type="button" class="btn-danger-ghost" id="import-replace-btn">Timpa Semua Data</button>' +
-        '</div>';
 
-      document.getElementById('import-merge-btn').addEventListener('click', function () {
-        if (!pendingImportData) return;
-        S.applyImport(pendingImportData, 'merge');
-        closeModal('settings-modal');
-      });
-
-      document.getElementById('import-replace-btn').addEventListener('click', function () {
-        if (!pendingImportData) return;
-        S.applyImport(pendingImportData, 'replace');
-        closeModal('settings-modal');
-      });
+      renderImportPreview(S.validateImportJSON(rawText));
     };
     reader.readAsText(file);
   }
@@ -830,6 +944,20 @@
       }
 
       if (isTyping || isAnyModalOpen()) return;
+      if (Fanstodo.Security && Fanstodo.Security.getLockStatus().locked) return;
+
+      // '/' -> Quick Search (inline Kanban search if visible, else Quick Find palette)
+      if (e.key === '/') {
+        e.preventDefault();
+        var inlineSearch = document.getElementById('kanban-quick-search-input');
+        if (inlineSearch) {
+          inlineSearch.focus();
+          inlineSearch.select();
+        } else {
+          openQuickFind();
+        }
+        return;
+      }
 
       if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
@@ -1009,6 +1137,22 @@
         var delColBtn = e.target.closest('[data-delete-col]');
         if (delColBtn) { openDeleteColModal(delColBtn.getAttribute('data-delete-col')); return; }
 
+        // Kanban card quick-move arrows & dropdown (mobile-friendly 1-tap column move)
+        var stepBtn = e.target.closest('[data-quick-step-col]');
+        if (stepBtn) {
+          e.stopPropagation();
+          var stepTaskId = stepBtn.getAttribute('data-quick-step-col');
+          var stepTargetCol = stepBtn.getAttribute('data-step-target');
+          if (stepTaskId && stepTargetCol) {
+            S.updateTask(stepTaskId, { kanbanListId: stepTargetCol }, { recordUndo: true, undoLabel: 'Perpindahan kolom dibatalkan' });
+          }
+          return;
+        }
+        if (e.target.closest('[data-quick-move-col]')) {
+          e.stopPropagation();
+          return;
+        }
+
         // 1. Toggle task checkbox (List row OR Kanban card)
         var checkBtn = e.target.closest('[data-toggle-task]');
         if (checkBtn) {
@@ -1081,6 +1225,18 @@
         var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id]');
         if (cardOrRow) {
           S.selectTask(cardOrRow.getAttribute('data-task-id'));
+        }
+      });
+
+      main.addEventListener('change', function (e) {
+        var moveSel = e.target.closest('[data-quick-move-col]');
+        if (moveSel) {
+          e.stopPropagation();
+          var tid = moveSel.getAttribute('data-quick-move-col');
+          var newColId = moveSel.value;
+          if (tid && newColId) {
+            S.updateTask(tid, { kanbanListId: newColId }, { recordUndo: true, undoLabel: 'Perpindahan kolom dibatalkan' });
+          }
         }
       });
 
@@ -1343,7 +1499,100 @@
 
     var exportCsvBtn = document.getElementById('export-csv-btn');
     if (exportCsvBtn && Fanstodo.Sheets) {
-      exportCsvBtn.addEventListener('click', function () { Fanstodo.Sheets.exportCSV(); });
+      exportCsvBtn.addEventListener('click', function () {
+        Fanstodo.Sheets.exportCSV();
+        if (Fanstodo.Security) {
+          Fanstodo.Security.recordBackup();
+          updateBackupReminderUI();
+        }
+      });
+    }
+
+    // App Lock (PIN 4-6 Digit · SHA-256) wiring
+    if (Fanstodo.Security) {
+      Fanstodo.Security.onLockChange(updateAppLockUI);
+      updateAppLockUI(Fanstodo.Security.getLockStatus());
+      updateBackupReminderUI();
+
+      var lockNowTopBtn = document.getElementById('lock-now-btn');
+      if (lockNowTopBtn) lockNowTopBtn.addEventListener('click', function () { Fanstodo.Security.lockNow(); });
+
+      var lockNowModalBtn = document.getElementById('applock-lock-btn');
+      if (lockNowModalBtn) {
+        lockNowModalBtn.addEventListener('click', function () {
+          closeModal('settings-modal');
+          Fanstodo.Security.lockNow();
+        });
+      }
+
+      var idleSel = document.getElementById('applock-idle-select');
+      if (idleSel) {
+        idleSel.addEventListener('change', function () {
+          Fanstodo.Security.setIdleMinutes(parseInt(idleSel.value, 10));
+          showToast('Durasi auto-lock diperbarui.');
+        });
+      }
+
+      var appLockSettingsForm = document.getElementById('applock-form');
+      if (appLockSettingsForm) {
+        appLockSettingsForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pinEl = document.getElementById('applock-pin-input');
+          var idleEl = document.getElementById('applock-idle-select');
+          var pin = pinEl ? pinEl.value.trim() : '';
+          var mins = idleEl ? parseInt(idleEl.value, 10) : 5;
+          Fanstodo.Security.setPin(pin, mins)
+            .then(function () {
+              if (pinEl) pinEl.value = '';
+              showToast('App Lock PIN berhasil disimpan (SHA-256).');
+            })
+            .catch(function (err) {
+              showToast(err.message || 'PIN harus 4–6 angka.');
+            });
+        });
+      }
+
+      var disablePinBtn = document.getElementById('applock-disable-btn');
+      if (disablePinBtn) {
+        disablePinBtn.addEventListener('click', function () {
+          var pinEl = document.getElementById('applock-pin-input');
+          var pin = pinEl ? pinEl.value.trim() : '';
+          if (!pin) {
+            showToast('Masukkan PIN saat ini di kolom PIN untuk menonaktifkan.');
+            if (pinEl) pinEl.focus();
+            return;
+          }
+          Fanstodo.Security.disableLock(pin)
+            .then(function () {
+              if (pinEl) pinEl.value = '';
+              showToast('App Lock dinonaktifkan.');
+            })
+            .catch(function (err) {
+              showToast(err.message || 'PIN tidak cocok.');
+            });
+        });
+      }
+
+      var unlockForm = document.getElementById('app-lock-form');
+      if (unlockForm) {
+        unlockForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pinInput = document.getElementById('app-lock-pin-input');
+          var errEl = document.getElementById('app-lock-error');
+          var card = document.querySelector('.app-lock-card');
+          Fanstodo.Security.verifyPin(pinInput ? pinInput.value : '').then(function (ok) {
+            if (!ok) {
+              if (errEl) errEl.classList.remove('hidden');
+              if (card) {
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+              }
+              if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+            }
+          });
+        });
+      }
     }
 
     var exportBtn = document.getElementById('export-json-btn');

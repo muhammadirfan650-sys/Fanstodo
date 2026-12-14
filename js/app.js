@@ -122,6 +122,15 @@
     });
   }
 
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    var isHttp = window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!isHttp) return;
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+
   function bootstrap() {
     S.load();
     applyTheme();
@@ -138,8 +147,10 @@
     S.subscribe(renderAll);
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
+    if (Fanstodo.Security) Fanstodo.Security.init();
     renderAll({ source: 'init' });
     startPeriodicWatchers();
+    registerServiceWorker();
   }
 
   Fanstodo.App = {

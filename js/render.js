@@ -172,6 +172,10 @@
       metaItems.push('<span class="meta-chip" title="Pengingat">' + U.ICONS.bell + ' ' + U.escapeHTML(task.reminderAt) + '</span>');
     }
 
+    if (task.recurrence && task.recurrence !== 'none' && !isCompleted) {
+      metaItems.push('<span class="meta-chip" title="Tugas berulang">' + U.ICONS.repeat + ' ' + U.escapeHTML(U.getRecurrenceLabel(task.recurrence)) + '</span>');
+    }
+
     if (!opts.hideContext) {
       if (project) {
         metaItems.push(
@@ -198,7 +202,9 @@
       metaItems.push('<span class="meta-chip">Selesai ' + U.escapeHTML(U.formatCompletedTimestamp(task.completedAt)) + '</span>');
     }
 
+    var isOverdue = !isCompleted && Boolean(deadlineInfo && deadlineInfo.status === 'overdue');
     var draggableAttr = opts.draggable ? ' draggable="true"' : '';
+    var safeId = U.escapeHTML(task.id);
 
     return (
       '<div class="task-row' +
@@ -206,12 +212,13 @@
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleting ? ' completing' : '') +
       (isCompleted ? ' completed-row' : '') +
-      '" data-task-id="' + task.id + '"' + draggableAttr + '>' +
+      (isOverdue ? ' is-overdue' : '') +
+      '" data-task-id="' + safeId + '"' + draggableAttr + '>' +
       (opts.draggable ? '<span class="drag-handle" aria-hidden="true">' + U.ICONS.grip + '</span>' : '') +
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" data-toggle-task="' + task.id + '" aria-label="' +
+      '" data-toggle-task="' + safeId + '" aria-label="' +
       (isCompleted ? 'Batalkan selesai ' : 'Tandai selesai ') + U.escapeHTML(task.title) + '">' +
       U.ICONS.check +
       '</button>' +
@@ -275,25 +282,52 @@
       meta.push('<span class="kb-pill" title="Memiliki catatan">' + U.ICONS.note + '</span>');
     }
 
+    if (task.recurrence && task.recurrence !== 'none' && !isCompleted) {
+      meta.push('<span class="kb-pill" title="Tugas berulang">' + U.ICONS.repeat + ' ' + U.escapeHTML(U.getRecurrenceLabel(task.recurrence)) + '</span>');
+    }
+
+    var isOverdue = !isCompleted && Boolean(due && due.status === 'overdue');
+    var safeId = U.escapeHTML(task.id);
+    var cols = S.getState().kanbanLists;
+    var curColIdx = cols.findIndex(function (c) { return c.id === task.kanbanListId; });
+    var prevCol = curColIdx > 0 ? cols[curColIdx - 1] : null;
+    var nextCol = (curColIdx >= 0 && curColIdx < cols.length - 1) ? cols[curColIdx + 1] : null;
+
+    var quickMoveHTML = cols.length > 1
+      ? '<div class="kanban-card-quickmove">' +
+        '<button type="button" class="kb-move-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (prevCol ? U.escapeHTML(prevCol.id) : '') + '"' +
+        (!prevCol ? ' disabled' : '') + ' title="Pindah ke kolom sebelumnya" aria-label="Pindah ke kolom sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+        '<select class="kb-move-select" data-quick-move-col="' + safeId + '" aria-label="Pindah status kolom">' +
+        cols.map(function (c) {
+          return '<option value="' + U.escapeHTML(c.id) + '"' + (c.id === task.kanbanListId ? ' selected' : '') + '>' + U.escapeHTML(c.title) + '</option>';
+        }).join('') +
+        '</select>' +
+        '<button type="button" class="kb-move-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (nextCol ? U.escapeHTML(nextCol.id) : '') + '"' +
+        (!nextCol ? ' disabled' : '') + ' title="Pindah ke kolom berikutnya" aria-label="Pindah ke kolom berikutnya">' + U.ICONS.chevronRight + '</button>' +
+        '</div>'
+      : '';
+
     return (
       '<article class="kanban-card' +
       (isSelected ? ' selected' : '') +
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleted ? ' completed-card' : '') +
       (isCompleting ? ' completing' : '') +
-      '" draggable="true" data-task-id="' + task.id + '" data-col-id="' + U.escapeHTML(task.kanbanListId) + '">' +
+      (isOverdue ? ' is-overdue' : '') +
+      '" draggable="true" data-task-id="' + safeId + '" data-col-id="' + U.escapeHTML(task.kanbanListId) + '">' +
       labelsHTML +
       '<div class="kanban-card-top">' +
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + task.id + '" aria-label="Tandai selesai">' +
+      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
       U.ICONS.check +
       '</button>' +
       '<span class="kanban-card-title">' + U.escapeHTML(task.title) + '</span>' +
       '</div>' +
       progressBar +
       (meta.length ? '<div class="kanban-card-meta">' + meta.join('') + '</div>' : '') +
+      quickMoveHTML +
       '</article>'
     );
   }

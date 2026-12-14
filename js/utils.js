@@ -45,6 +45,41 @@
     return LEGACY_LABELS[id] || null;
   }
 
+  var RECURRENCE_LABELS = {
+    none: 'Tidak berulang',
+    daily: 'Harian',
+    weekly: 'Mingguan',
+    monthly: 'Bulanan'
+  };
+
+  function getRecurrenceLabel(key) {
+    return RECURRENCE_LABELS[key] || '';
+  }
+
+  function sanitizeId(raw, prefix) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    return s || generateId(prefix || 'id');
+  }
+
+  function addMonthsISO(iso, deltaMonths) {
+    var base = parseISODate(iso) || new Date();
+    var targetYear = base.getFullYear();
+    var targetMonth = base.getMonth() + deltaMonths;
+    var origDay = base.getDate();
+    var firstOfTarget = new Date(targetYear, targetMonth, 1);
+    var daysInTargetMonth = new Date(firstOfTarget.getFullYear(), firstOfTarget.getMonth() + 1, 0).getDate();
+    var clampedDay = Math.min(origDay, daysInTargetMonth);
+    return toISODate(new Date(firstOfTarget.getFullYear(), firstOfTarget.getMonth(), clampedDay));
+  }
+
+  function nextRecurrenceDate(iso, recurrence) {
+    var base = iso || todayISO();
+    if (recurrence === 'daily') return addDaysISO(base, 1);
+    if (recurrence === 'weekly') return addDaysISO(base, 7);
+    if (recurrence === 'monthly') return addMonthsISO(base, 1);
+    return null;
+  }
+
   function pad2(n) {
     return n < 10 ? '0' + n : String(n);
   }
@@ -251,6 +286,8 @@
     grip: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
     sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    repeat: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+    lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     arrowRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
   };
 
@@ -262,6 +299,11 @@
     SWATCH_COLORS: SWATCH_COLORS,
     LABELS: LABELS,
     getLabel: getLabel,
+    RECURRENCE_LABELS: RECURRENCE_LABELS,
+    getRecurrenceLabel: getRecurrenceLabel,
+    sanitizeId: sanitizeId,
+    addMonthsISO: addMonthsISO,
+    nextRecurrenceDate: nextRecurrenceDate,
     ICONS: ICONS,
     toISODate: toISODate,
     parseISODate: parseISODate,

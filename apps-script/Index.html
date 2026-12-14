@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#7c60ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Fanstodo — Manajemen Tugas Minimalis</title>
+
+
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1670,6 +1676,11 @@ button {
   color: var(--text-secondary);
 }
 
+.task-row.is-overdue {
+  box-shadow: inset 3px 0 0 0 var(--accent-danger);
+  background: linear-gradient(90deg, var(--accent-danger-soft) 0%, transparent 45%);
+}
+
 /* Circular Checkbox (Things 3 Signature) */
 .task-checkbox {
   position: relative;
@@ -3197,6 +3208,174 @@ html[data-theme='dark'] .toast-undo-btn {
   box-shadow: 0 0 0 2px var(--accent-today-soft);
 }
 
+.kanban-card.is-overdue {
+  border-left: 3.5px solid var(--accent-danger);
+}
+
+/* Mobile-Friendly Quick Move Status Bar on Kanban Cards */
+.kanban-card-quickmove {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.kb-move-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--dur-fast) var(--ease-calm);
+}
+
+.kb-move-arrow:hover:not(:disabled) {
+  background: var(--accent-today-soft);
+  border-color: var(--accent-today);
+  color: var(--accent-today);
+}
+
+.kb-move-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.kb-move-select {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.kb-move-select:focus {
+  border-color: var(--accent-today);
+  color: var(--text-primary);
+}
+
+/* App Lock Overlay & Backup Reminder */
+.applock-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.backup-reminder {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.backup-reminder.warn {
+  background: var(--accent-warn-soft);
+  border-color: transparent;
+  color: var(--accent-warn);
+  font-weight: 500;
+}
+
+.app-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg-canvas);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-lock-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 24px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-lock-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--stat-violet-icon);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(124, 96, 234, 0.32);
+  margin-bottom: 4px;
+}
+
+.app-lock-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.app-lock-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.app-lock-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pin-input {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  padding: 11px 14px;
+}
+
+.app-lock-error {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-danger);
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.app-lock-card.shake {
+  animation: lockShake 260ms var(--ease-calm);
+}
+
 .kanban-card.dragging {
   opacity: 0.36;
 }
@@ -3769,6 +3948,20 @@ html[data-theme='dark'] .toast-undo-btn {
     border-radius: 18px;
   }
 
+  .applock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kb-move-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .kb-move-select {
+    height: 34px;
+    font-size: 12.5px;
+  }
+
   .view-header {
     margin-bottom: 12px;
     flex-wrap: wrap;
@@ -3880,6 +4073,9 @@ html[data-theme='dark'] .toast-undo-btn {
             <span>Proyek / Area</span>
           </button>
           <div class="sidebar-footer-actions">
+            <button id="lock-now-btn" class="icon-btn hidden" type="button" title="Kunci aplikasi sekarang" aria-label="Kunci aplikasi">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
             <button id="theme-toggle-btn" class="icon-btn" type="button" title="Ganti tema (Terang / Gelap)" aria-label="Ganti tema">
               <!-- Icon injected dynamically -->
             </button>
@@ -4108,8 +4304,45 @@ html[data-theme='dark'] .toast-undo-btn {
       <div class="hairline"></div>
 
       <div class="settings-section">
-        <div class="settings-heading">Backup &amp; Portabilitas (JSON &amp; CSV)</div>
-        <p class="settings-desc">Selain sinkronisasi Google Sheets, seluruh data tetap tersimpan di peramban dan dapat diekspor ke CSV (Excel/Sheets) atau JSON.</p>
+        <div class="settings-heading">App Lock (PIN 4–6 Digit · SHA-256)</div>
+        <div id="applock-status-banner" class="sheets-status-banner">
+          <span class="sheets-status-dot" id="applock-status-dot"></span>
+          <span id="applock-status-text">App Lock nonaktif.</span>
+        </div>
+        <form id="applock-form" class="sheets-form">
+          <div class="applock-grid">
+            <div class="form-field">
+              <label for="applock-pin-input" class="form-label" id="applock-pin-label">PIN Baru (4–6 angka)</label>
+              <input id="applock-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" class="text-input tabular-nums" placeholder="mis. 1234" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="applock-idle-select" class="form-label">Auto-Lock saat Idle</label>
+              <select id="applock-idle-select" class="text-input">
+                <option value="0">Nonaktif</option>
+                <option value="1">1 menit</option>
+                <option value="5" selected>5 menit</option>
+                <option value="15">15 menit</option>
+                <option value="30">30 menit</option>
+              </select>
+            </div>
+          </div>
+          <div class="backup-actions">
+            <button type="submit" id="applock-save-btn" class="btn-primary">Aktifkan PIN</button>
+            <button type="button" id="applock-lock-btn" class="btn-secondary hidden">Kunci Sekarang</button>
+            <button type="button" id="applock-disable-btn" class="btn-danger-ghost hidden">Nonaktifkan PIN</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hairline"></div>
+
+      <div class="settings-section">
+        <div class="settings-heading">Backup &amp; Portabilitas (JSON Terenkripsi &amp; CSV)</div>
+        <div id="backup-reminder-banner" class="backup-reminder">Belum pernah ekspor backup lokal.</div>
+        <div class="form-field">
+          <label for="backup-password-input" class="form-label">Password Enkripsi JSON (opsional · AES-GCM Web Crypto)</label>
+          <input id="backup-password-input" type="password" class="text-input" placeholder="Kosongkan untuk JSON biasa, atau isi min. 4 karakter" autocomplete="new-password" />
+        </div>
 
         <div class="backup-actions">
           <button type="button" id="export-csv-btn" class="btn-secondary">
@@ -4137,7 +4370,7 @@ html[data-theme='dark'] .toast-undo-btn {
         <div class="settings-heading">Pintasan Keyboard</div>
         <div class="shortcut-grid">
           <div class="shortcut-item"><span>Tambah tugas cepat</span><kbd>N</kbd></div>
-          <div class="shortcut-item"><span>Pencarian cepat</span><kbd>Ctrl K</kbd></div>
+          <div class="shortcut-item"><span>Pencarian cepat</span><kbd>/ atau Ctrl K</kbd></div>
           <div class="shortcut-item"><span>Navigasi daftar</span><kbd>↑ / ↓</kbd></div>
           <div class="shortcut-item"><span>Buka detail tugas</span><kbd>Enter</kbd></div>
           <div class="shortcut-item"><span>Selesaikan tugas</span><kbd>Space</kbd></div>
@@ -4146,6 +4379,22 @@ html[data-theme='dark'] .toast-undo-btn {
           <div class="shortcut-item"><span>Tutup panel / modal</span><kbd>Esc</kbd></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- App Lock Screen Overlay (PIN 4-6 Digit) -->
+  <div id="app-lock-overlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="Kunci Aplikasi Fanstodo">
+    <div class="app-lock-card">
+      <div class="app-lock-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 class="app-lock-title">Fanstodo Terkunci</h2>
+      <p class="app-lock-desc">Masukkan PIN 4–6 digit Anda untuk melanjutkan.</p>
+      <form id="app-lock-form" class="app-lock-form">
+        <input id="app-lock-pin-input" type="password" inputmode="numeric" maxlength="6" class="text-input pin-input tabular-nums" placeholder="••••" autocomplete="off" required />
+        <div id="app-lock-error" class="app-lock-error hidden">PIN salah. Silakan coba lagi.</div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px 16px">Buka Kunci</button>
+      </form>
     </div>
   </div>
 
@@ -4199,6 +4448,41 @@ html[data-theme='dark'] .toast-undo-btn {
       if (LABELS[i].id === id) return LABELS[i];
     }
     return LEGACY_LABELS[id] || null;
+  }
+
+  var RECURRENCE_LABELS = {
+    none: 'Tidak berulang',
+    daily: 'Harian',
+    weekly: 'Mingguan',
+    monthly: 'Bulanan'
+  };
+
+  function getRecurrenceLabel(key) {
+    return RECURRENCE_LABELS[key] || '';
+  }
+
+  function sanitizeId(raw, prefix) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    return s || generateId(prefix || 'id');
+  }
+
+  function addMonthsISO(iso, deltaMonths) {
+    var base = parseISODate(iso) || new Date();
+    var targetYear = base.getFullYear();
+    var targetMonth = base.getMonth() + deltaMonths;
+    var origDay = base.getDate();
+    var firstOfTarget = new Date(targetYear, targetMonth, 1);
+    var daysInTargetMonth = new Date(firstOfTarget.getFullYear(), firstOfTarget.getMonth() + 1, 0).getDate();
+    var clampedDay = Math.min(origDay, daysInTargetMonth);
+    return toISODate(new Date(firstOfTarget.getFullYear(), firstOfTarget.getMonth(), clampedDay));
+  }
+
+  function nextRecurrenceDate(iso, recurrence) {
+    var base = iso || todayISO();
+    if (recurrence === 'daily') return addDaysISO(base, 1);
+    if (recurrence === 'weekly') return addDaysISO(base, 7);
+    if (recurrence === 'monthly') return addMonthsISO(base, 1);
+    return null;
   }
 
   function pad2(n) {
@@ -4407,6 +4691,8 @@ html[data-theme='dark'] .toast-undo-btn {
     grip: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
     sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    repeat: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+    lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     arrowRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
   };
 
@@ -4418,6 +4704,11 @@ html[data-theme='dark'] .toast-undo-btn {
     SWATCH_COLORS: SWATCH_COLORS,
     LABELS: LABELS,
     getLabel: getLabel,
+    RECURRENCE_LABELS: RECURRENCE_LABELS,
+    getRecurrenceLabel: getRecurrenceLabel,
+    sanitizeId: sanitizeId,
+    addMonthsISO: addMonthsISO,
+    nextRecurrenceDate: nextRecurrenceDate,
     ICONS: ICONS,
     toISODate: toISODate,
     parseISODate: parseISODate,
@@ -4438,6 +4729,412 @@ html[data-theme='dark'] .toast-undo-btn {
     highlightMatch: highlightMatch,
     swatchCSS: swatchCSS,
     progressRingSVG: progressRingSVG
+  };
+})(window);
+
+/* ==========================================================================
+   Fanstodo Security Module — App Lock (SHA-256 + Idle), AES-GCM Backup, Reminder
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Fanstodo = (global.Fanstodo = global.Fanstodo || {});
+
+  var LOCK_KEY = 'fanstodo_lock_v1';
+  var BACKUP_TS_KEY = 'fanstodo_last_backup_at';
+  var REMINDER_DAYS = 7;
+
+  var lockConfig = {
+    enabled: false,
+    salt: '',
+    hash: '',
+    idleMinutes: 5 // 0 = off, 1 | 5 | 15 | 30
+  };
+
+  var locked = false;
+  var idleTimer = null;
+  var lockChangeListeners = [];
+
+  /* ---------------- Safe Storage Helpers ---------------- */
+  function readLS(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeLS(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function hasSubtleCrypto() {
+    return Boolean(global.crypto && global.crypto.subtle);
+  }
+
+  function randomBytes(len) {
+    var arr = new Uint8Array(len);
+    if (global.crypto && global.crypto.getRandomValues) {
+      global.crypto.getRandomValues(arr);
+    } else {
+      for (var i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+    }
+    return arr;
+  }
+
+  function bytesToBase64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToHex(bytes) {
+    var hex = '';
+    for (var i = 0; i < bytes.length; i++) {
+      var h = bytes[i].toString(16);
+      hex += h.length === 1 ? '0' + h : h;
+    }
+    return hex;
+  }
+
+  /* Pure-JS SHA-256 fallback ONLY when crypto.subtle is unavailable (e.g. file://) */
+  function sha256Fallback(ascii) {
+    function rightRotate(v, amount) { return (v >>> amount) | (v << (32 - amount)); }
+    var maxWord = Math.pow(2, 32);
+    var result = '';
+    var words = [];
+    var asciiBitLength = ascii.length * 8;
+    var hash = [];
+    var k = [];
+    var primeCounter = 0;
+    var isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while ((ascii.length % 64) - 56) ascii += '\x00';
+    for (var idx = 0; idx < ascii.length; idx++) {
+      var code = ascii.charCodeAt(idx);
+      words[idx >> 2] |= code << (((3 - idx) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (var j = 0; j < words.length;) {
+      var w = words.slice(j, (j += 16));
+      var oldHash = hash.slice(0);
+      hash = hash.slice(0, 8);
+      for (var r = 0; r < 64; r++) {
+        var w15 = w[r - 15], w2 = w[r - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[r] +
+          (w[r] = r < 16 ? w[r] : (
+            w[r - 16] +
+            (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+            w[r - 7] +
+            (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (var m = 0; m < 8; m++) hash[m] = (hash[m] + oldHash[m]) | 0;
+    }
+    for (var n = 0; n < 8; n++) {
+      for (var s = 3; s + 1; s--) {
+        var b = (hash[n] >> (s * 8)) & 255;
+        result += (b < 16 ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function sha256Hex(text) {
+    if (hasSubtleCrypto() && typeof TextEncoder !== 'undefined') {
+      var data = new TextEncoder().encode(text);
+      return global.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+        return bytesToHex(new Uint8Array(buf));
+      });
+    }
+    return Promise.resolve(sha256Fallback(unescape(encodeURIComponent(text))));
+  }
+
+  /* ---------------- App Lock (4-6 Digit PIN + Auto-Lock on Idle) ---------------- */
+  function isValidPin(pin) {
+    return /^\d{4,6}$/.test(String(pin || '').trim());
+  }
+
+  function loadLockConfig() {
+    var raw = readLS(LOCK_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        lockConfig.enabled = Boolean(parsed.enabled && parsed.hash && parsed.salt);
+        lockConfig.salt = String(parsed.salt || '');
+        lockConfig.hash = String(parsed.hash || '');
+        lockConfig.idleMinutes = typeof parsed.idleMinutes === 'number' ? parsed.idleMinutes : 5;
+      } catch (e) {}
+    }
+    locked = lockConfig.enabled;
+  }
+
+  function saveLockConfig() {
+    writeLS(LOCK_KEY, JSON.stringify(lockConfig));
+  }
+
+  function emitLockChange() {
+    var st = getLockStatus();
+    for (var i = 0; i < lockChangeListeners.length; i++) {
+      lockChangeListeners[i](st);
+    }
+  }
+
+  function onLockChange(fn) {
+    lockChangeListeners.push(fn);
+  }
+
+  function getLockStatus() {
+    return {
+      enabled: lockConfig.enabled,
+      locked: locked,
+      idleMinutes: lockConfig.idleMinutes
+    };
+  }
+
+  function hashPin(pin, salt) {
+    return sha256Hex('fanstodo_pin_v1:' + salt + ':' + String(pin).trim());
+  }
+
+  function setPin(pin, idleMinutes) {
+    var clean = String(pin || '').trim();
+    if (!isValidPin(clean)) {
+      return Promise.reject(new Error('PIN harus terdiri dari 4 hingga 6 angka.'));
+    }
+    var salt = bytesToBase64(randomBytes(16));
+    return hashPin(clean, salt).then(function (hash) {
+      lockConfig.enabled = true;
+      lockConfig.salt = salt;
+      lockConfig.hash = hash;
+      if (typeof idleMinutes === 'number' && idleMinutes >= 0) {
+        lockConfig.idleMinutes = idleMinutes;
+      }
+      locked = false;
+      saveLockConfig();
+      resetIdleTimer();
+      emitLockChange();
+      return true;
+    });
+  }
+
+  function verifyPin(pin) {
+    if (!lockConfig.enabled) return Promise.resolve(true);
+    var clean = String(pin || '').trim();
+    if (!clean) return Promise.resolve(false);
+    return hashPin(clean, lockConfig.salt).then(function (h) {
+      if (h === lockConfig.hash) {
+        locked = false;
+        resetIdleTimer();
+        emitLockChange();
+        return true;
+      }
+      return false;
+    });
+  }
+
+  function disableLock(currentPin) {
+    if (!lockConfig.enabled) return Promise.resolve(true);
+    return verifyPin(currentPin).then(function (ok) {
+      if (!ok) throw new Error('PIN saat ini tidak cocok.');
+      lockConfig = { enabled: false, salt: '', hash: '', idleMinutes: lockConfig.idleMinutes };
+      locked = false;
+      if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+      saveLockConfig();
+      emitLockChange();
+      return true;
+    });
+  }
+
+  function setIdleMinutes(mins) {
+    var num = parseInt(mins, 10);
+    lockConfig.idleMinutes = isNaN(num) || num < 0 ? 0 : num;
+    saveLockConfig();
+    resetIdleTimer();
+    emitLockChange();
+  }
+
+  function lockNow() {
+    if (!lockConfig.enabled) return;
+    locked = true;
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+    emitLockChange();
+  }
+
+  function resetIdleTimer() {
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+    if (!lockConfig.enabled || locked || lockConfig.idleMinutes <= 0) return;
+    idleTimer = setTimeout(function () {
+      lockNow();
+    }, lockConfig.idleMinutes * 60 * 1000);
+  }
+
+  function startIdleWatcher() {
+    var bump = function () {
+      if (lockConfig.enabled && !locked && lockConfig.idleMinutes > 0) {
+        resetIdleTimer();
+      }
+    };
+    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) {
+      document.addEventListener(ev, bump, { passive: true });
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') bump();
+    });
+    resetIdleTimer();
+  }
+
+  /* ---------------- Encrypted JSON Backup (Web Crypto AES-GCM + PBKDF2) ---------------- */
+  function deriveAesKey(password, saltBytes, usages) {
+    var enc = new TextEncoder();
+    return global.crypto.subtle.importKey(
+      'raw',
+      enc.encode(password),
+      { name: 'PBKDF2' },
+      false,
+      ['deriveKey']
+    ).then(function (baseKey) {
+      return global.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: 100000,
+          hash: 'SHA-256'
+        },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        usages
+      );
+    });
+  }
+
+  function encryptBackup(payloadObj, password) {
+    if (!hasSubtleCrypto() || typeof TextEncoder === 'undefined') {
+      return Promise.reject(new Error('Enkripsi Web Crypto memerlukan HTTPS (Vercel) atau localhost.'));
+    }
+    var pass = String(password || '');
+    if (pass.length < 4) {
+      return Promise.reject(new Error('Password enkripsi minimal 4 karakter.'));
+    }
+    var salt = randomBytes(16);
+    var iv = randomBytes(12);
+    var plainBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+    return deriveAesKey(pass, salt, ['encrypt']).then(function (key) {
+      return global.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, plainBytes);
+    }).then(function (cipherBuf) {
+      return {
+        app: 'Fanstodo',
+        encrypted: true,
+        version: 1,
+        algorithm: 'AES-GCM',
+        kdf: 'PBKDF2-SHA256',
+        iterations: 100000,
+        exportedAt: new Date().toISOString(),
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        ciphertext: bytesToBase64(new Uint8Array(cipherBuf))
+      };
+    });
+  }
+
+  function isEncryptedBackup(obj) {
+    return Boolean(obj && obj.encrypted === true && typeof obj.ciphertext === 'string' && typeof obj.salt === 'string' && typeof obj.iv === 'string');
+  }
+
+  function decryptBackup(encryptedObj, password) {
+    if (!hasSubtleCrypto() || typeof TextDecoder === 'undefined') {
+      return Promise.reject(new Error('Dekripsi Web Crypto memerlukan HTTPS atau localhost.'));
+    }
+    var pass = String(password || '');
+    if (!pass) return Promise.reject(new Error('Masukkan password dekripsi.'));
+    var salt = base64ToBytes(encryptedObj.salt);
+    var iv = base64ToBytes(encryptedObj.iv);
+    var cipher = base64ToBytes(encryptedObj.ciphertext);
+    return deriveAesKey(pass, salt, ['decrypt']).then(function (key) {
+      return global.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, cipher);
+    }).then(function (plainBuf) {
+      return new TextDecoder().decode(plainBuf);
+    }).catch(function () {
+      throw new Error('Password salah atau berkas backup terenkripsi rusak.');
+    });
+  }
+
+  /* ---------------- Backup Reminder Indicator ---------------- */
+  function recordBackup() {
+    writeLS(BACKUP_TS_KEY, new Date().toISOString());
+  }
+
+  function getBackupReminder() {
+    var ts = readLS(BACKUP_TS_KEY);
+    if (!ts) {
+      return {
+        lastBackupAt: null,
+        daysSince: null,
+        needsReminder: true,
+        label: 'Belum pernah ekspor backup lokal — disarankan ekspor JSON berkala.'
+      };
+    }
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) {
+      return { lastBackupAt: null, daysSince: null, needsReminder: true, label: 'Disarankan ekspor backup JSON.' };
+    }
+    var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+    if (days >= REMINDER_DAYS) {
+      return {
+        lastBackupAt: ts,
+        daysSince: days,
+        needsReminder: true,
+        label: 'Backup terakhir ' + days + ' hari lalu — waktunya cadangkan data Anda.'
+      };
+    }
+    var whenText = days === 0 ? 'hari ini' : (days === 1 ? 'kemarin' : days + ' hari lalu');
+    return {
+      lastBackupAt: ts,
+      daysSince: days,
+      needsReminder: false,
+      label: 'Backup lokal terakhir: ' + whenText + '.'
+    };
+  }
+
+  function init() {
+    loadLockConfig();
+    startIdleWatcher();
+    emitLockChange();
+  }
+
+  Fanstodo.Security = {
+    init: init,
+    isValidPin: isValidPin,
+    getLockStatus: getLockStatus,
+    onLockChange: onLockChange,
+    setPin: setPin,
+    verifyPin: verifyPin,
+    disableLock: disableLock,
+    setIdleMinutes: setIdleMinutes,
+    lockNow: lockNow,
+    encryptBackup: encryptBackup,
+    isEncryptedBackup: isEncryptedBackup,
+    decryptBackup: decryptBackup,
+    recordBackup: recordBackup,
+    getBackupReminder: getBackupReminder
   };
 })(window);
 
@@ -4899,7 +5596,7 @@ html[data-theme='dark'] .toast-undo-btn {
       : cloneData(DEFAULT_KANBAN_LISTS);
     var kanbanLists = rawLists.map(function (l) {
       return {
-        id: String(l.id || U.generateId('col')),
+        id: U.sanitizeId(l.id, 'col'),
         title: String(l.title || 'List'),
         isDone: Boolean(l.isDone)
       };
@@ -4912,10 +5609,14 @@ html[data-theme='dark'] .toast-undo-btn {
 
     var tasks = Array.isArray(raw && raw.tasks) ? raw.tasks : [];
 
+    var safeRecurrence = function (r) {
+      return (r === 'daily' || r === 'weekly' || r === 'monthly') ? r : 'none';
+    };
+
     return {
       areas: areas.map(function (a, i) {
         return {
-          id: String(a.id || U.generateId('area')),
+          id: U.sanitizeId(a.id, 'area'),
           name: String(a.name || 'Area'),
           color: String(a.color || 'sky'),
           order: typeof a.order === 'number' ? a.order : i
@@ -4923,8 +5624,8 @@ html[data-theme='dark'] .toast-undo-btn {
       }),
       projects: projects.map(function (p, i) {
         return {
-          id: String(p.id || U.generateId('proj')),
-          areaId: p.areaId ? String(p.areaId) : null,
+          id: U.sanitizeId(p.id, 'proj'),
+          areaId: p.areaId ? U.sanitizeId(p.areaId, 'area') : null,
           title: String(p.title || 'Project'),
           notes: String(p.notes || ''),
           color: String(p.color || 'sky'),
@@ -4939,7 +5640,7 @@ html[data-theme='dark'] .toast-undo-btn {
         var checklist = Array.isArray(t.checklist)
           ? t.checklist.map(function (c, idx) {
               return {
-                id: String(c.id || U.generateId('chk')),
+                id: U.sanitizeId(c.id, 'chk'),
                 title: String(c.title || c.text || ''),
                 done: Boolean(c.done),
                 order: typeof c.order === 'number' ? c.order : idx
@@ -4947,11 +5648,12 @@ html[data-theme='dark'] .toast-undo-btn {
             })
           : [];
         var isCompleted = t.status === 'completed';
-        var colId = t.kanbanListId && validColIds[t.kanbanListId]
-          ? String(t.kanbanListId)
+        var safeColId = t.kanbanListId ? U.sanitizeId(t.kanbanListId, 'col') : null;
+        var colId = safeColId && validColIds[safeColId]
+          ? safeColId
           : (isCompleted ? fallbackDone.id : fallbackTodo.id);
         return {
-          id: String(t.id || U.generateId('task')),
+          id: U.sanitizeId(t.id, 'task'),
           title: String(t.title || ''),
           notes: String(t.notes || ''),
           status: isCompleted ? 'completed' : 'active',
@@ -4960,10 +5662,11 @@ html[data-theme='dark'] .toast-undo-btn {
           isEvening: Boolean(t.isEvening),
           deadline: t.deadline ? String(t.deadline) : null,
           reminderAt: t.reminderAt ? String(t.reminderAt) : null,
-          projectId: t.projectId ? String(t.projectId) : null,
-          areaId: t.areaId ? String(t.areaId) : null,
+          recurrence: safeRecurrence(t.recurrence),
+          projectId: t.projectId ? U.sanitizeId(t.projectId, 'proj') : null,
+          areaId: t.areaId ? U.sanitizeId(t.areaId, 'area') : null,
           kanbanListId: colId,
-          labels: Array.isArray(t.labels) ? t.labels.map(String) : [],
+          labels: Array.isArray(t.labels) ? t.labels.map(function (lid) { return U.sanitizeId(lid, 'lbl'); }) : [],
           checklist: checklist,
           order: typeof t.order === 'number' ? t.order : i,
           createdAt: t.createdAt || new Date().toISOString(),
@@ -5429,6 +6132,7 @@ html[data-theme='dark'] .toast-undo-btn {
       isEvening: Boolean(payload.isEvening && whenDate === U.todayISO()),
       deadline: payload.deadline || null,
       reminderAt: payload.reminderAt || null,
+      recurrence: (payload.recurrence === 'daily' || payload.recurrence === 'weekly' || payload.recurrence === 'monthly') ? payload.recurrence : 'none',
       projectId: projectId,
       areaId: areaId,
       kanbanListId: kanbanListId,
@@ -5446,6 +6150,44 @@ html[data-theme='dark'] .toast-undo-btn {
     return task;
   }
 
+  /* Spawn Next Occurrence when a Recurring Task is Completed */
+  function spawnNextRecurrence(task) {
+    if (!task || !task.recurrence || task.recurrence === 'none') return null;
+    var nextWhen = task.whenDate ? U.nextRecurrenceDate(task.whenDate, task.recurrence) : null;
+    var nextDue = task.deadline ? U.nextRecurrenceDate(task.deadline, task.recurrence) : null;
+    if (!nextWhen && !nextDue) {
+      nextDue = U.nextRecurrenceDate(U.todayISO(), task.recurrence);
+      nextWhen = nextDue;
+    }
+
+    var nextTask = {
+      id: U.generateId('task'),
+      title: task.title,
+      notes: task.notes || '',
+      status: 'active',
+      bucket: 'scheduled',
+      whenDate: nextWhen,
+      isEvening: Boolean(task.isEvening),
+      deadline: nextDue,
+      reminderAt: task.reminderAt || null,
+      recurrence: task.recurrence,
+      projectId: task.projectId || null,
+      areaId: task.areaId || null,
+      kanbanListId: getFirstActiveKanbanColId(),
+      labels: (task.labels || []).slice(),
+      checklist: (task.checklist || []).map(function (c, i) {
+        return { id: U.generateId('chk'), title: c.title, done: false, order: i };
+      }),
+      order: task.order,
+      createdAt: new Date().toISOString(),
+      completedAt: null
+    };
+    // Clear recurrence on the archived completed instance so restoring it doesn't double-spawn
+    task.recurrence = 'none';
+    state.tasks.unshift(nextTask);
+    return nextTask;
+  }
+
   function updateTask(taskId, patch, options) {
     var task = getTask(taskId);
     if (!task) return null;
@@ -5460,9 +6202,15 @@ html[data-theme='dark'] .toast-undo-btn {
     if (patch.kanbanListId !== undefined) {
       var col = getKanbanList(task.kanbanListId);
       if (col && col.isDone && task.status !== 'completed') {
+        if (!opts.recordUndo) pushUndo('Perpindahan status dibatalkan');
         task.status = 'completed';
         task.completedAt = new Date().toISOString();
+        var spawnedUpd = spawnNextRecurrence(task);
+        if (spawnedUpd) {
+          showToast('Tugas berulang selesai · jadwal berikutnya: ' + U.formatShortDate(spawnedUpd.deadline || spawnedUpd.whenDate), { canUndo: true });
+        }
       } else if (col && !col.isDone && task.status === 'completed') {
+        if (!opts.recordUndo) pushUndo('Perpindahan status dibatalkan');
         task.status = 'active';
         task.completedAt = null;
       }
@@ -5542,10 +6290,15 @@ html[data-theme='dark'] .toast-undo-btn {
       liveTask.completedAt = new Date().toISOString();
       var doneCol = getDoneKanbanColId();
       if (doneCol) liveTask.kanbanListId = doneCol;
-      if (ui.selectedTaskId === taskId && ui.activeView !== 'logbook' && !isBoardModeActive()) {
+      var spawned = spawnNextRecurrence(liveTask);
+      if (ui.selectedTaskId === taskId && !isBoardModeActive()) {
         ui.selectedTaskId = null;
       }
       notify({ source: 'complete-task', taskId: taskId });
+      if (spawned) {
+        var nextDateLabel = U.formatShortDate(spawned.deadline || spawned.whenDate);
+        showToast('Tugas berulang selesai · jadwal berikutnya: ' + nextDateLabel, { canUndo: true });
+      }
     }, 460);
 
     notify({ source: 'completing-start', taskId: taskId });
@@ -5638,6 +6391,10 @@ html[data-theme='dark'] .toast-undo-btn {
         if (col && col.isDone && dragged.status !== 'completed') {
           dragged.status = 'completed';
           dragged.completedAt = new Date().toISOString();
+          var spawnedDrag = spawnNextRecurrence(dragged);
+          if (spawnedDrag) {
+            showToast('Tugas berulang selesai · jadwal berikutnya: ' + U.formatShortDate(spawnedDrag.deadline || spawnedDrag.whenDate), { canUndo: true });
+          }
         } else if (col && !col.isDone && dragged.status === 'completed') {
           dragged.status = 'active';
           dragged.completedAt = null;
@@ -6628,6 +7385,10 @@ html[data-theme='dark'] .toast-undo-btn {
       metaItems.push('<span class="meta-chip" title="Pengingat">' + U.ICONS.bell + ' ' + U.escapeHTML(task.reminderAt) + '</span>');
     }
 
+    if (task.recurrence && task.recurrence !== 'none' && !isCompleted) {
+      metaItems.push('<span class="meta-chip" title="Tugas berulang">' + U.ICONS.repeat + ' ' + U.escapeHTML(U.getRecurrenceLabel(task.recurrence)) + '</span>');
+    }
+
     if (!opts.hideContext) {
       if (project) {
         metaItems.push(
@@ -6654,7 +7415,9 @@ html[data-theme='dark'] .toast-undo-btn {
       metaItems.push('<span class="meta-chip">Selesai ' + U.escapeHTML(U.formatCompletedTimestamp(task.completedAt)) + '</span>');
     }
 
+    var isOverdue = !isCompleted && Boolean(deadlineInfo && deadlineInfo.status === 'overdue');
     var draggableAttr = opts.draggable ? ' draggable="true"' : '';
+    var safeId = U.escapeHTML(task.id);
 
     return (
       '<div class="task-row' +
@@ -6662,12 +7425,13 @@ html[data-theme='dark'] .toast-undo-btn {
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleting ? ' completing' : '') +
       (isCompleted ? ' completed-row' : '') +
-      '" data-task-id="' + task.id + '"' + draggableAttr + '>' +
+      (isOverdue ? ' is-overdue' : '') +
+      '" data-task-id="' + safeId + '"' + draggableAttr + '>' +
       (opts.draggable ? '<span class="drag-handle" aria-hidden="true">' + U.ICONS.grip + '</span>' : '') +
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" data-toggle-task="' + task.id + '" aria-label="' +
+      '" data-toggle-task="' + safeId + '" aria-label="' +
       (isCompleted ? 'Batalkan selesai ' : 'Tandai selesai ') + U.escapeHTML(task.title) + '">' +
       U.ICONS.check +
       '</button>' +
@@ -6731,25 +7495,52 @@ html[data-theme='dark'] .toast-undo-btn {
       meta.push('<span class="kb-pill" title="Memiliki catatan">' + U.ICONS.note + '</span>');
     }
 
+    if (task.recurrence && task.recurrence !== 'none' && !isCompleted) {
+      meta.push('<span class="kb-pill" title="Tugas berulang">' + U.ICONS.repeat + ' ' + U.escapeHTML(U.getRecurrenceLabel(task.recurrence)) + '</span>');
+    }
+
+    var isOverdue = !isCompleted && Boolean(due && due.status === 'overdue');
+    var safeId = U.escapeHTML(task.id);
+    var cols = S.getState().kanbanLists;
+    var curColIdx = cols.findIndex(function (c) { return c.id === task.kanbanListId; });
+    var prevCol = curColIdx > 0 ? cols[curColIdx - 1] : null;
+    var nextCol = (curColIdx >= 0 && curColIdx < cols.length - 1) ? cols[curColIdx + 1] : null;
+
+    var quickMoveHTML = cols.length > 1
+      ? '<div class="kanban-card-quickmove">' +
+        '<button type="button" class="kb-move-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (prevCol ? U.escapeHTML(prevCol.id) : '') + '"' +
+        (!prevCol ? ' disabled' : '') + ' title="Pindah ke kolom sebelumnya" aria-label="Pindah ke kolom sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+        '<select class="kb-move-select" data-quick-move-col="' + safeId + '" aria-label="Pindah status kolom">' +
+        cols.map(function (c) {
+          return '<option value="' + U.escapeHTML(c.id) + '"' + (c.id === task.kanbanListId ? ' selected' : '') + '>' + U.escapeHTML(c.title) + '</option>';
+        }).join('') +
+        '</select>' +
+        '<button type="button" class="kb-move-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (nextCol ? U.escapeHTML(nextCol.id) : '') + '"' +
+        (!nextCol ? ' disabled' : '') + ' title="Pindah ke kolom berikutnya" aria-label="Pindah ke kolom berikutnya">' + U.ICONS.chevronRight + '</button>' +
+        '</div>'
+      : '';
+
     return (
       '<article class="kanban-card' +
       (isSelected ? ' selected' : '') +
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleted ? ' completed-card' : '') +
       (isCompleting ? ' completing' : '') +
-      '" draggable="true" data-task-id="' + task.id + '" data-col-id="' + U.escapeHTML(task.kanbanListId) + '">' +
+      (isOverdue ? ' is-overdue' : '') +
+      '" draggable="true" data-task-id="' + safeId + '" data-col-id="' + U.escapeHTML(task.kanbanListId) + '">' +
       labelsHTML +
       '<div class="kanban-card-top">' +
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + task.id + '" aria-label="Tandai selesai">' +
+      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
       U.ICONS.check +
       '</button>' +
       '<span class="kanban-card-title">' + U.escapeHTML(task.title) + '</span>' +
       '</div>' +
       progressBar +
       (meta.length ? '<div class="kanban-card-meta">' + meta.join('') + '</div>' : '') +
+      quickMoveHTML +
       '</article>'
     );
   }
@@ -7335,6 +8126,16 @@ html[data-theme='dark'] .toast-undo-btn {
       '</div>' +
 
       '<div class="detail-field-row">' +
+      '<label for="detail-recurrence-select" class="detail-field-label">Pengulangan (Berulang)</label>' +
+      '<select id="detail-recurrence-select" class="compact-select">' +
+      '<option value="none"' + (!task.recurrence || task.recurrence === 'none' ? ' selected' : '') + '>Tidak berulang</option>' +
+      '<option value="daily"' + (task.recurrence === 'daily' ? ' selected' : '') + '>Harian (Setiap hari)</option>' +
+      '<option value="weekly"' + (task.recurrence === 'weekly' ? ' selected' : '') + '>Mingguan (Setiap minggu)</option>' +
+      '<option value="monthly"' + (task.recurrence === 'monthly' ? ' selected' : '') + '>Bulanan (Setiap bulan)</option>' +
+      '</select>' +
+      '</div>' +
+
+      '<div class="detail-field-row">' +
       '<div class="detail-field-label"><span>Pengingat</span>' +
       (task.reminderAt ? '<button type="button" class="section-add-btn" id="detail-clear-reminder">Hapus</button>' : '') +
       '</div>' +
@@ -7364,6 +8165,7 @@ html[data-theme='dark'] .toast-undo-btn {
     var whenInput = document.getElementById('detail-when-date');
     var deadlineInput = document.getElementById('detail-deadline-date');
     var clearDeadline = document.getElementById('detail-clear-deadline');
+    var recurrenceSelect = document.getElementById('detail-recurrence-select');
     var reminderInput = document.getElementById('detail-reminder-time');
     var clearReminder = document.getElementById('detail-clear-reminder');
     var contextSelect = document.getElementById('detail-context-select');
@@ -7525,6 +8327,12 @@ html[data-theme='dark'] .toast-undo-btn {
       });
     }
 
+    if (recurrenceSelect) {
+      recurrenceSelect.addEventListener('change', function () {
+        S.updateTask(taskId, { recurrence: recurrenceSelect.value || 'none' }, { source: 'detail-update' });
+      });
+    }
+
     if (reminderInput) {
       reminderInput.addEventListener('change', function () {
         S.updateTask(taskId, { reminderAt: reminderInput.value || null }, { source: 'detail-update' });
@@ -7609,7 +8417,7 @@ html[data-theme='dark'] .toast-undo-btn {
 
     toastTimer = setTimeout(function () {
       region.innerHTML = '';
-    }, opts.canUndo ? 5500 : 3200);
+    }, opts.canUndo ? 5000 : 3200);
   }
 
   /* ---------------- Mobile Sidebar Drawer ---------------- */
@@ -7934,6 +8742,56 @@ html[data-theme='dark'] .toast-undo-btn {
     if (Fanstodo.Sheets) {
       updateSheetsUI(Fanstodo.Sheets.getStatus(), true);
     }
+    if (Fanstodo.Security) {
+      updateAppLockUI(Fanstodo.Security.getLockStatus());
+      updateBackupReminderUI();
+    }
+  }
+
+  function updateAppLockUI(st) {
+    if (!st) return;
+    var overlay = document.getElementById('app-lock-overlay');
+    if (overlay) {
+      overlay.classList.toggle('hidden', !st.locked);
+      if (st.locked) {
+        var inp = document.getElementById('app-lock-pin-input');
+        var err = document.getElementById('app-lock-error');
+        if (err) err.classList.add('hidden');
+        if (inp) { inp.value = ''; setTimeout(function () { inp.focus(); }, 40); }
+      }
+    }
+
+    var lockHeaderBtn = document.getElementById('lock-now-btn');
+    if (lockHeaderBtn) lockHeaderBtn.classList.toggle('hidden', !st.enabled);
+
+    var dot = document.getElementById('applock-status-dot');
+    var txt = document.getElementById('applock-status-text');
+    var pinLabel = document.getElementById('applock-pin-label');
+    var saveBtn = document.getElementById('applock-save-btn');
+    var lockBtn = document.getElementById('applock-lock-btn');
+    var disBtn = document.getElementById('applock-disable-btn');
+    var idleSel = document.getElementById('applock-idle-select');
+
+    if (dot) dot.className = 'sheets-status-dot ' + (st.enabled ? 'synced' : 'disconnected');
+    if (txt) {
+      txt.textContent = st.enabled
+        ? 'App Lock aktif (SHA-256)' + (st.idleMinutes > 0 ? ' · Auto-lock ' + st.idleMinutes + ' menit.' : ' · Auto-lock nonaktif.')
+        : 'App Lock nonaktif.';
+    }
+    if (pinLabel) pinLabel.textContent = st.enabled ? 'Ganti PIN / Masukkan PIN (4–6 angka)' : 'PIN Baru (4–6 angka)';
+    if (saveBtn) saveBtn.textContent = st.enabled ? 'Ubah PIN' : 'Aktifkan PIN';
+    if (lockBtn) lockBtn.classList.toggle('hidden', !st.enabled);
+    if (disBtn) disBtn.classList.toggle('hidden', !st.enabled);
+    if (idleSel) idleSel.value = String(st.idleMinutes);
+  }
+
+  function updateBackupReminderUI() {
+    if (!Fanstodo.Security) return;
+    var el = document.getElementById('backup-reminder-banner');
+    if (!el) return;
+    var info = Fanstodo.Security.getBackupReminder();
+    el.textContent = info.label;
+    el.classList.toggle('warn', Boolean(info.needsReminder));
   }
 
   function updateSheetsUI(st, populateInputs) {
@@ -7988,18 +8846,78 @@ html[data-theme='dark'] .toast-undo-btn {
     }
   }
 
-  function triggerExportJSON() {
-    var payload = S.buildExportPayload();
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  function downloadJSONFile(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'fanstodo-backup-' + U.todayISO() + '.json';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function triggerExportJSON() {
+    var payload = S.buildExportPayload();
+    var passEl = document.getElementById('backup-password-input');
+    var password = passEl ? passEl.value.trim() : '';
+
+    if (password && Fanstodo.Security) {
+      Fanstodo.Security.encryptBackup(payload, password)
+        .then(function (encryptedObj) {
+          downloadJSONFile(encryptedObj, 'fanstodo-backup-encrypted-' + U.todayISO() + '.json');
+          if (passEl) passEl.value = '';
+          Fanstodo.Security.recordBackup();
+          updateBackupReminderUI();
+          showToast('Backup JSON terenkripsi (AES-GCM) berhasil diunduh.');
+        })
+        .catch(function (err) {
+          showToast(err.message || 'Gagal mengenkripsi backup.');
+        });
+      return;
+    }
+
+    downloadJSONFile(payload, 'fanstodo-backup-' + U.todayISO() + '.json');
+    if (Fanstodo.Security) {
+      Fanstodo.Security.recordBackup();
+      updateBackupReminderUI();
+    }
     showToast('Backup JSON berhasil diunduh.');
+  }
+
+  function renderImportPreview(res) {
+    var preview = document.getElementById('import-preview-box');
+    if (!preview) return;
+    preview.classList.remove('hidden');
+    if (!res.ok) {
+      pendingImportData = null;
+      preview.innerHTML = '<div style="color:var(--accent-danger)">' + U.escapeHTML(res.error) + '</div>';
+      return;
+    }
+    pendingImportData = res.data;
+    preview.innerHTML =
+      '<div><strong>Siap diimpor:</strong> ' +
+      '<span class="tabular-nums">' + res.counts.tasks + ' tugas</span>, ' +
+      '<span class="tabular-nums">' + res.counts.projects + ' project</span>, ' +
+      '<span class="tabular-nums">' + res.counts.areas + ' area</span>, ' +
+      '<span class="tabular-nums">' + res.counts.kanbanLists + ' kolom papan</span>.</div>' +
+      '<div class="import-preview-actions">' +
+      '<button type="button" class="btn-primary" id="import-merge-btn">Gabungkan (Merge)</button>' +
+      '<button type="button" class="btn-danger-ghost" id="import-replace-btn">Timpa Semua Data</button>' +
+      '</div>';
+
+    document.getElementById('import-merge-btn').addEventListener('click', function () {
+      if (!pendingImportData) return;
+      S.applyImport(pendingImportData, 'merge');
+      closeModal('settings-modal');
+    });
+
+    document.getElementById('import-replace-btn').addEventListener('click', function () {
+      if (!pendingImportData) return;
+      S.applyImport(pendingImportData, 'replace');
+      closeModal('settings-modal');
+    });
   }
 
   function handleImportFile(file) {
@@ -8007,36 +8925,40 @@ html[data-theme='dark'] .toast-undo-btn {
     if (!file || !preview) return;
     var reader = new FileReader();
     reader.onload = function () {
-      var res = S.validateImportJSON(String(reader.result || ''));
-      preview.classList.remove('hidden');
-      if (!res.ok) {
+      var rawText = String(reader.result || '');
+      var parsed = null;
+      try { parsed = JSON.parse(rawText); } catch (e) {}
+
+      if (parsed && Fanstodo.Security && Fanstodo.Security.isEncryptedBackup(parsed)) {
         pendingImportData = null;
-        preview.innerHTML = '<div style="color:var(--accent-danger)">' + U.escapeHTML(res.error) + '</div>';
+        preview.classList.remove('hidden');
+        preview.innerHTML =
+          '<div><strong>Berkas backup terenkripsi (AES-GCM).</strong> Masukkan password untuk membuka:</div>' +
+          '<div style="display:flex;gap:8px;align-items:center">' +
+          '<input id="import-decrypt-pass" type="password" class="text-input" placeholder="Password enkripsi..." autocomplete="off" />' +
+          '<button type="button" id="import-decrypt-btn" class="btn-primary">Dekripsi</button>' +
+          '</div>' +
+          '<div id="import-decrypt-err" class="hidden" style="color:var(--accent-danger);font-size:12.5px"></div>';
+
+        var runDecrypt = function () {
+          var pInp = document.getElementById('import-decrypt-pass');
+          var errEl = document.getElementById('import-decrypt-err');
+          Fanstodo.Security.decryptBackup(parsed, pInp ? pInp.value : '')
+            .then(function (plainText) {
+              renderImportPreview(S.validateImportJSON(plainText));
+            })
+            .catch(function (err) {
+              if (errEl) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+            });
+        };
+        document.getElementById('import-decrypt-btn').addEventListener('click', runDecrypt);
+        document.getElementById('import-decrypt-pass').addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); runDecrypt(); }
+        });
         return;
       }
-      pendingImportData = res.data;
-      preview.innerHTML =
-        '<div><strong>Siap diimpor:</strong> ' +
-        '<span class="tabular-nums">' + res.counts.tasks + ' tugas</span>, ' +
-        '<span class="tabular-nums">' + res.counts.projects + ' project</span>, ' +
-        '<span class="tabular-nums">' + res.counts.areas + ' area</span>, ' +
-        '<span class="tabular-nums">' + res.counts.kanbanLists + ' kolom papan</span>.</div>' +
-        '<div class="import-preview-actions">' +
-        '<button type="button" class="btn-primary" id="import-merge-btn">Gabungkan (Merge)</button>' +
-        '<button type="button" class="btn-danger-ghost" id="import-replace-btn">Timpa Semua Data</button>' +
-        '</div>';
 
-      document.getElementById('import-merge-btn').addEventListener('click', function () {
-        if (!pendingImportData) return;
-        S.applyImport(pendingImportData, 'merge');
-        closeModal('settings-modal');
-      });
-
-      document.getElementById('import-replace-btn').addEventListener('click', function () {
-        if (!pendingImportData) return;
-        S.applyImport(pendingImportData, 'replace');
-        closeModal('settings-modal');
-      });
+      renderImportPreview(S.validateImportJSON(rawText));
     };
     reader.readAsText(file);
   }
@@ -8397,6 +9319,20 @@ html[data-theme='dark'] .toast-undo-btn {
       }
 
       if (isTyping || isAnyModalOpen()) return;
+      if (Fanstodo.Security && Fanstodo.Security.getLockStatus().locked) return;
+
+      // '/' -> Quick Search (inline Kanban search if visible, else Quick Find palette)
+      if (e.key === '/') {
+        e.preventDefault();
+        var inlineSearch = document.getElementById('kanban-quick-search-input');
+        if (inlineSearch) {
+          inlineSearch.focus();
+          inlineSearch.select();
+        } else {
+          openQuickFind();
+        }
+        return;
+      }
 
       if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
@@ -8576,6 +9512,22 @@ html[data-theme='dark'] .toast-undo-btn {
         var delColBtn = e.target.closest('[data-delete-col]');
         if (delColBtn) { openDeleteColModal(delColBtn.getAttribute('data-delete-col')); return; }
 
+        // Kanban card quick-move arrows & dropdown (mobile-friendly 1-tap column move)
+        var stepBtn = e.target.closest('[data-quick-step-col]');
+        if (stepBtn) {
+          e.stopPropagation();
+          var stepTaskId = stepBtn.getAttribute('data-quick-step-col');
+          var stepTargetCol = stepBtn.getAttribute('data-step-target');
+          if (stepTaskId && stepTargetCol) {
+            S.updateTask(stepTaskId, { kanbanListId: stepTargetCol }, { recordUndo: true, undoLabel: 'Perpindahan kolom dibatalkan' });
+          }
+          return;
+        }
+        if (e.target.closest('[data-quick-move-col]')) {
+          e.stopPropagation();
+          return;
+        }
+
         // 1. Toggle task checkbox (List row OR Kanban card)
         var checkBtn = e.target.closest('[data-toggle-task]');
         if (checkBtn) {
@@ -8648,6 +9600,18 @@ html[data-theme='dark'] .toast-undo-btn {
         var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id]');
         if (cardOrRow) {
           S.selectTask(cardOrRow.getAttribute('data-task-id'));
+        }
+      });
+
+      main.addEventListener('change', function (e) {
+        var moveSel = e.target.closest('[data-quick-move-col]');
+        if (moveSel) {
+          e.stopPropagation();
+          var tid = moveSel.getAttribute('data-quick-move-col');
+          var newColId = moveSel.value;
+          if (tid && newColId) {
+            S.updateTask(tid, { kanbanListId: newColId }, { recordUndo: true, undoLabel: 'Perpindahan kolom dibatalkan' });
+          }
         }
       });
 
@@ -8910,7 +9874,100 @@ html[data-theme='dark'] .toast-undo-btn {
 
     var exportCsvBtn = document.getElementById('export-csv-btn');
     if (exportCsvBtn && Fanstodo.Sheets) {
-      exportCsvBtn.addEventListener('click', function () { Fanstodo.Sheets.exportCSV(); });
+      exportCsvBtn.addEventListener('click', function () {
+        Fanstodo.Sheets.exportCSV();
+        if (Fanstodo.Security) {
+          Fanstodo.Security.recordBackup();
+          updateBackupReminderUI();
+        }
+      });
+    }
+
+    // App Lock (PIN 4-6 Digit · SHA-256) wiring
+    if (Fanstodo.Security) {
+      Fanstodo.Security.onLockChange(updateAppLockUI);
+      updateAppLockUI(Fanstodo.Security.getLockStatus());
+      updateBackupReminderUI();
+
+      var lockNowTopBtn = document.getElementById('lock-now-btn');
+      if (lockNowTopBtn) lockNowTopBtn.addEventListener('click', function () { Fanstodo.Security.lockNow(); });
+
+      var lockNowModalBtn = document.getElementById('applock-lock-btn');
+      if (lockNowModalBtn) {
+        lockNowModalBtn.addEventListener('click', function () {
+          closeModal('settings-modal');
+          Fanstodo.Security.lockNow();
+        });
+      }
+
+      var idleSel = document.getElementById('applock-idle-select');
+      if (idleSel) {
+        idleSel.addEventListener('change', function () {
+          Fanstodo.Security.setIdleMinutes(parseInt(idleSel.value, 10));
+          showToast('Durasi auto-lock diperbarui.');
+        });
+      }
+
+      var appLockSettingsForm = document.getElementById('applock-form');
+      if (appLockSettingsForm) {
+        appLockSettingsForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pinEl = document.getElementById('applock-pin-input');
+          var idleEl = document.getElementById('applock-idle-select');
+          var pin = pinEl ? pinEl.value.trim() : '';
+          var mins = idleEl ? parseInt(idleEl.value, 10) : 5;
+          Fanstodo.Security.setPin(pin, mins)
+            .then(function () {
+              if (pinEl) pinEl.value = '';
+              showToast('App Lock PIN berhasil disimpan (SHA-256).');
+            })
+            .catch(function (err) {
+              showToast(err.message || 'PIN harus 4–6 angka.');
+            });
+        });
+      }
+
+      var disablePinBtn = document.getElementById('applock-disable-btn');
+      if (disablePinBtn) {
+        disablePinBtn.addEventListener('click', function () {
+          var pinEl = document.getElementById('applock-pin-input');
+          var pin = pinEl ? pinEl.value.trim() : '';
+          if (!pin) {
+            showToast('Masukkan PIN saat ini di kolom PIN untuk menonaktifkan.');
+            if (pinEl) pinEl.focus();
+            return;
+          }
+          Fanstodo.Security.disableLock(pin)
+            .then(function () {
+              if (pinEl) pinEl.value = '';
+              showToast('App Lock dinonaktifkan.');
+            })
+            .catch(function (err) {
+              showToast(err.message || 'PIN tidak cocok.');
+            });
+        });
+      }
+
+      var unlockForm = document.getElementById('app-lock-form');
+      if (unlockForm) {
+        unlockForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pinInput = document.getElementById('app-lock-pin-input');
+          var errEl = document.getElementById('app-lock-error');
+          var card = document.querySelector('.app-lock-card');
+          Fanstodo.Security.verifyPin(pinInput ? pinInput.value : '').then(function (ok) {
+            if (!ok) {
+              if (errEl) errEl.classList.remove('hidden');
+              if (card) {
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+              }
+              if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+            }
+          });
+        });
+      }
     }
 
     var exportBtn = document.getElementById('export-json-btn');
@@ -9105,6 +10162,15 @@ html[data-theme='dark'] .toast-undo-btn {
     });
   }
 
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    var isHttp = window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!isHttp) return;
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+
   function bootstrap() {
     S.load();
     applyTheme();
@@ -9121,8 +10187,10 @@ html[data-theme='dark'] .toast-undo-btn {
     S.subscribe(renderAll);
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
+    if (Fanstodo.Security) Fanstodo.Security.init();
     renderAll({ source: 'init' });
     startPeriodicWatchers();
+    registerServiceWorker();
   }
 
   Fanstodo.App = {
@@ -9138,6 +10206,7 @@ html[data-theme='dark'] .toast-undo-btn {
 })(window);
 
   </script>
+
 
 
 

@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#7c60ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Fanstodo — Manajemen Tugas Minimalis</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -63,6 +69,9 @@
             <span>Proyek / Area</span>
           </button>
           <div class="sidebar-footer-actions">
+            <button id="lock-now-btn" class="icon-btn hidden" type="button" title="Kunci aplikasi sekarang" aria-label="Kunci aplikasi">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
             <button id="theme-toggle-btn" class="icon-btn" type="button" title="Ganti tema (Terang / Gelap)" aria-label="Ganti tema">
               <!-- Icon injected dynamically -->
             </button>
@@ -291,8 +300,45 @@
       <div class="hairline"></div>
 
       <div class="settings-section">
-        <div class="settings-heading">Backup &amp; Portabilitas (JSON &amp; CSV)</div>
-        <p class="settings-desc">Selain sinkronisasi Google Sheets, seluruh data tetap tersimpan di peramban dan dapat diekspor ke CSV (Excel/Sheets) atau JSON.</p>
+        <div class="settings-heading">App Lock (PIN 4–6 Digit · SHA-256)</div>
+        <div id="applock-status-banner" class="sheets-status-banner">
+          <span class="sheets-status-dot" id="applock-status-dot"></span>
+          <span id="applock-status-text">App Lock nonaktif.</span>
+        </div>
+        <form id="applock-form" class="sheets-form">
+          <div class="applock-grid">
+            <div class="form-field">
+              <label for="applock-pin-input" class="form-label" id="applock-pin-label">PIN Baru (4–6 angka)</label>
+              <input id="applock-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" class="text-input tabular-nums" placeholder="mis. 1234" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="applock-idle-select" class="form-label">Auto-Lock saat Idle</label>
+              <select id="applock-idle-select" class="text-input">
+                <option value="0">Nonaktif</option>
+                <option value="1">1 menit</option>
+                <option value="5" selected>5 menit</option>
+                <option value="15">15 menit</option>
+                <option value="30">30 menit</option>
+              </select>
+            </div>
+          </div>
+          <div class="backup-actions">
+            <button type="submit" id="applock-save-btn" class="btn-primary">Aktifkan PIN</button>
+            <button type="button" id="applock-lock-btn" class="btn-secondary hidden">Kunci Sekarang</button>
+            <button type="button" id="applock-disable-btn" class="btn-danger-ghost hidden">Nonaktifkan PIN</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hairline"></div>
+
+      <div class="settings-section">
+        <div class="settings-heading">Backup &amp; Portabilitas (JSON Terenkripsi &amp; CSV)</div>
+        <div id="backup-reminder-banner" class="backup-reminder">Belum pernah ekspor backup lokal.</div>
+        <div class="form-field">
+          <label for="backup-password-input" class="form-label">Password Enkripsi JSON (opsional · AES-GCM Web Crypto)</label>
+          <input id="backup-password-input" type="password" class="text-input" placeholder="Kosongkan untuk JSON biasa, atau isi min. 4 karakter" autocomplete="new-password" />
+        </div>
 
         <div class="backup-actions">
           <button type="button" id="export-csv-btn" class="btn-secondary">
@@ -320,7 +366,7 @@
         <div class="settings-heading">Pintasan Keyboard</div>
         <div class="shortcut-grid">
           <div class="shortcut-item"><span>Tambah tugas cepat</span><kbd>N</kbd></div>
-          <div class="shortcut-item"><span>Pencarian cepat</span><kbd>Ctrl K</kbd></div>
+          <div class="shortcut-item"><span>Pencarian cepat</span><kbd>/ atau Ctrl K</kbd></div>
           <div class="shortcut-item"><span>Navigasi daftar</span><kbd>↑ / ↓</kbd></div>
           <div class="shortcut-item"><span>Buka detail tugas</span><kbd>Enter</kbd></div>
           <div class="shortcut-item"><span>Selesaikan tugas</span><kbd>Space</kbd></div>
@@ -332,11 +378,28 @@
     </div>
   </div>
 
+  <!-- App Lock Screen Overlay (PIN 4-6 Digit) -->
+  <div id="app-lock-overlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="Kunci Aplikasi Fanstodo">
+    <div class="app-lock-card">
+      <div class="app-lock-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 class="app-lock-title">Fanstodo Terkunci</h2>
+      <p class="app-lock-desc">Masukkan PIN 4–6 digit Anda untuk melanjutkan.</p>
+      <form id="app-lock-form" class="app-lock-form">
+        <input id="app-lock-pin-input" type="password" inputmode="numeric" maxlength="6" class="text-input pin-input tabular-nums" placeholder="••••" autocomplete="off" required />
+        <div id="app-lock-error" class="app-lock-error hidden">PIN salah. Silakan coba lagi.</div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px 16px">Buka Kunci</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Live Toast Container (Undo & Calm Notifications) -->
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts in clean dependency order (works on file:// and http://) -->
   <script defer src="./js/utils.js"></script>
+  <script defer src="./js/security.js"></script>
   <script defer src="./js/store.js"></script>
   <script defer src="./js/sheets.js"></script>
   <script defer src="./js/render.js"></script>

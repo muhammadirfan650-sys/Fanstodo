@@ -456,7 +456,7 @@
       : cloneData(DEFAULT_KANBAN_LISTS);
     var kanbanLists = rawLists.map(function (l) {
       return {
-        id: String(l.id || U.generateId('col')),
+        id: U.sanitizeId(l.id, 'col'),
         title: String(l.title || 'List'),
         isDone: Boolean(l.isDone)
       };
@@ -469,10 +469,14 @@
 
     var tasks = Array.isArray(raw && raw.tasks) ? raw.tasks : [];
 
+    var safeRecurrence = function (r) {
+      return (r === 'daily' || r === 'weekly' || r === 'monthly') ? r : 'none';
+    };
+
     return {
       areas: areas.map(function (a, i) {
         return {
-          id: String(a.id || U.generateId('area')),
+          id: U.sanitizeId(a.id, 'area'),
           name: String(a.name || 'Area'),
           color: String(a.color || 'sky'),
           order: typeof a.order === 'number' ? a.order : i
@@ -480,8 +484,8 @@
       }),
       projects: projects.map(function (p, i) {
         return {
-          id: String(p.id || U.generateId('proj')),
-          areaId: p.areaId ? String(p.areaId) : null,
+          id: U.sanitizeId(p.id, 'proj'),
+          areaId: p.areaId ? U.sanitizeId(p.areaId, 'area') : null,
           title: String(p.title || 'Project'),
           notes: String(p.notes || ''),
           color: String(p.color || 'sky'),
@@ -496,7 +500,7 @@
         var checklist = Array.isArray(t.checklist)
           ? t.checklist.map(function (c, idx) {
               return {
-                id: String(c.id || U.generateId('chk')),
+                id: U.sanitizeId(c.id, 'chk'),
                 title: String(c.title || c.text || ''),
                 done: Boolean(c.done),
                 order: typeof c.order === 'number' ? c.order : idx
@@ -504,11 +508,12 @@
             })
           : [];
         var isCompleted = t.status === 'completed';
-        var colId = t.kanbanListId && validColIds[t.kanbanListId]
-          ? String(t.kanbanListId)
+        var safeColId = t.kanbanListId ? U.sanitizeId(t.kanbanListId, 'col') : null;
+        var colId = safeColId && validColIds[safeColId]
+          ? safeColId
           : (isCompleted ? fallbackDone.id : fallbackTodo.id);
         return {
-          id: String(t.id || U.generateId('task')),
+          id: U.sanitizeId(t.id, 'task'),
           title: String(t.title || ''),
           notes: String(t.notes || ''),
           status: isCompleted ? 'completed' : 'active',
@@ -517,10 +522,11 @@
           isEvening: Boolean(t.isEvening),
           deadline: t.deadline ? String(t.deadline) : null,
           reminderAt: t.reminderAt ? String(t.reminderAt) : null,
-          projectId: t.projectId ? String(t.projectId) : null,
-          areaId: t.areaId ? String(t.areaId) : null,
+          recurrence: safeRecurrence(t.recurrence),
+          projectId: t.projectId ? U.sanitizeId(t.projectId, 'proj') : null,
+          areaId: t.areaId ? U.sanitizeId(t.areaId, 'area') : null,
           kanbanListId: colId,
-          labels: Array.isArray(t.labels) ? t.labels.map(String) : [],
+          labels: Array.isArray(t.labels) ? t.labels.map(function (lid) { return U.sanitizeId(lid, 'lbl'); }) : [],
           checklist: checklist,
           order: typeof t.order === 'number' ? t.order : i,
           createdAt: t.createdAt || new Date().toISOString(),
@@ -986,6 +992,7 @@
       isEvening: Boolean(payload.isEvening && whenDate === U.todayISO()),
       deadline: payload.deadline || null,
       reminderAt: payload.reminderAt || null,
+      recurrence: (payload.recurrence === 'daily' || payload.recurrence === 'weekly' || payload.recurrence === 'monthly') ? payload.recurrence : 'none',
       projectId: projectId,
       areaId: areaId,
       kanbanListId: kanbanListId,
@@ -1003,6 +1010,44 @@
     return task;
   }
 
+  /* Spawn Next Occurrence when a Recurring Task is Completed */
+  function spawnNextRecurrence(task) {
+    if (!task || !task.recurrence || task.recurrence === 'none') return null;
+    var nextWhen = task.whenDate ? U.nextRecurrenceDate(task.whenDate, task.recurrence) : null;
+    var nextDue = task.deadline ? U.nextRecurrenceDate(task.deadline, task.recurrence) : null;
+    if (!nextWhen && !nextDue) {
+      nextDue = U.nextRecurrenceDate(U.todayISO(), task.recurrence);
+      nextWhen = nextDue;
+    }
+
+    var nextTask = {
+      id: U.generateId('task'),
+      title: task.title,
+      notes: task.notes || '',
+      status: 'active',
+      bucket: 'scheduled',
+      whenDate: nextWhen,
+      isEvening: Boolean(task.isEvening),
+      deadline: nextDue,
+      reminderAt: task.reminderAt || null,
+      recurrence: task.recurrence,
+      projectId: task.projectId || null,
+      areaId: task.areaId || null,
+      kanbanListId: getFirstActiveKanbanColId(),
+      labels: (task.labels || []).slice(),
+      checklist: (task.checklist || []).map(function (c, i) {
+        return { id: U.generateId('chk'), title: c.title, done: false, order: i };
+      }),
+      order: task.order,
+      createdAt: new Date().toISOString(),
+      completedAt: null
+    };
+    // Clear recurrence on the archived completed instance so restoring it doesn't double-spawn
+    task.recurrence = 'none';
+    state.tasks.unshift(nextTask);
+    return nextTask;
+  }
+
   function updateTask(taskId, patch, options) {
     var task = getTask(taskId);
     if (!task) return null;
@@ -1017,9 +1062,15 @@
     if (patch.kanbanListId !== undefined) {
       var col = getKanbanList(task.kanbanListId);
       if (col && col.isDone && task.status !== 'completed') {
+        if (!opts.recordUndo) pushUndo('Perpindahan status dibatalkan');
         task.status = 'completed';
         task.completedAt = new Date().toISOString();
+        var spawnedUpd = spawnNextRecurrence(task);
+        if (spawnedUpd) {
+          showToast('Tugas berulang selesai · jadwal berikutnya: ' + U.formatShortDate(spawnedUpd.deadline || spawnedUpd.whenDate), { canUndo: true });
+        }
       } else if (col && !col.isDone && task.status === 'completed') {
+        if (!opts.recordUndo) pushUndo('Perpindahan status dibatalkan');
         task.status = 'active';
         task.completedAt = null;
       }
@@ -1099,10 +1150,15 @@
       liveTask.completedAt = new Date().toISOString();
       var doneCol = getDoneKanbanColId();
       if (doneCol) liveTask.kanbanListId = doneCol;
-      if (ui.selectedTaskId === taskId && ui.activeView !== 'logbook' && !isBoardModeActive()) {
+      var spawned = spawnNextRecurrence(liveTask);
+      if (ui.selectedTaskId === taskId && !isBoardModeActive()) {
         ui.selectedTaskId = null;
       }
       notify({ source: 'complete-task', taskId: taskId });
+      if (spawned) {
+        var nextDateLabel = U.formatShortDate(spawned.deadline || spawned.whenDate);
+        showToast('Tugas berulang selesai · jadwal berikutnya: ' + nextDateLabel, { canUndo: true });
+      }
     }, 460);
 
     notify({ source: 'completing-start', taskId: taskId });
@@ -1195,6 +1251,10 @@
         if (col && col.isDone && dragged.status !== 'completed') {
           dragged.status = 'completed';
           dragged.completedAt = new Date().toISOString();
+          var spawnedDrag = spawnNextRecurrence(dragged);
+          if (spawnedDrag) {
+            showToast('Tugas berulang selesai · jadwal berikutnya: ' + U.formatShortDate(spawnedDrag.deadline || spawnedDrag.whenDate), { canUndo: true });
+          }
         } else if (col && !col.isDone && dragged.status === 'completed') {
           dragged.status = 'active';
           dragged.completedAt = null;
