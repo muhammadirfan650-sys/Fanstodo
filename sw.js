@@ -1,7 +1,7 @@
 /* ==========================================================================
    Fanstodo Service Worker — Offline Static Asset Cache (PWA)
    ========================================================================== */
-var CACHE_NAME = 'fanstodo-static-v3';
+var CACHE_NAME = 'fanstodo-static-v4';
 var STATIC_ASSETS = [
   './',
   './index.html',
@@ -56,23 +56,34 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Same-origin static assets: Network-first for HTML, Cache-first with background refresh for CSS/JS/icons
+  // Same-origin static assets: Network-first for HTML, CSS, JS, and manifest (instant Vercel deploy updates + offline fallback)
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    var isCoreAsset = req.mode === 'navigate' ||
+      url.pathname.endsWith('.html') ||
+      url.pathname.endsWith('.css') ||
+      url.pathname.endsWith('.js') ||
+      url.pathname.endsWith('.json') ||
+      url.pathname === '/' ||
+      url.pathname.endsWith('/');
+
+    if (isCoreAsset) {
       event.respondWith(
         fetch(req).then(function (res) {
-          var copy = res.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+          if (res && res.ok) {
+            var copy = res.clone();
+            caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+          }
           return res;
         }).catch(function () {
           return caches.match(req).then(function (cached) {
-            return cached || caches.match('./index.html');
+            return cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined);
           });
         })
       );
       return;
     }
 
+    // Icons & images: cache-first with background refresh
     event.respondWith(
       caches.match(req).then(function (cached) {
         var networkFetch = fetch(req).then(function (res) {

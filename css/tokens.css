@@ -1,214 +1,185 @@
 /* ==========================================================================
-   Fanstodo Design Tokens — Soft Pastel Violet & Claymorphism Aesthetic
+   Fanstodo Design Tokens — Warm Paper Bento (Light) & Carbon + Signal Orange (Dark)
    ========================================================================== */
 
 :root {
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Light Mode — Soft Airy Lavender Off-White */
-  --bg-canvas: #f5f5fc;
-  --bg-surface: #ffffff;
-  --bg-sidebar: linear-gradient(180deg, #9d85f8 0%, #866df2 52%, #7a5ee9 100%);
-  --bg-elevated: #ffffff;
-  --bg-hover: rgba(124, 96, 234, 0.065);
-  --bg-active: rgba(124, 96, 234, 0.12);
-  --bg-subtle: #f3f1fb;
-  --bg-input: #f7f6fc;
-  --bg-backdrop: rgba(32, 24, 68, 0.34);
+  /* Light Mode — Warm Paper Bento */
+  --bg-canvas: #F5F3EE;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #EAE6DF;
+  --bg-sidebar: #EAE6DF;
+  --bg-column: #EAE6DF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: rgba(22, 22, 21, 0.05);
+  --bg-active: rgba(217, 72, 15, 0.10);
+  --bg-subtle: #EFECE5;
+  --bg-input: #F8F6F2;
+  --bg-backdrop: rgba(15, 15, 14, 0.42);
 
-  /* Sidebar Tokens (Violet Theme) */
-  --sb-text: #ffffff;
-  --sb-text-muted: rgba(255, 255, 255, 0.8);
-  --sb-hover: rgba(255, 255, 255, 0.14);
-  --sb-active-bg: #ffffff;
-  --sb-active-fg: #5e44d2;
-  --sb-divider: rgba(255, 255, 255, 0.18);
-  --sb-shadow: 0 14px 36px rgba(122, 94, 233, 0.28);
+  /* Borders */
+  --border-hairline: rgba(0, 0, 0, 0.07);
+  --border-subtle: rgba(0, 0, 0, 0.12);
+  --border-card: rgba(0, 0, 0, 0.07);
+  --border-checkbox: rgba(22, 22, 21, 0.28);
 
-  /* Hero & Pastel Stat Cards */
-  --hero-bg: linear-gradient(125deg, #dfd4ff 0%, #cab7ff 52%, #b79ffa 100%);
-  --hero-text: #1f1742;
-  --hero-sub: #463a75;
-  --hero-glass: rgba(255, 255, 255, 0.56);
+  /* Text */
+  --text-primary: #161615;
+  --text-secondary: #71717A;
+  --text-muted: #8E8B82;
+  --text-inverse: #FFFFFF;
 
-  --stat-violet-bg: linear-gradient(155deg, #f3eeff 0%, #e9e1ff 100%);
-  --stat-violet-icon: linear-gradient(135deg, #9d84f8, #7e61ec);
-  --stat-violet-note: #1a9b68;
+  /* Primary Signal / Burnt Orange & Semantic Accents */
+  --accent-today: #D9480F;
+  --accent-today-hover: #B83B0A;
+  --accent-today-soft: rgba(217, 72, 15, 0.10);
+  --accent-inbox: #2563EB;
+  --accent-upcoming: #D9480F;
+  --accent-upcoming-soft: rgba(217, 72, 15, 0.10);
+  --accent-anytime: #0D9488;
+  --accent-someday: #6D28D9;
+  --accent-someday-soft: rgba(109, 40, 217, 0.10);
+  --accent-logbook: #059669;
+  --accent-logbook-soft: rgba(5, 150, 105, 0.11);
+  --accent-evening: #52525B;
+  --accent-danger: #DC2626;
+  --accent-danger-soft: rgba(220, 38, 38, 0.10);
+  --accent-warn: #B45309;
+  --accent-warn-soft: rgba(180, 83, 9, 0.11);
+  --accent-board: #D9480F;
 
-  --stat-peach-bg: linear-gradient(155deg, #fff0eb 0%, #ffe3da 100%);
-  --stat-peach-icon: linear-gradient(135deg, #f38870, #e66655);
-  --stat-peach-note: #1a9b68;
+  /* Kanban Column Accent Stripes */
+  --col-accent-todo: #71717A;
+  --col-accent-prog: #D9480F;
+  --col-accent-rev: #2563EB;
+  --col-accent-done: #059669;
+  --col-accent-custom: #B45309;
 
-  --stat-amber-bg: linear-gradient(155deg, #fff6dd 0%, #ffedc1 100%);
-  --stat-amber-icon: linear-gradient(135deg, #f2c057, #e19e2c);
-  --stat-amber-note: #b97510;
+  /* Soft Pastel Label Pills (Light) */
+  --lbl-high-bg: #FEE2E2; --lbl-high-fg: #B91C1C;
+  --lbl-amber-bg: #FEF3C7; --lbl-amber-fg: #B45309;
+  --lbl-feat-bg: #DBEAFE; --lbl-feat-fg: #1D4ED8;
+  --lbl-bug-bg: #FFEDD5; --lbl-bug-fg: #C2410C;
+  --lbl-design-bg: #EDE9FE; --lbl-design-fg: #6D28D9;
+  --lbl-personal-bg: #D1FAE5; --lbl-personal-fg: #047857;
 
-  --stat-sky-bg: linear-gradient(155deg, #eaf5ff 0%, #dbeeff 100%);
-  --stat-sky-icon: linear-gradient(135deg, #6db2f7, #4a90e6);
-  --stat-sky-note: #2e77d0;
+  /* Muted Project / Area Swatches */
+  --swatch-sky: #2563EB;
+  --swatch-sage: #059669;
+  --swatch-amber: #D97706;
+  --swatch-terracotta: #D9480F;
+  --swatch-lavender: #7C3AED;
+  --swatch-rose: #E11D48;
+  --swatch-slate: #52525B;
 
-  --promo-bg: linear-gradient(180deg, #fff3e9 0%, #ffe4d5 100%);
-  --promo-btn: linear-gradient(135deg, #f48671, #e86958);
+  /* Subtle Bento Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.045), 0 1px 1px rgba(0, 0, 0, 0.025);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
 
-  --border-hairline: #ebe8f7;
-  --border-subtle: #dcd6f2;
-  --border-checkbox: #bfb6e4;
-
-  --text-primary: #1e1938;
-  --text-secondary: #625c80;
-  --text-muted: #948eb0;
-  --text-inverse: #ffffff;
-
-  /* Semantic Accents */
-  --accent-today: #7c60ea;
-  --accent-today-soft: rgba(124, 96, 234, 0.12);
-  --accent-inbox: #5c7cfa;
-  --accent-upcoming: #ef745c;
-  --accent-upcoming-soft: rgba(239, 116, 92, 0.13);
-  --accent-anytime: #24a188;
-  --accent-someday: #8b6cf6;
-  --accent-someday-soft: rgba(139, 108, 246, 0.13);
-  --accent-logbook: #25a56a;
-  --accent-logbook-soft: rgba(37, 165, 106, 0.13);
-  --accent-evening: #6558b8;
-  --accent-danger: #e25555;
-  --accent-danger-soft: rgba(226, 85, 85, 0.12);
-  --accent-warn: #d48817;
-  --accent-warn-soft: rgba(212, 136, 23, 0.14);
-  --accent-board: #7c60ea;
-
-  /* Kanban Surface & Label Palette */
-  --bg-column: #f0edfa;
-  --bg-card: #ffffff;
-  --border-card: rgba(124, 96, 234, 0.09);
-  --shadow-card: 0 3px 10px rgba(82, 62, 168, 0.06), 0 1px 2px rgba(82, 62, 168, 0.04);
-  --shadow-card-hover: 0 10px 24px rgba(82, 62, 168, 0.11), 0 2px 5px rgba(82, 62, 168, 0.05);
-
-  --lbl-high-bg: rgba(238, 92, 92, 0.13); --lbl-high-fg: #cc3a3a;
-  --lbl-amber-bg: rgba(234, 160, 38, 0.16); --lbl-amber-fg: #a8640b;
-  --lbl-feat-bg: rgba(88, 152, 245, 0.14); --lbl-feat-fg: #2b6cd1;
-  --lbl-bug-bg: rgba(239, 116, 92, 0.15); --lbl-bug-fg: #c24f38;
-  --lbl-design-bg: rgba(136, 106, 244, 0.14); --lbl-design-fg: #6647d9;
-  --lbl-personal-bg: rgba(37, 165, 106, 0.14); --lbl-personal-fg: #1d8252;
-
-  /* Muted Area / Project Swatches */
-  --swatch-sky: #5597f2;
-  --swatch-sage: #2fb37c;
-  --swatch-amber: #eba838;
-  --swatch-terracotta: #ef745c;
-  --swatch-lavender: #8c70f4;
-  --swatch-rose: #e06c96;
-  --swatch-slate: #7c8499;
-
-  /* Soft Claymorphic Shadows */
-  --shadow-sm: 0 2px 6px rgba(82, 62, 168, 0.06);
-  --shadow-soft: 0 8px 28px rgba(96, 74, 186, 0.075), 0 1px 3px rgba(96, 74, 186, 0.04);
-  --shadow-md: 0 12px 32px rgba(82, 62, 168, 0.11), 0 2px 6px rgba(82, 62, 168, 0.05);
-  --shadow-lg: 0 20px 52px rgba(45, 31, 107, 0.18), 0 4px 12px rgba(45, 31, 107, 0.07);
-
-  /* Radii — Soft & Playful */
-  --radius-xs: 8px;
-  --radius-sm: 11px;
-  --radius-md: 15px;
-  --radius-lg: 22px;
-  --radius-xl: 26px;
+  /* Radii — Crisp Bento Geometry */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
-  /* Spacing & Sizing */
-  --sidebar-width: 260px;
-  --detail-width: 380px;
-  --content-max-width: 980px;
-  --mobile-header-height: 56px;
+  /* Layout Dimensions */
+  --sidebar-width: 236px;
+  --detail-width: 376px;
+  --content-max-width: 1180px;
+  --mobile-header-height: 54px;
+  --mobile-nav-height: 62px;
 
   /* Motion */
   --ease-calm: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --dur-fast: 140ms;
   --dur-normal: 200ms;
-  --dur-slow: 280ms;
+  --dur-slow: 260ms;
 }
 
-/* Twilight Soft Violet Dark Mode */
+/* ==========================================================================
+   Dark Mode — Carbon & Signal Orange
+   ========================================================================== */
 html[data-theme='dark'] {
-  --bg-canvas: #13111d;
-  --bg-surface: #1b1829;
-  --bg-sidebar: linear-gradient(180deg, #32275c 0%, #261e47 55%, #1e173a 100%);
-  --bg-elevated: #201c31;
-  --bg-hover: rgba(164, 141, 255, 0.08);
-  --bg-active: rgba(154, 128, 255, 0.18);
-  --bg-subtle: #252038;
-  --bg-input: #221d33;
-  --bg-backdrop: rgba(8, 6, 18, 0.64);
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-panel: #111114;
+  --bg-sidebar: #111114;
+  --bg-column: #111114;
+  --bg-card: #18181B;
+  --bg-elevated: #141417;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 92, 0, 0.14);
+  --bg-subtle: #1A1A1F;
+  --bg-input: #141418;
+  --bg-backdrop: rgba(0, 0, 0, 0.68);
 
-  --sb-text: #f3f1ff;
-  --sb-text-muted: rgba(235, 230, 255, 0.72);
-  --sb-hover: rgba(255, 255, 255, 0.09);
-  --sb-active-bg: #8a6ef5;
-  --sb-active-fg: #ffffff;
-  --sb-divider: rgba(255, 255, 255, 0.11);
-  --sb-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-checkbox: rgba(255, 255, 255, 0.26);
 
-  --hero-bg: linear-gradient(125deg, #2d2352 0%, #261d48 52%, #20183d 100%);
-  --hero-text: #f4f1ff;
-  --hero-sub: #bab1dc;
-  --hero-glass: rgba(255, 255, 255, 0.08);
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-inverse: #FFFFFF;
 
-  --stat-violet-bg: linear-gradient(155deg, #251e3d 0%, #1f1934 100%);
-  --stat-peach-bg: linear-gradient(155deg, #2e1f26 0%, #261920 100%);
-  --stat-amber-bg: linear-gradient(155deg, #2d251b 0%, #251e16 100%);
-  --stat-sky-bg: linear-gradient(155deg, #1b2538 0%, #161f30 100%);
-  --stat-violet-note: #52d198;
-  --stat-peach-note: #52d198;
-  --stat-amber-note: #f0be68;
-  --stat-sky-note: #7eb8ff;
+  --accent-today: #FF5C00;
+  --accent-today-hover: #EA580C;
+  --accent-today-soft: rgba(255, 92, 0, 0.16);
+  --accent-inbox: #60A5FA;
+  --accent-upcoming: #FF5C00;
+  --accent-upcoming-soft: rgba(255, 92, 0, 0.16);
+  --accent-anytime: #2DD4BF;
+  --accent-someday: #A78BFA;
+  --accent-someday-soft: rgba(167, 139, 250, 0.16);
+  --accent-logbook: #10B981;
+  --accent-logbook-soft: rgba(16, 185, 129, 0.16);
+  --accent-evening: #A1A1AA;
+  --accent-danger: #F87171;
+  --accent-danger-soft: rgba(248, 113, 113, 0.15);
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.15);
+  --accent-board: #FF5C00;
 
-  --promo-bg: linear-gradient(180deg, #2c2128 0%, #241b21 100%);
+  --col-accent-todo: #71717A;
+  --col-accent-prog: #FF5C00;
+  --col-accent-rev: #3B82F6;
+  --col-accent-done: #10B981;
+  --col-accent-custom: #F59E0B;
 
-  --border-hairline: #2b2640;
-  --border-subtle: #383152;
-  --border-checkbox: #59507a;
+  /* Transparent High-Contrast Label Tints (Dark) */
+  --lbl-high-bg: rgba(248, 113, 113, 0.16); --lbl-high-fg: #FCA5A5;
+  --lbl-amber-bg: rgba(251, 191, 36, 0.16); --lbl-amber-fg: #FDE68A;
+  --lbl-feat-bg: rgba(96, 165, 250, 0.16); --lbl-feat-fg: #93C5FD;
+  --lbl-bug-bg: rgba(255, 92, 0, 0.18); --lbl-bug-fg: #FDBA74;
+  --lbl-design-bg: rgba(167, 139, 250, 0.18); --lbl-design-fg: #C4B5FD;
+  --lbl-personal-bg: rgba(16, 185, 129, 0.16); --lbl-personal-fg: #6EE7B7;
 
-  --text-primary: #f1eefb;
-  --text-secondary: #a59ec2;
-  --text-muted: #70688f;
-  --text-inverse: #ffffff;
+  --swatch-sky: #60A5FA;
+  --swatch-sage: #34D399;
+  --swatch-amber: #FBBF24;
+  --swatch-terracotta: #FF5C00;
+  --swatch-lavender: #A78BFA;
+  --swatch-rose: #FB7185;
+  --swatch-slate: #A1A1AA;
 
-  --accent-today: #9b82fb;
-  --accent-today-soft: rgba(155, 130, 251, 0.18);
-  --accent-inbox: #7ba3ff;
-  --accent-upcoming: #f38870;
-  --accent-upcoming-soft: rgba(243, 136, 112, 0.16);
-  --accent-anytime: #42c5aa;
-  --accent-someday: #a891ff;
-  --accent-someday-soft: rgba(168, 145, 255, 0.16);
-  --accent-logbook: #4fd193;
-  --accent-logbook-soft: rgba(79, 209, 147, 0.16);
-  --accent-evening: #9f92e8;
-  --accent-danger: #f57373;
-  --accent-danger-soft: rgba(245, 115, 115, 0.16);
-  --accent-warn: #f0b858;
-  --accent-warn-soft: rgba(240, 184, 88, 0.16);
-  --accent-board: #9b82fb;
-
-  --bg-column: #1b1829;
-  --bg-card: #242036;
-  --border-card: rgba(255, 255, 255, 0.065);
-  --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
-
-  --lbl-high-bg: rgba(245, 115, 115, 0.19); --lbl-high-fg: #ff9c9c;
-  --lbl-amber-bg: rgba(240, 184, 88, 0.19); --lbl-amber-fg: #f7ca78;
-  --lbl-feat-bg: rgba(110, 166, 255, 0.2); --lbl-feat-fg: #99c2ff;
-  --lbl-bug-bg: rgba(243, 136, 112, 0.19); --lbl-bug-fg: #ffb19c;
-  --lbl-design-bg: rgba(168, 145, 255, 0.22); --lbl-design-fg: #c9bcff;
-  --lbl-personal-bg: rgba(79, 209, 147, 0.19); --lbl-personal-fg: #82e3b5;
-
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.34);
-  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.58);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.38);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.52);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.72);
 }
 
 /* Base Reset */
@@ -274,8 +245,8 @@ button {
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {

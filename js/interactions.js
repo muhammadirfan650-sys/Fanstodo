@@ -422,17 +422,21 @@
   function updateSheetsUI(st, populateInputs) {
     if (!st) return;
     var sidebarStatus = document.getElementById('sidebar-sync-status');
+    var sidebarDot = document.getElementById('sidebar-sync-dot');
+    if (sidebarDot) {
+      sidebarDot.className = 'sheets-status-dot ' + (st.connected ? (st.state || 'synced') : 'disconnected');
+    }
     if (sidebarStatus) {
       if (!st.connected) {
-        sidebarStatus.textContent = 'Mode Lokal · Hubungkan ke Google Sheets.';
+        sidebarStatus.textContent = 'Mode Lokal · Pengaturan';
       } else if (st.state === 'syncing') {
-        sidebarStatus.textContent = 'Google Sheets · Menyimpan...';
+        sidebarStatus.textContent = 'Menyimpan · Spreadsheet';
       } else if (st.state === 'offline') {
-        sidebarStatus.textContent = 'Google Sheets · Offline (cache lokal)';
+        sidebarStatus.textContent = 'Offline · Cache lokal';
       } else if (st.state === 'error') {
-        sidebarStatus.textContent = 'Google Sheets · Perlu cek koneksi';
+        sidebarStatus.textContent = 'Cek koneksi · Spreadsheet';
       } else {
-        sidebarStatus.textContent = (st.spreadsheetName || 'Google Sheets') + ' · Tersinkron';
+        sidebarStatus.textContent = 'Tersinkron · Spreadsheet';
       }
     }
 
@@ -1050,6 +1054,22 @@
 
     var settingsBtn = document.getElementById('settings-btn');
     if (settingsBtn) settingsBtn.addEventListener('click', openSettingsModal);
+
+    // Mobile Bottom Navigation Bar (< 768px)
+    var bottomNav = document.getElementById('mobile-bottom-nav');
+    if (bottomNav) {
+      bottomNav.addEventListener('click', function (e) {
+        var navBtn = e.target.closest('[data-bottom-nav]');
+        if (navBtn) {
+          S.setActiveView(navBtn.getAttribute('data-bottom-nav'));
+          closeSidebar();
+          return;
+        }
+        if (e.target.closest('#mobile-bottom-add')) { openMobileQuickAdd(); return; }
+        if (e.target.closest('#mobile-bottom-search')) { openQuickFind(); return; }
+        if (e.target.closest('#mobile-bottom-settings')) { openSettingsModal(); }
+      });
+    }
 
     // Confirm Delete Kanban Column
     var confirmDelColBtn = document.getElementById('confirm-delete-col-btn');

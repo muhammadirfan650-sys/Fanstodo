@@ -1158,8 +1158,10 @@
       if (spawned) {
         var nextDateLabel = U.formatShortDate(spawned.deadline || spawned.whenDate);
         showToast('Tugas berulang selesai · jadwal berikutnya: ' + nextDateLabel, { canUndo: true });
+      } else {
+        showToast('Tugas diselesaikan.', { canUndo: true });
       }
-    }, 460);
+    }, 400);
 
     notify({ source: 'completing-start', taskId: taskId });
   }

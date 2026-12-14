@@ -33,6 +33,11 @@
     var resolved = getResolvedTheme(pref);
     document.documentElement.setAttribute('data-theme', resolved);
 
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#09090B' : '#F5F3EE');
+    }
+
     var btn = document.getElementById('theme-toggle-btn');
     if (btn) {
       btn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;

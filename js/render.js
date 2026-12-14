@@ -47,6 +47,14 @@
     html += '</div>';
 
     navEl.innerHTML = html;
+
+    // Sync Mobile Bottom Navigation active state
+    document.querySelectorAll('#mobile-bottom-nav [data-bottom-nav]').forEach(function (btn) {
+      var target = btn.getAttribute('data-bottom-nav');
+      var isAct = ui.activeView === target;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
   }
 
   /* ---------------- Shared Toolbar: Daftar | Papan + Filter ---------------- */
@@ -232,6 +240,20 @@
     );
   }
 
+  function getColumnAccentKey(col) {
+    if (!col) return 'custom';
+    if (col.isDone || col.id === 'col_done') return 'done';
+    if (col.id === 'col_todo') return 'todo';
+    if (col.id === 'col_prog') return 'prog';
+    if (col.id === 'col_rev') return 'rev';
+    var title = String(col.title || '').toLowerCase();
+    if (title.indexOf('done') !== -1 || title.indexOf('selesai') !== -1) return 'done';
+    if (title.indexOf('progress') !== -1 || title.indexOf('jalan') !== -1 || title.indexOf('kerja') !== -1) return 'prog';
+    if (title.indexOf('review') !== -1 || title.indexOf('tinjau') !== -1) return 'rev';
+    if (title.indexOf('to do') !== -1 || title.indexOf('backlog') !== -1) return 'todo';
+    return 'custom';
+  }
+
   /* ---------------- Kanban Card & Board Renderer ---------------- */
   function renderKanbanCard(task) {
     var ui = S.getUI();
@@ -293,6 +315,15 @@
     var prevCol = curColIdx > 0 ? cols[curColIdx - 1] : null;
     var nextCol = (curColIdx >= 0 && curColIdx < cols.length - 1) ? cols[curColIdx + 1] : null;
 
+    var hoverArrowsHTML = cols.length > 1
+      ? '<span class="kanban-card-hover-arrows">' +
+        '<button type="button" class="kb-hover-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (prevCol ? U.escapeHTML(prevCol.id) : '') + '"' +
+        (!prevCol ? ' disabled' : '') + ' title="Pindah ke kolom kiri" aria-label="Pindah ke kolom sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+        '<button type="button" class="kb-hover-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (nextCol ? U.escapeHTML(nextCol.id) : '') + '"' +
+        (!nextCol ? ' disabled' : '') + ' title="Pindah ke kolom kanan" aria-label="Pindah ke kolom berikutnya">' + U.ICONS.chevronRight + '</button>' +
+        '</span>'
+      : '';
+
     var quickMoveHTML = cols.length > 1
       ? '<div class="kanban-card-quickmove">' +
         '<button type="button" class="kb-move-arrow" data-quick-step-col="' + safeId + '" data-step-target="' + (prevCol ? U.escapeHTML(prevCol.id) : '') + '"' +
@@ -324,9 +355,10 @@
       U.ICONS.check +
       '</button>' +
       '<span class="kanban-card-title">' + U.escapeHTML(task.title) + '</span>' +
+      hoverArrowsHTML +
       '</div>' +
-      progressBar +
       (meta.length ? '<div class="kanban-card-meta">' + meta.join('') + '</div>' : '') +
+      progressBar +
       quickMoveHTML +
       '</article>'
     );
@@ -355,25 +387,26 @@
         ? colTasks.length + '/' + colTotal
         : String(colTasks.length);
 
+      var safeColId = U.escapeHTML(col.id);
       html +=
-        '<section class="kanban-col" data-kanban-col="' + col.id + '">' +
+        '<section class="kanban-col" data-kanban-col="' + safeColId + '" data-col-accent="' + getColumnAccentKey(col) + '">' +
         '<div class="kanban-col-header">' +
-        '<button type="button" class="kanban-col-grip" draggable="true" data-col-grip="' + col.id + '" title="Geser untuk urutkan kolom" aria-label="Urutkan kolom">' +
+        '<button type="button" class="kanban-col-grip" draggable="true" data-col-grip="' + safeColId + '" title="Geser untuk urutkan kolom" aria-label="Urutkan kolom">' +
         U.ICONS.grip +
         '</button>' +
-        '<input type="text" class="kanban-col-title" data-rename-col="' + col.id + '" value="' + U.escapeHTML(col.title) + '" aria-label="Nama kolom" />' +
+        '<input type="text" class="kanban-col-title" data-rename-col="' + safeColId + '" value="' + U.escapeHTML(col.title) + '" aria-label="Nama kolom" />' +
         '<span class="kanban-col-count">' + countText + '</span>' +
-        '<button type="button" class="icon-btn danger" style="width:26px;height:26px" data-delete-col="' + col.id + '" title="Hapus kolom" aria-label="Hapus kolom">' +
+        '<button type="button" class="icon-btn danger" style="width:26px;height:26px" data-delete-col="' + safeColId + '" title="Hapus kolom" aria-label="Hapus kolom">' +
         U.ICONS.trash +
         '</button>' +
         '</div>' +
-        '<div class="kanban-col-cards" data-col-cards="' + col.id + '">' +
+        '<div class="kanban-col-cards" data-col-cards="' + safeColId + '">' +
         (colTasks.length
           ? colTasks.map(renderKanbanCard).join('')
           : '<div class="kanban-empty-drop">' + (filtered && colTotal > 0 ? 'Tidak cocok filter' : 'Tarik kartu ke sini atau tambah baru') + '</div>') +
         '</div>' +
         '<div class="kanban-col-footer">' +
-        '<form class="kanban-quick-form" data-kanban-add-col="' + col.id + '" data-default-bucket="anytime">' +
+        '<form class="kanban-quick-form" data-kanban-add-col="' + safeColId + '" data-default-bucket="anytime">' +
         '<span style="color:var(--text-muted);display:inline-flex">' + U.ICONS.plus + '</span>' +
         '<input type="text" class="kanban-quick-input" placeholder="Tambah kartu... (Enter)" autocomplete="off" />' +
         '</form>' +
@@ -418,7 +451,7 @@
     );
   }
 
-  /* ---------------- 1. DASHBOARD VIEW (Hero + 4 Pastel Stats + Interactive Calendar) ---------------- */
+  /* ---------------- 1. DASHBOARD VIEW (Compact 1-Row Bento Metric Strip + Interactive Calendar) ---------------- */
   function renderDashboardView() {
     var ui = S.getUI();
     var today = U.todayISO();
@@ -428,52 +461,41 @@
       ? dateParts.getDate() + ' ' + U.MONTH_SHORT_ID[dateParts.getMonth()] + ' ' + dateParts.getFullYear()
       : today;
 
-    var html =
-      '<section class="hero-banner">' +
-      '<div class="hero-left">' +
-      '<div class="hero-icon-tile" aria-hidden="true">' + U.ICONS.upcoming + '</div>' +
-      '<div class="hero-copy">' +
-      '<span class="hero-eyebrow">✦ Dasbor &amp; Kalender Tenggat</span>' +
-      '<h1 class="hero-title">Selamat Bertugas!</h1>' +
-      '<p class="hero-desc">Pantau jadwal tenggat tugas di kalender bulanan dan kelola pekerjaan Anda dengan tertib.</p>' +
-      '<div class="hero-actions">' +
-      '<button type="button" class="hero-btn-primary" data-hero-add="true">' + U.ICONS.plus + '<span>Catat Tugas Baru</span></button>' +
-      '<button type="button" class="hero-btn-white" data-jump-todo="list">' + U.ICONS.listMode + '<span>Buka To Do</span></button>' +
-      '</div>' +
-      '</div>' +
-      '</div>' +
-      '<div class="hero-date-card">' +
-      '<span class="hero-date-icon" aria-hidden="true">' + U.ICONS.upcoming + '</span>' +
-      '<span class="hero-date-label">Tanggal Hari Ini</span>' +
-      '<span class="hero-date-value">' + U.escapeHTML(shortDateFull) + '</span>' +
-      '</div>' +
-      '</section>' +
+    var totalAll = counts.totalActive + counts.completed;
+    var progressPct = totalAll > 0 ? Math.round((counts.completed / totalAll) * 100) : 0;
 
-      '<section class="pastel-stats-grid" aria-label="Ringkasan tugas">' +
-      '<button type="button" class="pastel-stat-card violet" data-jump-todo="list">' +
-      '<span class="pastel-stat-icon" aria-hidden="true">' + U.ICONS.today + '</span>' +
-      '<span class="pastel-stat-label">Tugas Aktif</span>' +
-      '<span class="pastel-stat-value">' + counts.totalActive + '</span>' +
-      '<span class="pastel-stat-note">↗ Kelola di To Do</span>' +
+    var html =
+      '<section class="bento-metric-strip" aria-label="Ringkasan progres harian">' +
+      '<div class="bento-metrics-row">' +
+      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Lihat semua tugas aktif">' +
+      '<span class="bento-stat-dot active" aria-hidden="true"></span>' +
+      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.totalActive + '</span><span class="bento-stat-lbl">Aktif</span></span>' +
       '</button>' +
-      '<button type="button" class="pastel-stat-card peach" data-jump-todo-due="overdue">' +
-      '<span class="pastel-stat-icon" aria-hidden="true">' + U.ICONS.flag + '</span>' +
-      '<span class="pastel-stat-label">Lewat Tenggat</span>' +
-      '<span class="pastel-stat-value">' + counts.overdue + '</span>' +
-      '<span class="pastel-stat-note">' + (counts.overdue > 0 ? 'Perlu perhatian' : '✓ Semua tepat waktu') + '</span>' +
+      '<span class="bento-divider" aria-hidden="true"></span>' +
+      '<button type="button" class="bento-stat-item" data-jump-todo="board" title="Buka Papan Kerja Kanban">' +
+      '<span class="bento-stat-dot today" aria-hidden="true"></span>' +
+      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.today + '</span><span class="bento-stat-lbl">Hari Ini</span></span>' +
       '</button>' +
-      '<button type="button" class="pastel-stat-card amber" data-jump-todo="board">' +
-      '<span class="pastel-stat-icon" aria-hidden="true">' + U.ICONS.board + '</span>' +
-      '<span class="pastel-stat-label">Agenda Hari Ini</span>' +
-      '<span class="pastel-stat-value">' + counts.today + '</span>' +
-      '<span class="pastel-stat-note">◷ Buka Papan Kerja</span>' +
+      '<span class="bento-divider" aria-hidden="true"></span>' +
+      '<button type="button" class="bento-stat-item" data-jump-todo-due="overdue" title="Lihat tugas lewat tenggat">' +
+      '<span class="bento-stat-dot overdue" aria-hidden="true"></span>' +
+      '<span class="bento-stat-meta"><span class="bento-stat-val' + (counts.overdue > 0 ? ' danger' : '') + '">' + counts.overdue + '</span><span class="bento-stat-lbl">Overdue</span></span>' +
       '</button>' +
-      '<button type="button" class="pastel-stat-card sky" data-jump-todo="list">' +
-      '<span class="pastel-stat-icon" aria-hidden="true">' + U.ICONS.logbook + '</span>' +
-      '<span class="pastel-stat-label">Tugas Tuntas</span>' +
-      '<span class="pastel-stat-value">' + counts.completed + '</span>' +
-      '<span class="pastel-stat-note">✓ Tercatat Rapi</span>' +
+      '<span class="bento-divider" aria-hidden="true"></span>' +
+      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Tugas tuntas">' +
+      '<span class="bento-stat-dot done" aria-hidden="true"></span>' +
+      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.completed + '</span><span class="bento-stat-lbl">Tuntas</span></span>' +
       '</button>' +
+      '<span class="bento-divider" aria-hidden="true"></span>' +
+      '<div class="bento-progress-wrap" title="Progres penyelesaian tugas">' +
+      '<div class="bento-progress-track"><div class="bento-progress-fill' + (progressPct === 100 ? ' complete' : '') + '" style="width:' + progressPct + '%"></div></div>' +
+      '<span class="bento-progress-pct">' + progressPct + '%</span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="bento-strip-actions">' +
+      '<span class="bento-date-pill">' + U.ICONS.upcoming + '<span>' + U.escapeHTML(shortDateFull) + '</span></span>' +
+      '<button type="button" class="btn-primary" data-hero-add="true">' + U.ICONS.plus + '<span>Catat Tugas</span></button>' +
+      '</div>' +
       '</section>';
 
     // Interactive Monthly Calendar + Selected Day Agenda Panel
