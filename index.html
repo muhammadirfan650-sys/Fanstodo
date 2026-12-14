@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#D9480F" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0B0F19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Fanstodo — Manajemen Tugas Minimalis</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -17,17 +17,17 @@
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem('fanstodo_theme') || 'system';
+        var pref = localStorage.getItem('fanstodo_theme') || 'dark';
         var resolved = pref === 'system'
-          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : pref;
+          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : (pref === 'light' ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', resolved);
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./css/tokens.css?v=4" />
-  <link rel="stylesheet" href="./css/layout.css?v=4" />
-  <link rel="stylesheet" href="./css/components.css?v=4" />
+  <link rel="stylesheet" href="./css/tokens.css?v=5" />
+  <link rel="stylesheet" href="./css/layout.css?v=5" />
+  <link rel="stylesheet" href="./css/components.css?v=5" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -415,13 +415,13 @@
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts in clean dependency order (works on file:// and http://) -->
-  <script defer src="./js/utils.js?v=4"></script>
-  <script defer src="./js/security.js?v=4"></script>
-  <script defer src="./js/store.js?v=4"></script>
-  <script defer src="./js/sheets.js?v=4"></script>
-  <script defer src="./js/render.js?v=4"></script>
-  <script defer src="./js/detail.js?v=4"></script>
-  <script defer src="./js/interactions.js?v=4"></script>
-  <script defer src="./js/app.js?v=4"></script>
+  <script defer src="./js/utils.js?v=5"></script>
+  <script defer src="./js/security.js?v=5"></script>
+  <script defer src="./js/store.js?v=5"></script>
+  <script defer src="./js/sheets.js?v=5"></script>
+  <script defer src="./js/render.js?v=5"></script>
+  <script defer src="./js/detail.js?v=5"></script>
+  <script defer src="./js/interactions.js?v=5"></script>
+  <script defer src="./js/app.js?v=5"></script>
 </body>
 </html>

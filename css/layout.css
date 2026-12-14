@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fanstodo Layout — Slim Sidebar, Bento Workspace, Mobile Bottom Navigation
+   Fanstodo Layout — Midnight Glass Sidebar, Ambient Workspace, Mobile Bottom Nav
    ========================================================================== */
 
 .app-shell {
@@ -7,17 +7,21 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-canvas-glow);
   position: relative;
 }
 
-/* ---------------- Slim Architectural Sidebar ---------------- */
+/* ---------------- Slim Glass Sidebar ---------------- */
 .sidebar {
   width: var(--sidebar-width);
   flex-shrink: 0;
   height: 100%;
   background: var(--bg-sidebar);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-right: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-highlight);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
@@ -28,7 +32,7 @@
 }
 
 .sidebar-top {
-  padding: 14px 12px 10px;
+  padding: 15px 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -54,16 +58,16 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--accent-today);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
+  color: var(--accent-today-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px var(--accent-today-soft);
+  box-shadow: var(--accent-today-glow);
 }
 
 .brand-name {
@@ -82,8 +86,9 @@
   font-weight: 600;
   padding: 1.5px 6px;
   border-radius: var(--radius-xs);
-  background: var(--bg-hover);
-  color: var(--text-muted);
+  background: var(--accent-today-soft);
+  color: var(--accent-today);
+  border: 1px solid rgba(6, 182, 212, 0.22);
 }
 
 .search-trigger {
@@ -93,7 +98,7 @@
   width: 100%;
   padding: 7.5px 10px;
   border-radius: var(--radius-sm);
-  background: var(--bg-card);
+  background: var(--bg-input);
   border: 1px solid var(--border-hairline);
   color: var(--text-secondary);
   font-size: 13px;
@@ -155,7 +160,7 @@
   gap: 2px;
 }
 
-/* Minimalist Sync Status Pill (Replaces Bulky Promo Card) */
+/* Minimalist Sync Status Pill */
 .sync-status-pill {
   display: flex;
   align-items: center;
@@ -165,6 +170,7 @@
   border-radius: var(--radius-sm);
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-highlight);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
@@ -173,7 +179,7 @@
 }
 
 .sync-status-pill:hover {
-  border-color: var(--border-subtle);
+  border-color: var(--accent-today);
   color: var(--text-primary);
 }
 
@@ -192,7 +198,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg-canvas);
+  background: transparent;
 }
 
 .mobile-header {
@@ -202,6 +208,8 @@
   height: var(--mobile-header-height);
   padding: env(safe-area-inset-top, 0px) 12px 0;
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
@@ -270,6 +278,8 @@
   flex-shrink: 0;
   height: 100%;
   background: var(--bg-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-left: 1px solid transparent;
   overflow: hidden;
   display: flex;
@@ -305,6 +315,8 @@
   position: fixed;
   inset: 0;
   background: var(--bg-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-normal) var(--ease-calm);
@@ -320,7 +332,6 @@
   z-index: 35;
 }
 
-/* Legacy FAB hidden on desktop & replaced by Mobile Bottom Nav CTA on mobile */
 .mobile-fab {
   display: none !important;
 }
@@ -397,7 +408,7 @@
     padding: 10px 10px calc(var(--mobile-nav-height) + 8px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* Bottom Navigation Bar (Ergonomic Mobile Thumb Zone) */
+  /* Bottom Navigation Bar (Glass Thumb Zone) */
   .mobile-bottom-nav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -408,7 +419,9 @@
     bottom: 0;
     height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
     padding: 4px 8px env(safe-area-inset-bottom, 0px);
-    background: var(--bg-surface);
+    background: var(--bg-elevated);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-top: 1px solid var(--border-hairline);
     z-index: 22;
   }
@@ -437,9 +450,9 @@
     min-height: 44px;
     margin: 0 auto;
     border-radius: var(--radius-full);
-    background: var(--accent-today);
-    color: #ffffff;
-    box-shadow: 0 4px 14px var(--accent-today-soft);
+    background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
+    color: var(--accent-today-fg);
+    box-shadow: var(--accent-today-glow);
   }
 
   .bottom-nav-btn.add-cta:active {

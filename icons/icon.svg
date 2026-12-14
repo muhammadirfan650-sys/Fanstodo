@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="120" fill="#111114" />
-  <rect x="64" y="64" width="384" height="384" rx="88" fill="#FF5C00" />
-  <path d="M174 260 L232 316 L342 198" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <linearGradient id="mg-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#0B0F19" />
+  <rect x="24" y="24" width="464" height="464" rx="100" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" />
+  <rect x="76" y="76" width="360" height="360" rx="84" fill="url(#mg-cyan)" />
+  <path d="M174 260 L232 316 L342 198" fill="none" stroke="#042F2E" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

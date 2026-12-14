@@ -37,10 +37,11 @@
   padding: 8px 15px;
   border-radius: var(--radius-sm);
   background: var(--accent-today);
-  color: #ffffff;
+  color: var(--accent-today-fg);
   font-size: 13.5px;
-  font-weight: 600;
-  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
+  font-weight: 650;
+  box-shadow: var(--accent-today-glow);
+  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
 }
 
 .btn-primary:hover {
@@ -146,11 +147,12 @@
   width: 100%;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm);
 }
 
 .nav-item:hover {
@@ -159,11 +161,11 @@
 }
 
 .nav-item.active {
-  background: var(--bg-card);
+  background: var(--bg-active);
   color: var(--text-primary);
   font-weight: 600;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-hairline);
+  border-color: rgba(6, 182, 212, 0.28);
+  box-shadow: var(--glass-highlight);
 }
 
 .nav-item.active .nav-item-icon {
@@ -210,7 +212,8 @@
 
 .nav-item-count.hot {
   background: var(--accent-today);
-  color: #ffffff;
+  color: var(--accent-today-fg);
+  font-weight: 700;
 }
 
 .nav-item.active .nav-item-count {
@@ -220,32 +223,34 @@
 
 .nav-item.active .nav-item-count.hot {
   background: var(--accent-today);
-  color: #ffffff;
+  color: var(--accent-today-fg);
 }
 
 .sidebar .progress-ring-track {
   stroke: var(--border-subtle);
 }
 
-/* ---------------- Compact 1-Row Bento Metric Strip (Dashboard) ---------------- */
+/* ---------------- Compact 1-Row Glass Bento Metric Strip (Dashboard) ---------------- */
 .bento-metric-strip {
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-soft);
+  padding: 11px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--glass-shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .bento-metrics-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
   flex: 1;
   min-width: 0;
@@ -366,13 +371,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Soft White Content Card Wrapper */
+/* Glass Content Card Wrapper */
 .surface-card {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-radius: var(--radius-lg);
   padding: 20px 24px;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border-card);
 }
 
 .main-canvas.board-mode .surface-card {
@@ -765,7 +772,7 @@
 .task-checkbox svg {
   width: 11px;
   height: 11px;
-  stroke: #ffffff;
+  stroke: var(--accent-today-fg);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -784,6 +791,10 @@
 .task-checkbox.checked.logbook-check {
   background: var(--accent-logbook);
   border-color: var(--accent-logbook);
+}
+
+.task-checkbox.checked.logbook-check svg {
+  stroke: #ffffff;
 }
 
 .task-checkbox.checked svg {
@@ -1121,7 +1132,7 @@
 .mini-check svg {
   width: 9px;
   height: 9px;
-  stroke: #ffffff;
+  stroke: var(--accent-today-fg);
   stroke-width: 2.8;
   fill: none;
   opacity: 0;
@@ -1311,9 +1322,11 @@
   width: 100%;
   max-width: 560px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-lg);
   overflow: hidden;
   transform: translateY(-6px) scale(0.99);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -1412,9 +1425,11 @@
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-lg);
   padding: 20px 22px;
   transform: scale(0.97);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -1789,29 +1804,28 @@
   gap: 14px;
   padding: 10px 14px 10px 16px;
   border-radius: var(--radius-md);
-  background: var(--text-primary);
-  color: var(--bg-canvas);
+  background: var(--bg-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
   font-size: 13.5px;
   font-weight: 450;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-lg);
   animation: toastIn 200ms var(--ease-calm);
   max-width: min(420px, 90vw);
 }
 
 .toast-undo-btn {
-  font-weight: 600;
-  color: #FF8A4C;
+  font-weight: 650;
+  color: var(--accent-today);
   padding: 4px 8px;
   border-radius: var(--radius-xs);
   transition: background var(--dur-fast) var(--ease-calm);
 }
 
-html[data-theme='dark'] .toast-undo-btn {
-  color: #D9480F;
-}
-
 .toast-undo-btn:hover {
-  background: rgba(128, 128, 128, 0.16);
+  background: var(--accent-today-soft);
 }
 
 @keyframes toastIn {
@@ -2139,10 +2153,13 @@ html[data-theme='dark'] .toast-undo-btn {
   display: flex;
   flex-direction: column;
   background: var(--bg-column);
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-card);
   border-top: 3px solid var(--col-accent-custom);
   border-radius: var(--radius-lg);
-  padding: 10px 10px 10px;
+  box-shadow: var(--glass-shadow);
+  padding: 10px;
   transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm), opacity var(--dur-fast) var(--ease-calm);
 }
 
@@ -2414,10 +2431,12 @@ html[data-theme='dark'] .toast-undo-btn {
   width: 100%;
   max-width: 360px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-card);
   border-radius: 24px;
   padding: 28px 26px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-lg);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -2429,12 +2448,12 @@ html[data-theme='dark'] .toast-undo-btn {
   width: 56px;
   height: 56px;
   border-radius: 18px;
-  background: var(--accent-today);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
+  color: var(--accent-today-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 22px var(--accent-today-soft);
+  box-shadow: var(--accent-today-glow);
   margin-bottom: 4px;
 }
 
@@ -2674,20 +2693,22 @@ html[data-theme='dark'] .toast-undo-btn {
   transition: none !important;
 }
 
-/* ---------------- Interactive Monthly Calendar (Dashboard) ---------------- */
+/* ---------------- Interactive Monthly Calendar (Dashboard — 2 Column Glass) ---------------- */
 .dashboard-calendar-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
 .calendar-card {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border-card);
 }
 
 .calendar-header {
@@ -2731,7 +2752,7 @@ html[data-theme='dark'] .toast-undo-btn {
   height: 34px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-card);
+  background: var(--bg-subtle);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -2749,8 +2770,8 @@ html[data-theme='dark'] .toast-undo-btn {
   height: 34px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  background: var(--accent-today-soft);
   color: var(--accent-today);
   font-size: 12.5px;
   font-weight: 600;
@@ -2758,68 +2779,75 @@ html[data-theme='dark'] .toast-undo-btn {
 }
 
 .calendar-today-btn:hover {
-  background: var(--accent-today-soft);
+  background: var(--accent-today);
   border-color: var(--accent-today);
+  color: var(--accent-today-fg);
 }
 
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
   margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .calendar-weekday {
   text-align: center;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   padding: 4px 0;
 }
 
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
 }
 
+/* Transparent lightweight calendar cells — no heavy solid boxes */
 .calendar-cell {
-  min-height: 78px;
+  min-height: 74px;
   padding: 7px 6px 6px;
-  border-radius: 14px;
-  border: 1.5px solid transparent;
-  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-calendar-cell);
+  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
   text-align: left;
-  transition: all var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
   overflow: hidden;
 }
 
 .calendar-cell:hover {
+  background: rgba(255, 255, 255, 0.04);
   border-color: var(--border-subtle);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme='light'] .calendar-cell:hover {
+  background: rgba(8, 145, 178, 0.05);
 }
 
 .calendar-cell.outside {
-  opacity: 0.42;
-  background: transparent;
+  opacity: 0.35;
+  border-color: transparent;
 }
 
-.calendar-cell.is-today {
-  border-color: var(--accent-today);
-  background: var(--accent-today-soft);
+.calendar-cell.is-today:not(.selected) .calendar-day-num {
+  border: 1px solid var(--accent-today);
+  color: var(--accent-today);
 }
 
 .calendar-cell.selected {
   border-color: var(--accent-today);
-  background: var(--bg-card);
-  box-shadow: 0 0 0 3px var(--accent-today-soft);
+  background: var(--accent-today-soft);
+  box-shadow: 0 0 0 1px var(--accent-today), 0 0 16px rgba(6, 182, 212, 0.16);
 }
 
 .calendar-day-top {
@@ -2831,7 +2859,7 @@ html[data-theme='dark'] .toast-undo-btn {
 
 .calendar-day-num {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 650;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   width: 24px;
@@ -2842,9 +2870,10 @@ html[data-theme='dark'] .toast-undo-btn {
   justify-content: center;
 }
 
-.calendar-cell.is-today .calendar-day-num {
+.calendar-cell.selected .calendar-day-num {
   background: var(--accent-today);
-  color: #ffffff;
+  color: var(--accent-today-fg);
+  font-weight: 700;
 }
 
 .calendar-day-badge {
@@ -2866,7 +2895,7 @@ html[data-theme='dark'] .toast-undo-btn {
   font-weight: 600;
   line-height: 1.25;
   padding: 2px 5px;
-  border-radius: 6px;
+  border-radius: 5px;
   background: var(--accent-today-soft);
   color: var(--accent-today);
   white-space: nowrap;
@@ -2894,13 +2923,15 @@ html[data-theme='dark'] .toast-undo-btn {
   font-variant-numeric: tabular-nums;
 }
 
-/* Selected Day Agenda Panel (Right side of Calendar) */
+/* Selected Day Agenda Panel (Right Column of Dashboard) */
 .day-agenda-card {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-radius: var(--radius-lg);
   padding: 20px;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border-card);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2970,7 +3001,11 @@ html[data-theme='dark'] .toast-undo-btn {
   display: none;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 960px) {
+  .bento-metric-strip {
+    flex-wrap: wrap;
+  }
+
   .dashboard-calendar-grid {
     grid-template-columns: 1fr;
   }

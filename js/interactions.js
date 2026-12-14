@@ -345,8 +345,8 @@
   }
 
   function updateSettingsUI() {
-    var pref = 'system';
-    try { pref = localStorage.getItem('fanstodo_theme') || 'system'; } catch (e) {}
+    var pref = 'dark';
+    try { pref = localStorage.getItem('fanstodo_theme') || 'dark'; } catch (e) {}
     document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === pref);
     });

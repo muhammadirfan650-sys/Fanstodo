@@ -1,7 +1,7 @@
 /* ==========================================================================
    Fanstodo Service Worker — Offline Static Asset Cache (PWA)
    ========================================================================== */
-var CACHE_NAME = 'fanstodo-static-v5';
+var CACHE_NAME = 'fanstodo-static-v6';
 var STATIC_ASSETS = [
   './',
   './index.html',
@@ -9,17 +9,17 @@ var STATIC_ASSETS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './css/tokens.css?v=4',
-  './css/layout.css?v=4',
-  './css/components.css?v=4',
-  './js/utils.js?v=4',
-  './js/security.js?v=4',
-  './js/store.js?v=4',
-  './js/sheets.js?v=4',
-  './js/render.js?v=4',
-  './js/detail.js?v=4',
-  './js/interactions.js?v=4',
-  './js/app.js?v=4'
+  './css/tokens.css?v=5',
+  './css/layout.css?v=5',
+  './css/components.css?v=5',
+  './js/utils.js?v=5',
+  './js/security.js?v=5',
+  './js/store.js?v=5',
+  './js/sheets.js?v=5',
+  './js/render.js?v=5',
+  './js/detail.js?v=5',
+  './js/interactions.js?v=5',
+  './js/app.js?v=5'
 ];
 
 self.addEventListener('install', function (event) {

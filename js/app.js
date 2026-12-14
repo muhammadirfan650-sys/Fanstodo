@@ -15,17 +15,17 @@
   var lastKnownToday = U.todayISO();
 
   function getStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { return 'system'; }
+    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
   }
 
   function getResolvedTheme(pref) {
     var mode = pref || getStoredTheme();
     if (mode === 'system') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark';
     }
-    return mode === 'dark' ? 'dark' : 'light';
+    return mode === 'light' ? 'light' : 'dark';
   }
 
   function applyTheme() {
@@ -35,7 +35,7 @@
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'dark' ? '#09090B' : '#F5F3EE');
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#0B0F19' : '#F1F5F9');
     }
 
     var btn = document.getElementById('theme-toggle-btn');
