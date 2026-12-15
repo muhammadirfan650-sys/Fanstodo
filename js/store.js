@@ -954,6 +954,23 @@
     notify({ source: 'nav' });
   }
 
+  function navigate(opts) {
+    var o = opts || {};
+    if (o.displayMode !== undefined) {
+      ui.displayMode = o.displayMode === 'board' ? 'board' : 'list';
+    }
+    if (o.due !== undefined) ui.filterDue = o.due;
+    if (o.projectId !== undefined) ui.filterProjectId = o.projectId;
+    if (o.areaId !== undefined) ui.filterAreaId = o.areaId;
+    if (o.label !== undefined) ui.filterLabel = o.label;
+    if (o.activeView !== undefined) {
+      ui.activeView = o.activeView === 'todo' ? 'todo' : 'dashboard';
+    }
+    ui.focusedTaskId = null;
+    ui.addingKanbanCol = false;
+    notify({ source: 'nav' });
+  }
+
   function setDisplayMode(mode) {
     ui.displayMode = mode === 'board' ? 'board' : 'list';
     ui.addingKanbanCol = false;
@@ -1718,6 +1735,7 @@
     isBoardModeActive: isBoardModeActive,
     getCounts: getCounts,
     setActiveView: setActiveView,
+    navigate: navigate,
     setDisplayMode: setDisplayMode,
     setCalendarMonth: setCalendarMonth,
     shiftCalendarMonth: shiftCalendarMonth,

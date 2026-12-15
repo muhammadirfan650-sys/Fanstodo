@@ -107,6 +107,8 @@
       btn.classList.toggle('active', isAct);
       btn.setAttribute('aria-current', isAct ? 'page' : 'false');
     });
+
+    if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
   }
 
   /* ---------------- Shared Toolbar: Daftar | Papan + Filter ---------------- */
@@ -118,7 +120,7 @@
     var html = '<div class="view-toolbar">';
     if (showModeSwitcher) {
       html +=
-        '<div class="mode-switcher" role="tablist" aria-label="Mode tampilan To Do">' +
+        '<div class="mode-switcher" data-motion-host="todo-mode" role="tablist" aria-label="Mode tampilan To Do">' +
         '<button type="button" class="mode-btn' + (!isBoard ? ' active' : '') + '" data-set-mode="list" role="tab" aria-selected="' + (!isBoard) + '">' +
         U.ICONS.listMode + '<span>Daftar</span></button>' +
         '<button type="button" class="mode-btn' + (isBoard ? ' active' : '') + '" data-set-mode="board" role="tab" aria-selected="' + isBoard + '">' +
@@ -162,11 +164,13 @@
         { k: 'upcoming', t: 'Terjadwal', c: dueCounts.upcoming },
         { k: 'none', t: 'Tanpa Tenggat', c: dueCounts.none }
       ];
+      html += '<div class="ios-due-pills" data-motion-host="due-filters">';
       dueOpts.forEach(function (o) {
         html +=
           '<button type="button" class="filter-chip' + (ui.filterDue === o.k ? ' active' : '') + '" data-filter-due="' + o.k + '">' +
           '<span>' + o.t + '</span><span class="filter-chip-count">' + o.c + '</span></button>';
       });
+      html += '</div>';
     }
     if (S.hasActiveFilters()) {
       html += '<button type="button" class="btn-ghost" style="padding:4px 8px;font-size:12px" id="reset-filters-btn">Reset</button>';
@@ -684,7 +688,7 @@
 
     agendaHTML +=
       '<div class="ios-quick-toolbar" aria-label="Toolbar cepat jadwal dan proyek">' +
-      '<div class="ios-quick-pills">' +
+      '<div class="ios-quick-pills" data-motion-host="dash-quick-pills" data-motion-mask="true">' +
       '<button type="button" class="ios-quick-pill' + (isTodayActive ? ' active' : '') + '" data-quick-date-pill="today">Hari Ini</button>' +
       '<button type="button" class="ios-quick-pill' + (isTomorrowActive ? ' active' : '') + '" data-quick-date-pill="tomorrow">Besok</button>' +
       '<button type="button" class="ios-quick-pill' + (isNextWeekActive ? ' active' : '') + '" data-quick-date-pill="nextweek">Minggu Depan</button>' +
@@ -736,7 +740,7 @@
       : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai';
 
     var html =
-      '<header class="ios-sticky-header">' +
+      '<header class="ios-sticky-header is-todo-header">' +
       '<div class="ios-sticky-header-inner">' +
       '<div class="ios-title-block">' +
       '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
@@ -775,7 +779,7 @@
     } else {
       html += '<div class="task-list ios-grouped-rows">';
       activeTasks.forEach(function (t) {
-        html += renderTaskRow(t, { draggable: true, showColBadge: true });
+        html += renderTaskRow(t, { draggable: true, showColBadge: true, showPin: true });
       });
       html += '</div>';
     }
@@ -826,6 +830,7 @@
       var colInp = document.getElementById('new-kanban-col-input');
       if (colInp) colInp.focus();
     }
+    if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
   }
 
   Fanstodo.Render = {

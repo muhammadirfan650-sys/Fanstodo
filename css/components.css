@@ -955,7 +955,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  opacity: 0;
+  opacity: 0.36;
   flex-shrink: 0;
   transition: opacity var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
 }
@@ -1549,8 +1549,6 @@
   width: 100%;
   max-width: 560px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--vibrancy-blur);
-  -webkit-backdrop-filter: var(--vibrancy-blur);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -1652,8 +1650,6 @@
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-elevated);
-  backdrop-filter: var(--vibrancy-blur);
-  -webkit-backdrop-filter: var(--vibrancy-blur);
   border: 1px solid var(--border-hairline);
   border-radius: 16px;
   box-shadow: var(--shadow-lg);
@@ -3157,6 +3153,14 @@
     display: none;
   }
 
+  .ios-sticky-header.is-todo-header .ios-title-block {
+    display: none;
+  }
+
+  .ios-sticky-header.is-todo-header .ios-sticky-header-inner {
+    justify-content: flex-end;
+  }
+
   .task-pin-btn {
     opacity: 0.72;
   }
@@ -3293,5 +3297,328 @@
 
   .toast-region {
     bottom: calc(var(--mobile-nav-height) + 14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------------- Elastic ClipPath Motion Pill Hosts ---------------- */
+[data-motion-host] {
+  position: relative;
+}
+
+.motion-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: clip-path;
+  clip-path: inset(0px 100% 100% 0px round 10px);
+}
+
+.motion-pill.has-mask {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.motion-pill-mask-inner {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+#sidebar-nav .nav-group,
+#sidebar-nav .nav-section-label,
+#sidebar-nav .nav-divider {
+  position: relative;
+  z-index: 1;
+}
+
+#sidebar-nav > .motion-pill {
+  background: var(--accent-today);
+}
+
+/* Base sidebar items stay crisp dark/light; cloned mask layer inside .motion-pill paints white cleanly inside clip-path */
+#sidebar-nav[data-motion-mask='true'] .nav-item,
+#sidebar-nav[data-motion-mask='true'] .nav-item.active {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+#sidebar-nav[data-motion-mask='true'] .nav-item.active .nav-item-count {
+  color: var(--text-secondary);
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-section-label,
+#sidebar-nav .motion-pill-mask-inner .nav-divider {
+  opacity: 0;
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-item,
+#sidebar-nav .motion-pill-mask-inner .nav-item.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+#sidebar-nav .motion-pill-mask-inner .ios-circle-badge {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-item-count {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.mode-switcher[data-motion-host] > .mode-btn,
+.segmented-control[data-motion-host] > .segment-btn,
+.ios-quick-pills[data-motion-host] > .ios-quick-pill,
+.ios-due-pills[data-motion-host] > .filter-chip {
+  position: relative;
+  z-index: 1;
+}
+
+.mode-switcher[data-motion-host] > .motion-pill,
+.segmented-control[data-motion-host] > .motion-pill {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-switcher[data-motion-host] > .mode-btn.active,
+.segmented-control[data-motion-host] > .segment-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.ios-quick-pills[data-motion-host] > .motion-pill {
+  background: var(--accent-today);
+}
+
+.ios-quick-pills[data-motion-mask='true'] > .ios-quick-pill,
+.ios-quick-pills[data-motion-mask='true'] > .ios-quick-pill.active {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.ios-quick-pills .motion-pill-mask-inner .ios-quick-pill {
+  color: #FFFFFF !important;
+  background: transparent !important;
+}
+
+.ios-due-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ios-due-pills[data-motion-host] > .motion-pill {
+  background: var(--accent-today-soft);
+}
+
+.ios-due-pills[data-motion-host] > .filter-chip.active {
+  background: transparent;
+  border-color: var(--accent-today);
+}
+
+/* ---------------- Floating Meniscus Liquid Bead Dock ---------------- */
+.meniscus-dock-root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 0;
+  pointer-events: none;
+  z-index: 24;
+}
+
+.meniscus-dock {
+  position: relative;
+  width: min(430px, 100%);
+  height: 60px;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: pan-y;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.14));
+}
+
+html[data-theme='dark'] .meniscus-dock {
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.65));
+}
+
+.meniscus-bar-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.meniscus-bar-fill {
+  fill: #1C1C1E;
+}
+
+.meniscus-bar-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+html[data-theme='light'] .meniscus-bar-fill {
+  fill: #FFFFFF;
+}
+
+html[data-theme='light'] .meniscus-bar-stroke {
+  stroke: rgba(60, 60, 67, 0.14);
+}
+
+.meniscus-goo-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  width: 100%;
+  height: 88px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.meniscus-goo-neck {
+  fill: #1C1C1E;
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+
+html[data-theme='light'] .meniscus-goo-neck {
+  fill: #FFFFFF;
+}
+
+.meniscus-bead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+  will-change: transform, background-color;
+}
+
+.meniscus-dock.is-dragging .meniscus-bead {
+  cursor: grabbing;
+}
+
+.meniscus-bead-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms var(--ease-spring);
+}
+
+.meniscus-bead-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.meniscus-tabs {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 100%;
+  padding: 0 22px;
+}
+
+.meniscus-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.56);
+  transition: color 160ms var(--ease-calm);
+}
+
+html[data-theme='light'] .meniscus-tab {
+  color: #8E8E93;
+}
+
+.meniscus-tab:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme='light'] .meniscus-tab:hover {
+  color: #000000;
+}
+
+.meniscus-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  transition: opacity 150ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+.meniscus-tab-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.meniscus-tab.is-active .meniscus-tab-icon {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.72);
+}
+
+.meniscus-tab-label {
+  position: absolute;
+  bottom: 8px;
+  left: 2px;
+  right: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+html[data-theme='light'] .meniscus-tab-label {
+  color: #000000;
+}
+
+.meniscus-tab.is-active .meniscus-tab-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .meniscus-dock-root {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 22px 10px 0;
+  }
+
+  .meniscus-dock {
+    width: min(410px, 100%);
+  }
+
+  .toast-region {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 }

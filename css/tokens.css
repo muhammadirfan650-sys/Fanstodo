@@ -15,12 +15,12 @@
   --bg-column: rgba(120, 120, 128, 0.08);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
-  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-elevated: #FFFFFF;
   --bg-hover: rgba(120, 120, 128, 0.10);
   --bg-active: rgba(0, 122, 255, 0.12);
   --bg-subtle: rgba(118, 118, 128, 0.12);
   --bg-input: rgba(118, 118, 128, 0.12);
-  --bg-backdrop: rgba(0, 0, 0, 0.28);
+  --bg-backdrop: rgba(0, 0, 0, 0.40);
 
   /* iOS 18 Translucent Vibrancy Material (Header, Sidebar, Bottom Bar) */
   --vibrancy-bg: rgba(242, 242, 247, 0.72);
@@ -138,12 +138,12 @@ html[data-theme='dark'] {
   --bg-column: rgba(28, 28, 30, 0.56);
   --bg-card: #1C1C1E;
   --bg-card-solid: #1C1C1E;
-  --bg-elevated: rgba(28, 28, 30, 0.94);
+  --bg-elevated: #1C1C1E;
   --bg-hover: rgba(255, 255, 255, 0.07);
   --bg-active: rgba(10, 132, 255, 0.18);
   --bg-subtle: #2C2C2E;
   --bg-input: #2C2C2E;
-  --bg-backdrop: rgba(0, 0, 0, 0.65);
+  --bg-backdrop: rgba(0, 0, 0, 0.70);
 
   --vibrancy-bg: rgba(28, 28, 30, 0.72);
   --vibrancy-border: rgba(255, 255, 255, 0.12);

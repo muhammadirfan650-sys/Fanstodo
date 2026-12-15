@@ -40,12 +40,12 @@
   --bg-column: rgba(120, 120, 128, 0.08);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
-  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-elevated: #FFFFFF;
   --bg-hover: rgba(120, 120, 128, 0.10);
   --bg-active: rgba(0, 122, 255, 0.12);
   --bg-subtle: rgba(118, 118, 128, 0.12);
   --bg-input: rgba(118, 118, 128, 0.12);
-  --bg-backdrop: rgba(0, 0, 0, 0.28);
+  --bg-backdrop: rgba(0, 0, 0, 0.40);
 
   /* iOS 18 Translucent Vibrancy Material (Header, Sidebar, Bottom Bar) */
   --vibrancy-bg: rgba(242, 242, 247, 0.72);
@@ -163,12 +163,12 @@ html[data-theme='dark'] {
   --bg-column: rgba(28, 28, 30, 0.56);
   --bg-card: #1C1C1E;
   --bg-card-solid: #1C1C1E;
-  --bg-elevated: rgba(28, 28, 30, 0.94);
+  --bg-elevated: #1C1C1E;
   --bg-hover: rgba(255, 255, 255, 0.07);
   --bg-active: rgba(10, 132, 255, 0.18);
   --bg-subtle: #2C2C2E;
   --bg-input: #2C2C2E;
-  --bg-backdrop: rgba(0, 0, 0, 0.65);
+  --bg-backdrop: rgba(0, 0, 0, 0.70);
 
   --vibrancy-bg: rgba(28, 28, 30, 0.72);
   --vibrancy-border: rgba(255, 255, 255, 0.12);
@@ -620,7 +620,7 @@ button {
 .ios-page-body {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 18px 24px 64px;
+  padding: 18px 24px 118px;
   width: 100%;
 }
 
@@ -630,7 +630,7 @@ button {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px 24px 14px;
+  padding: 14px 24px 96px;
 }
 
 @keyframes viewFadeIn {
@@ -767,30 +767,16 @@ button {
   }
 
   .ios-page-body {
-    padding: 12px 14px calc(var(--mobile-nav-height) + 22px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 14px calc(112px + env(safe-area-inset-bottom, 0px));
   }
 
   .main-canvas.board-mode .ios-page-body {
-    padding: 10px 12px calc(var(--mobile-nav-height) + 8px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px calc(102px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* iOS 18 Translucent Bottom Navigation Bar */
+  /* Replaced by unified Meniscus Floating Liquid Bead Dock */
   .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: center;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
-    padding: 4px 8px env(safe-area-inset-bottom, 0px);
-    background: var(--vibrancy-bg);
-    backdrop-filter: var(--vibrancy-blur);
-    -webkit-backdrop-filter: var(--vibrancy-blur);
-    border-top: 1px solid var(--vibrancy-border);
-    box-shadow: var(--vibrancy-highlight);
-    z-index: 22;
+    display: none !important;
   }
 
   .bottom-nav-btn {
@@ -1826,7 +1812,7 @@ button {
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  opacity: 0;
+  opacity: 0.36;
   flex-shrink: 0;
   transition: opacity var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
 }
@@ -2420,8 +2406,6 @@ button {
   width: 100%;
   max-width: 560px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--vibrancy-blur);
-  -webkit-backdrop-filter: var(--vibrancy-blur);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -2523,8 +2507,6 @@ button {
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-elevated);
-  backdrop-filter: var(--vibrancy-blur);
-  -webkit-backdrop-filter: var(--vibrancy-blur);
   border: 1px solid var(--border-hairline);
   border-radius: 16px;
   box-shadow: var(--shadow-lg);
@@ -4028,6 +4010,14 @@ button {
     display: none;
   }
 
+  .ios-sticky-header.is-todo-header .ios-title-block {
+    display: none;
+  }
+
+  .ios-sticky-header.is-todo-header .ios-sticky-header-inner {
+    justify-content: flex-end;
+  }
+
   .task-pin-btn {
     opacity: 0.72;
   }
@@ -4167,6 +4157,329 @@ button {
   }
 }
 
+/* ---------------- Elastic ClipPath Motion Pill Hosts ---------------- */
+[data-motion-host] {
+  position: relative;
+}
+
+.motion-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: clip-path;
+  clip-path: inset(0px 100% 100% 0px round 10px);
+}
+
+.motion-pill.has-mask {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.motion-pill-mask-inner {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+#sidebar-nav .nav-group,
+#sidebar-nav .nav-section-label,
+#sidebar-nav .nav-divider {
+  position: relative;
+  z-index: 1;
+}
+
+#sidebar-nav > .motion-pill {
+  background: var(--accent-today);
+}
+
+/* Base sidebar items stay crisp dark/light; cloned mask layer inside .motion-pill paints white cleanly inside clip-path */
+#sidebar-nav[data-motion-mask='true'] .nav-item,
+#sidebar-nav[data-motion-mask='true'] .nav-item.active {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+#sidebar-nav[data-motion-mask='true'] .nav-item.active .nav-item-count {
+  color: var(--text-secondary);
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-section-label,
+#sidebar-nav .motion-pill-mask-inner .nav-divider {
+  opacity: 0;
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-item,
+#sidebar-nav .motion-pill-mask-inner .nav-item.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+#sidebar-nav .motion-pill-mask-inner .ios-circle-badge {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+#sidebar-nav .motion-pill-mask-inner .nav-item-count {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.mode-switcher[data-motion-host] > .mode-btn,
+.segmented-control[data-motion-host] > .segment-btn,
+.ios-quick-pills[data-motion-host] > .ios-quick-pill,
+.ios-due-pills[data-motion-host] > .filter-chip {
+  position: relative;
+  z-index: 1;
+}
+
+.mode-switcher[data-motion-host] > .motion-pill,
+.segmented-control[data-motion-host] > .motion-pill {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-switcher[data-motion-host] > .mode-btn.active,
+.segmented-control[data-motion-host] > .segment-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.ios-quick-pills[data-motion-host] > .motion-pill {
+  background: var(--accent-today);
+}
+
+.ios-quick-pills[data-motion-mask='true'] > .ios-quick-pill,
+.ios-quick-pills[data-motion-mask='true'] > .ios-quick-pill.active {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.ios-quick-pills .motion-pill-mask-inner .ios-quick-pill {
+  color: #FFFFFF !important;
+  background: transparent !important;
+}
+
+.ios-due-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ios-due-pills[data-motion-host] > .motion-pill {
+  background: var(--accent-today-soft);
+}
+
+.ios-due-pills[data-motion-host] > .filter-chip.active {
+  background: transparent;
+  border-color: var(--accent-today);
+}
+
+/* ---------------- Floating Meniscus Liquid Bead Dock ---------------- */
+.meniscus-dock-root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 0;
+  pointer-events: none;
+  z-index: 24;
+}
+
+.meniscus-dock {
+  position: relative;
+  width: min(430px, 100%);
+  height: 60px;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: pan-y;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.14));
+}
+
+html[data-theme='dark'] .meniscus-dock {
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.65));
+}
+
+.meniscus-bar-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.meniscus-bar-fill {
+  fill: #1C1C1E;
+}
+
+.meniscus-bar-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+html[data-theme='light'] .meniscus-bar-fill {
+  fill: #FFFFFF;
+}
+
+html[data-theme='light'] .meniscus-bar-stroke {
+  stroke: rgba(60, 60, 67, 0.14);
+}
+
+.meniscus-goo-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  width: 100%;
+  height: 88px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.meniscus-goo-neck {
+  fill: #1C1C1E;
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+
+html[data-theme='light'] .meniscus-goo-neck {
+  fill: #FFFFFF;
+}
+
+.meniscus-bead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+  will-change: transform, background-color;
+}
+
+.meniscus-dock.is-dragging .meniscus-bead {
+  cursor: grabbing;
+}
+
+.meniscus-bead-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms var(--ease-spring);
+}
+
+.meniscus-bead-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.meniscus-tabs {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 100%;
+  padding: 0 22px;
+}
+
+.meniscus-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.56);
+  transition: color 160ms var(--ease-calm);
+}
+
+html[data-theme='light'] .meniscus-tab {
+  color: #8E8E93;
+}
+
+.meniscus-tab:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme='light'] .meniscus-tab:hover {
+  color: #000000;
+}
+
+.meniscus-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  transition: opacity 150ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+.meniscus-tab-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.meniscus-tab.is-active .meniscus-tab-icon {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.72);
+}
+
+.meniscus-tab-label {
+  position: absolute;
+  bottom: 8px;
+  left: 2px;
+  right: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+html[data-theme='light'] .meniscus-tab-label {
+  color: #000000;
+}
+
+.meniscus-tab.is-active .meniscus-tab-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .meniscus-dock-root {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 22px 10px 0;
+  }
+
+  .meniscus-dock {
+    width: min(410px, 100%);
+  }
+
+  .toast-region {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4196,7 +4509,7 @@ button {
         </button>
       </div>
 
-      <nav id="sidebar-nav" class="sidebar-scroll" aria-label="Daftar tampilan dan proyek">
+      <nav id="sidebar-nav" class="sidebar-scroll" data-motion-host="sidebar" data-motion-mask="true" aria-label="Daftar tampilan dan proyek">
         <!-- Rendered dynamically by render.js -->
       </nav>
 
@@ -4232,8 +4545,14 @@ button {
         </button>
         <div id="mobile-header-title" class="mobile-header-title">Dashboard</div>
         <div class="mobile-header-actions">
+          <button id="mobile-quick-add-btn" class="icon-btn touch-target" type="button" aria-label="Tambah tugas baru" style="color:var(--accent-today)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
           <button id="mobile-search-btn" class="icon-btn touch-target" type="button" aria-label="Cari tugas">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button id="mobile-settings-btn" class="icon-btn touch-target" type="button" aria-label="Pengaturan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -4244,6 +4563,9 @@ button {
           <!-- Rendered dynamically by render.js -->
         </div>
       </main>
+
+      <!-- Floating Meniscus Liquid Bead Navigation Dock (Desktop & Mobile) -->
+      <div id="meniscus-dock-root" class="meniscus-dock-root"></div>
     </div>
 
     <!-- Detail Backdrop (mobile / tablet) -->
@@ -4336,7 +4658,7 @@ button {
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="segmented-control" role="tablist">
+      <div class="segmented-control" data-motion-host="create-type" role="tablist">
         <button type="button" class="segment-btn active" data-create-type="project">Project</button>
         <button type="button" class="segment-btn" data-create-type="area">Area</button>
       </div>
@@ -4398,7 +4720,7 @@ button {
             <div class="settings-label">Tampilan Warna</div>
             <div class="settings-desc">Pilih tema terang, gelap lembut, atau ikuti sistem.</div>
           </div>
-          <div class="segmented-control compact" id="theme-segment">
+          <div class="segmented-control compact" id="theme-segment" data-motion-host="settings-theme">
             <button type="button" class="segment-btn" data-theme-choice="light">Terang</button>
             <button type="button" class="segment-btn" data-theme-choice="dark">Gelap</button>
             <button type="button" class="segment-btn" data-theme-choice="system">Sistem</button>
@@ -6260,6 +6582,23 @@ button {
     notify({ source: 'nav' });
   }
 
+  function navigate(opts) {
+    var o = opts || {};
+    if (o.displayMode !== undefined) {
+      ui.displayMode = o.displayMode === 'board' ? 'board' : 'list';
+    }
+    if (o.due !== undefined) ui.filterDue = o.due;
+    if (o.projectId !== undefined) ui.filterProjectId = o.projectId;
+    if (o.areaId !== undefined) ui.filterAreaId = o.areaId;
+    if (o.label !== undefined) ui.filterLabel = o.label;
+    if (o.activeView !== undefined) {
+      ui.activeView = o.activeView === 'todo' ? 'todo' : 'dashboard';
+    }
+    ui.focusedTaskId = null;
+    ui.addingKanbanCol = false;
+    notify({ source: 'nav' });
+  }
+
   function setDisplayMode(mode) {
     ui.displayMode = mode === 'board' ? 'board' : 'list';
     ui.addingKanbanCol = false;
@@ -7024,6 +7363,7 @@ button {
     isBoardModeActive: isBoardModeActive,
     getCounts: getCounts,
     setActiveView: setActiveView,
+    navigate: navigate,
     setDisplayMode: setDisplayMode,
     setCalendarMonth: setCalendarMonth,
     shiftCalendarMonth: shiftCalendarMonth,
@@ -7497,6 +7837,719 @@ button {
 })(window);
 
 /* ==========================================================================
+   Fanstodo Elastic Pill Motion — Leading-Edge-First ClipPath Engine
+   "the leading edge goes first, the trailing edge catches up"
+   Includes atomic clipped text-mask mirror for zero-flicker high-contrast text.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Fanstodo = (global.Fanstodo = global.Fanstodo || {});
+  var cache = {}; // hostKey -> { st, rect, targetId, rafId }
+
+  function easePower3Out(t) {
+    var inv = 1 - t;
+    return 1 - inv * inv * inv;
+  }
+
+  function easePower3InOut(t) {
+    return t < 0.5
+      ? 4 * t * t * t
+      : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function clipString(st, radius) {
+    return (
+      'inset(' +
+      Math.max(0, st.t).toFixed(2) + 'px ' +
+      Math.max(0, st.r).toFixed(2) + 'px ' +
+      Math.max(0, st.b).toFixed(2) + 'px ' +
+      Math.max(0, st.l).toFixed(2) + 'px round ' +
+      radius + 'px)'
+    );
+  }
+
+  function getTargetId(el) {
+    return (
+      el.getAttribute('data-nav') ||
+      el.getAttribute('data-smart-due') ||
+      el.getAttribute('data-filter-project') ||
+      el.getAttribute('data-filter-area') ||
+      el.getAttribute('data-set-mode') ||
+      el.getAttribute('data-quick-date-pill') ||
+      el.getAttribute('data-filter-due') ||
+      el.getAttribute('data-theme-choice') ||
+      el.getAttribute('data-create-type') ||
+      el.textContent.trim()
+    );
+  }
+
+  function measureInset(host, btn) {
+    var hostRect = host.getBoundingClientRect();
+    var btnRect = btn.getBoundingClientRect();
+    if (hostRect.width <= 0 || hostRect.height <= 0 || btnRect.width <= 0 || btnRect.height <= 0) {
+      return null;
+    }
+    var pillW = Math.max(host.clientWidth, host.scrollWidth);
+    var pillH = Math.max(host.clientHeight, host.scrollHeight);
+    var t = (btnRect.top - hostRect.top - host.clientTop) + host.scrollTop;
+    var l = (btnRect.left - hostRect.left - host.clientLeft) + host.scrollLeft;
+    var b = pillH - (t + btnRect.height);
+    var r = pillW - (l + btnRect.width);
+    var radius = parseFloat(getComputedStyle(btn).borderTopLeftRadius) || 10;
+    return {
+      rect: { t: t, r: r, b: b, l: l },
+      pillW: pillW,
+      pillH: pillH,
+      radius: radius
+    };
+  }
+
+  function buildClippedMaskClone(host) {
+    var hostCS = getComputedStyle(host);
+    var cloneWrap = document.createElement('div');
+    cloneWrap.className = 'motion-pill-mask-inner';
+    cloneWrap.style.paddingTop = hostCS.paddingTop;
+    cloneWrap.style.paddingRight = hostCS.paddingRight;
+    cloneWrap.style.paddingBottom = hostCS.paddingBottom;
+    cloneWrap.style.paddingLeft = hostCS.paddingLeft;
+    cloneWrap.style.gap = hostCS.gap;
+    cloneWrap.style.display = hostCS.display;
+    cloneWrap.style.flexDirection = hostCS.flexDirection;
+    cloneWrap.style.flexWrap = hostCS.flexWrap;
+    cloneWrap.style.alignItems = hostCS.alignItems;
+
+    for (var i = 0; i < host.children.length; i++) {
+      var ch = host.children[i];
+      if (ch.classList && ch.classList.contains('motion-pill')) continue;
+      var cloned = ch.cloneNode(true);
+      if (cloned.removeAttribute) {
+        cloned.removeAttribute('id');
+        cloned.removeAttribute('data-motion-host');
+      }
+      if (cloned.querySelectorAll) {
+        cloned.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+      }
+      cloneWrap.appendChild(cloned);
+    }
+    return cloneWrap;
+  }
+
+  function ensurePill(host, pillW, pillH) {
+    var pill = host.querySelector(':scope > .motion-pill');
+    var needsMask = host.hasAttribute('data-motion-mask');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'motion-pill' + (needsMask ? ' has-mask' : '');
+      pill.setAttribute('aria-hidden', 'true');
+      if (needsMask) {
+        pill.appendChild(buildClippedMaskClone(host));
+        host.appendChild(pill);
+      } else {
+        host.insertBefore(pill, host.firstChild);
+      }
+    } else if (needsMask) {
+      pill.innerHTML = '';
+      pill.appendChild(buildClippedMaskClone(host));
+    }
+    pill.style.width = pillW + 'px';
+    pill.style.height = pillH + 'px';
+    return pill;
+  }
+
+  function animateHost(host, forceSnap) {
+    var hostKey = host.getAttribute('data-motion-host');
+    if (!hostKey) return;
+
+    var activeBtn = host.querySelector('.active');
+    if (!activeBtn) {
+      var oldPill = host.querySelector(':scope > .motion-pill');
+      if (oldPill) oldPill.style.opacity = '0';
+      return;
+    }
+
+    var m = measureInset(host, activeBtn);
+    if (!m) return;
+
+    var pill = ensurePill(host, m.pillW, m.pillH);
+    pill.style.opacity = '1';
+
+    var to = m.rect;
+    var radius = m.radius;
+    var targetId = getTargetId(activeBtn);
+    var entry = cache[hostKey];
+
+    if (!forceSnap && entry && entry.rafId && entry.targetId === targetId &&
+        Math.abs(entry.rect.t - to.t) < 0.5 &&
+        Math.abs(entry.rect.r - to.r) < 0.5 &&
+        Math.abs(entry.rect.b - to.b) < 0.5 &&
+        Math.abs(entry.rect.l - to.l) < 0.5) {
+      if (entry.st) {
+        var curCp = clipString(entry.st, radius);
+        pill.style.clipPath = curCp;
+        pill.style.webkitClipPath = curCp;
+      }
+      return;
+    }
+
+    if (entry && entry.rafId) {
+      global.cancelAnimationFrame(entry.rafId);
+      entry.rafId = null;
+    }
+
+    var prev = host.__st
+      ? { t: host.__st.t, r: host.__st.r, b: host.__st.b, l: host.__st.l }
+      : (entry && entry.st ? { t: entry.st.t, r: entry.st.r, b: entry.st.b, l: entry.st.l } : null);
+
+    var sameTarget = entry && entry.targetId === targetId;
+    var tinyDelta = prev &&
+      Math.abs(to.t - prev.t) < 0.5 &&
+      Math.abs(to.r - prev.r) < 0.5 &&
+      Math.abs(to.b - prev.b) < 0.5 &&
+      Math.abs(to.l - prev.l) < 0.5;
+
+    if (forceSnap || !prev || (sameTarget && tinyDelta) || prefersReducedMotion()) {
+      var snapped = { t: to.t, r: to.r, b: to.b, l: to.l };
+      host.__st = snapped;
+      cache[hostKey] = { st: snapped, rect: to, targetId: targetId, rafId: null };
+      pill.style.clipPath = clipString(snapped, radius);
+      pill.style.webkitClipPath = clipString(snapped, radius);
+      return;
+    }
+
+    // Exact leading-edge-first / trailing-edge-catches-up logic from src/motion.ts
+    var st = { t: prev.t, r: prev.r, b: prev.b, l: prev.l };
+    var from = { t: prev.t, r: prev.r, b: prev.b, l: prev.l };
+    host.__st = st;
+
+    var vertical = Math.abs(to.t - prev.t) > Math.abs(to.l - prev.l);
+    var fwd = vertical ? to.t > prev.t : to.l > prev.l;
+    var lead = vertical ? (fwd ? 'b' : 't') : (fwd ? 'r' : 'l');
+    var trail = vertical ? (fwd ? 't' : 'b') : (fwd ? 'l' : 'r');
+    var cross0 = vertical ? 'l' : 't';
+    var cross1 = vertical ? 'r' : 'b';
+
+    var LEAD_MS = 360;
+    var TRAIL_MS = 550;
+    var CROSS_MS = 450;
+    var nowFn = function () {
+      return (global.performance && global.performance.now) ? global.performance.now() : Date.now();
+    };
+    var startTs = nowFn();
+
+    var paint = function () {
+      var cp = clipString(st, radius);
+      pill.style.clipPath = cp;
+      pill.style.webkitClipPath = cp;
+    };
+
+    paint();
+
+    var step = function () {
+      var elapsed = Math.max(0, nowFn() - startTs);
+
+      var pLead = Math.min(1, elapsed / LEAD_MS);
+      var pTrail = Math.min(1, elapsed / TRAIL_MS);
+      var pCross = Math.min(1, elapsed / CROSS_MS);
+
+      st[lead] = from[lead] + (to[lead] - from[lead]) * easePower3Out(pLead);
+      st[trail] = from[trail] + (to[trail] - from[trail]) * easePower3InOut(pTrail);
+      st[cross0] = from[cross0] + (to[cross0] - from[cross0]) * easePower3InOut(pCross);
+      st[cross1] = from[cross1] + (to[cross1] - from[cross1]) * easePower3InOut(pCross);
+
+      paint();
+
+      if (elapsed < TRAIL_MS) {
+        var nextId = global.requestAnimationFrame(step);
+        cache[hostKey] = { st: st, rect: to, targetId: targetId, rafId: nextId };
+      } else {
+        st.t = to.t; st.r = to.r; st.b = to.b; st.l = to.l;
+        paint();
+        cache[hostKey] = { st: { t: to.t, r: to.r, b: to.b, l: to.l }, rect: to, targetId: targetId, rafId: null };
+      }
+    };
+
+    var firstId = global.requestAnimationFrame(step);
+    cache[hostKey] = { st: st, rect: to, targetId: targetId, rafId: firstId };
+  }
+
+  function syncAll(forceSnap) {
+    var hosts = document.querySelectorAll('[data-motion-host]');
+    for (var i = 0; i < hosts.length; i++) {
+      animateHost(hosts[i], Boolean(forceSnap));
+    }
+  }
+
+  var resizeTimer = null;
+  global.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { syncAll(true); }, 90);
+  });
+
+  Fanstodo.Motion = {
+    syncAll: syncAll
+  };
+})(window);
+
+/* ==========================================================================
+   Fanstodo Meniscus Dock — Molten SVG Pocket + Draggable Spring Bead
+   "The active tab doesn't slide — the bar melts."
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Fanstodo = (global.Fanstodo = global.Fanstodo || {});
+  var U = Fanstodo.Utils;
+  var S = Fanstodo.Store;
+
+  var TABS = [
+    { id: 'dashboard', label: 'Dashboard', icon: 'dashboard', rgb: [132, 204, 22], fg: '#052E16' },
+    { id: 'list',      label: 'Daftar',    icon: 'listMode',  rgb: [250, 204, 21], fg: '#422006' },
+    { id: 'today',     label: 'Hari Ini',  icon: 'today',     rgb: [251, 146, 60], fg: '#431407' },
+    { id: 'board',     label: 'Papan',     icon: 'boardMode', rgb: [56, 189, 248], fg: '#082F49' },
+    { id: 'upcoming',  label: 'Terjadwal', icon: 'upcoming',  rgb: [244, 63, 94],  fg: '#FFFFFF' }
+  ];
+
+  var BAR_HEIGHT = 60;
+  var BAR_RADIUS = 22;
+  var POCKET_DEPTH = 25;
+  var SHOULDER_W = 46;
+  var BEAD_R = 21;
+
+  var dom = null;
+  var state = {
+    x: 0,
+    vx: 0,
+    targetX: 0,
+    activeIdx: 0,
+    hoverIdx: 0,
+    width: 0,
+    centers: [],
+    dragging: false,
+    dragStartX: 0,
+    dragStartBeadX: 0,
+    didDragMove: false,
+    rafId: null,
+    lastTs: 0,
+    meltDepth: POCKET_DEPTH
+  };
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function rgbString(rgb, alpha) {
+    if (alpha !== undefined) {
+      return 'rgba(' + Math.round(rgb[0]) + ',' + Math.round(rgb[1]) + ',' + Math.round(rgb[2]) + ',' + alpha + ')';
+    }
+    return 'rgb(' + Math.round(rgb[0]) + ',' + Math.round(rgb[1]) + ',' + Math.round(rgb[2]) + ')';
+  }
+
+  function sampleColorAtX(x) {
+    var cs = state.centers;
+    if (!cs.length) return TABS[0].rgb;
+    if (x <= cs[0]) return TABS[0].rgb;
+    if (x >= cs[cs.length - 1]) return TABS[cs.length - 1].rgb;
+    for (var i = 0; i < cs.length - 1; i++) {
+      if (x >= cs[i] && x <= cs[i + 1]) {
+        var span = cs[i + 1] - cs[i];
+        var t = span > 0 ? (x - cs[i]) / span : 0;
+        var a = TABS[i].rgb;
+        var b = TABS[i + 1].rgb;
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+      }
+    }
+    return TABS[0].rgb;
+  }
+
+  function nearestTabIdx(x) {
+    var cs = state.centers;
+    if (!cs.length) return 0;
+    var best = 0;
+    var bestDist = Infinity;
+    for (var i = 0; i < cs.length; i++) {
+      var d = Math.abs(x - cs[i]);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    return best;
+  }
+
+  /* Smooth parametric SVG meniscus pocket path along top edge of bar */
+  function buildBarPath(w, h, bx, depth) {
+    var r = Math.min(BAR_RADIUS, w * 0.22, h * 0.45);
+    var minBx = r + 24;
+    var maxBx = Math.max(minBx, w - r - 24);
+    var safeBx = clamp(bx, minBx, maxBx);
+    var s = clamp(SHOULDER_W, 24, Math.min(safeBx - r, (w - safeBx) - r));
+    var d = clamp(depth, 0, h - 18);
+
+    var leftEdge = safeBx - s;
+    var rightEdge = safeBx + s;
+    var c1x = safeBx - s * 0.54;
+    var c2x = safeBx - BEAD_R * 1.12;
+    var c3x = safeBx + BEAD_R * 1.12;
+    var c4x = safeBx + s * 0.54;
+
+    return (
+      'M ' + r.toFixed(2) + ' 0 ' +
+      'L ' + leftEdge.toFixed(2) + ' 0 ' +
+      'C ' + c1x.toFixed(2) + ' 0, ' + c2x.toFixed(2) + ' ' + d.toFixed(2) + ', ' + safeBx.toFixed(2) + ' ' + d.toFixed(2) + ' ' +
+      'C ' + c3x.toFixed(2) + ' ' + d.toFixed(2) + ', ' + c4x.toFixed(2) + ' 0, ' + rightEdge.toFixed(2) + ' 0 ' +
+      'L ' + (w - r).toFixed(2) + ' 0 ' +
+      'Q ' + w.toFixed(2) + ' 0, ' + w.toFixed(2) + ' ' + r.toFixed(2) + ' ' +
+      'L ' + w.toFixed(2) + ' ' + (h - r).toFixed(2) + ' ' +
+      'Q ' + w.toFixed(2) + ' ' + h.toFixed(2) + ', ' + (w - r).toFixed(2) + ' ' + h.toFixed(2) + ' ' +
+      'L ' + r.toFixed(2) + ' ' + h.toFixed(2) + ' ' +
+      'Q 0 ' + h.toFixed(2) + ', 0 ' + (h - r).toFixed(2) + ' ' +
+      'L 0 ' + r.toFixed(2) + ' ' +
+      'Q 0 0, ' + r.toFixed(2) + ' 0 Z'
+    );
+  }
+
+  function buildGooNeckPath(bx, meltFactor) {
+    var wSpan = 16 + meltFactor * 16;
+    var neckTopY = -2;
+    var neckBotY = 18;
+    return (
+      'M ' + (bx - wSpan).toFixed(2) + ' ' + neckBotY + ' ' +
+      'Q ' + (bx - wSpan * 0.35).toFixed(2) + ' 6, ' + (bx - 12).toFixed(2) + ' ' + neckTopY + ' ' +
+      'L ' + (bx + 12).toFixed(2) + ' ' + neckTopY + ' ' +
+      'Q ' + (bx + wSpan * 0.35).toFixed(2) + ' 6, ' + (bx + wSpan).toFixed(2) + ' ' + neckBotY + ' Z'
+    );
+  }
+
+  function resolveTabIdxFromStore() {
+    var ui = S.getUI();
+    if (ui.activeView !== 'todo') return 0; // Dashboard
+    if (ui.displayMode === 'board') return 3; // Papan
+    if (ui.filterDue === 'today') return 2; // Hari Ini
+    if (ui.filterDue === 'upcoming') return 4; // Terjadwal
+    return 1; // Daftar
+  }
+
+  function applyTabAction(idx) {
+    var tab = TABS[idx] || TABS[0];
+    if (tab.id === 'dashboard') {
+      S.navigate({ activeView: 'dashboard' });
+    } else if (tab.id === 'list') {
+      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'all', projectId: null, areaId: null });
+    } else if (tab.id === 'today') {
+      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'today', projectId: null, areaId: null });
+    } else if (tab.id === 'board') {
+      S.navigate({ activeView: 'todo', displayMode: 'board', due: 'all', projectId: null, areaId: null });
+    } else if (tab.id === 'upcoming') {
+      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'upcoming', projectId: null, areaId: null });
+    }
+  }
+
+  function measureGeometry() {
+    if (!dom || !dom.dock) return false;
+    var rect = dom.dock.getBoundingClientRect();
+    if (rect.width <= 0) return false;
+    state.width = rect.width;
+    var centers = [];
+    for (var i = 0; i < dom.buttons.length; i++) {
+      var bRect = dom.buttons[i].getBoundingClientRect();
+      centers.push((bRect.left - rect.left) + bRect.width / 2);
+    }
+    state.centers = centers;
+    dom.svg.setAttribute('viewBox', '0 0 ' + rect.width.toFixed(1) + ' ' + BAR_HEIGHT);
+    dom.svg.setAttribute('width', rect.width.toFixed(1));
+    dom.svg.setAttribute('height', String(BAR_HEIGHT));
+    if (dom.gooSvg) {
+      dom.gooSvg.setAttribute('viewBox', '0 -28 ' + rect.width.toFixed(1) + ' ' + (BAR_HEIGHT + 28));
+    }
+    return true;
+  }
+
+  function paint() {
+    if (!dom || !state.width) return;
+    var bx = state.x;
+    var speed = Math.abs(state.vx);
+    var meltNorm = state.dragging ? 0.55 : clamp(speed / 900, 0, 1);
+
+    // Pocket gently softens while dragging/gliding fast, then hugs deeply when settled
+    var targetDepth = POCKET_DEPTH - meltNorm * 10;
+    state.meltDepth += (targetDepth - state.meltDepth) * 0.28;
+
+    var d = buildBarPath(state.width, BAR_HEIGHT, bx, state.meltDepth);
+    dom.barPath.setAttribute('d', d);
+    if (dom.barStroke) dom.barStroke.setAttribute('d', d);
+
+    if (dom.gooNeck) {
+      dom.gooNeck.setAttribute('d', buildGooNeckPath(bx, meltNorm));
+      dom.gooNeck.style.opacity = meltNorm > 0.04 ? String(Math.min(0.9, meltNorm * 1.35)) : '0';
+    }
+
+    var rgb = sampleColorAtX(bx);
+    var hoverIdx = nearestTabIdx(bx);
+    var tab = TABS[hoverIdx] || TABS[0];
+
+    // Bead rises smoothly slightly during melt/motion and glows with interpolated RGB
+    var beadY = -18 + meltNorm * 5;
+    var scaleX = 1 + meltNorm * 0.12;
+    var scaleY = 1 - meltNorm * 0.07;
+
+    dom.bead.style.transform =
+      'translate3d(' + (bx - BEAD_R).toFixed(2) + 'px, ' + beadY.toFixed(2) + 'px, 0) ' +
+      'scale(' + scaleX.toFixed(3) + ', ' + scaleY.toFixed(3) + ')';
+    dom.bead.style.background = rgbString(rgb);
+    dom.bead.style.color = tab.fg;
+    dom.bead.style.boxShadow =
+      '0 8px 22px ' + rgbString(rgb, 0.42) + ', inset 0 1px 1px rgba(255,255,255,0.45)';
+
+    if (state.hoverIdx !== hoverIdx || !dom.beadIcon.innerHTML) {
+      state.hoverIdx = hoverIdx;
+      dom.beadIcon.innerHTML = U.ICONS[tab.icon] || '';
+    }
+
+    for (var i = 0; i < dom.buttons.length; i++) {
+      var isCur = i === hoverIdx;
+      dom.buttons[i].classList.toggle('is-active', isCur);
+      dom.buttons[i].setAttribute('aria-current', isCur ? 'page' : 'false');
+    }
+  }
+
+  function startLoop() {
+    if (state.rafId) return;
+    state.lastTs = 0;
+
+    var tick = function (now) {
+      if (!state.lastTs) state.lastTs = now;
+      var dt = Math.min(0.04, Math.max(0.001, (now - state.lastTs) / 1000));
+      state.lastTs = now;
+
+      if (!state.dragging) {
+        if (prefersReducedMotion()) {
+          state.x = state.targetX;
+          state.vx = 0;
+        } else {
+          // Crisp critically-slightly-underdamped spring
+          var stiffness = 270;
+          var damping = 24;
+          var force = (state.targetX - state.x) * stiffness;
+          var accel = force - state.vx * damping;
+          state.vx += accel * dt;
+          state.x += state.vx * dt;
+        }
+      }
+
+      paint();
+
+      var settled = !state.dragging &&
+        Math.abs(state.targetX - state.x) < 0.15 &&
+        Math.abs(state.vx) < 1.5 &&
+        Math.abs(state.meltDepth - POCKET_DEPTH) < 0.2;
+
+      if (settled) {
+        state.x = state.targetX;
+        state.vx = 0;
+        state.meltDepth = POCKET_DEPTH;
+        paint();
+        state.rafId = null;
+      } else {
+        state.rafId = global.requestAnimationFrame(tick);
+      }
+    };
+
+    state.rafId = global.requestAnimationFrame(tick);
+  }
+
+  function selectTab(idx, animate) {
+    if (!measureGeometry()) return;
+    var safeIdx = clamp(idx, 0, TABS.length - 1);
+    state.activeIdx = safeIdx;
+    state.targetX = state.centers[safeIdx] || 0;
+    if (animate === false || prefersReducedMotion()) {
+      state.x = state.targetX;
+      state.vx = 0;
+      state.meltDepth = POCKET_DEPTH;
+      paint();
+      return;
+    }
+    startLoop();
+  }
+
+  function syncFromStore(snap) {
+    if (!dom) return;
+    var idx = resolveTabIdxFromStore();
+    if (!state.dragging) {
+      selectTab(idx, snap !== true);
+    }
+  }
+
+  function buildDOM() {
+    var root = document.getElementById('meniscus-dock-root');
+    if (!root) return null;
+
+    var tabsHTML = TABS.map(function (t, i) {
+      return (
+        '<button type="button" class="meniscus-tab" data-meniscus-idx="' + i + '" aria-label="' + U.escapeHTML(t.label) + '">' +
+        '<span class="meniscus-tab-icon">' + (U.ICONS[t.icon] || '') + '</span>' +
+        '<span class="meniscus-tab-label">' + U.escapeHTML(t.label) + '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    root.innerHTML =
+      '<div class="meniscus-dock" id="meniscus-dock" role="navigation" aria-label="Navigasi Cepat Meniscus">' +
+      '<svg class="meniscus-goo-svg" aria-hidden="true">' +
+      '<defs>' +
+      '<filter id="meniscus-goo-filter">' +
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />' +
+      '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />' +
+      '<feComposite in="SourceGraphic" in2="goo" operator="atop" />' +
+      '</filter>' +
+      '</defs>' +
+      '<g filter="url(#meniscus-goo-filter)">' +
+      '<path class="meniscus-goo-neck"></path>' +
+      '</g>' +
+      '</svg>' +
+      '<svg class="meniscus-bar-svg" aria-hidden="true">' +
+      '<path class="meniscus-bar-fill"></path>' +
+      '<path class="meniscus-bar-stroke"></path>' +
+      '</svg>' +
+      '<button type="button" class="meniscus-bead" id="meniscus-bead" aria-label="Geser untuk berpindah tampilan">' +
+      '<span class="meniscus-bead-icon"></span>' +
+      '</button>' +
+      '<div class="meniscus-tabs">' + tabsHTML + '</div>' +
+      '</div>';
+
+    var dock = root.querySelector('#meniscus-dock');
+    return {
+      root: root,
+      dock: dock,
+      svg: root.querySelector('.meniscus-bar-svg'),
+      gooSvg: root.querySelector('.meniscus-goo-svg'),
+      gooNeck: root.querySelector('.meniscus-goo-neck'),
+      barPath: root.querySelector('.meniscus-bar-fill'),
+      barStroke: root.querySelector('.meniscus-bar-stroke'),
+      bead: root.querySelector('#meniscus-bead'),
+      beadIcon: root.querySelector('.meniscus-bead-icon'),
+      buttons: Array.prototype.slice.call(root.querySelectorAll('.meniscus-tab'))
+    };
+  }
+
+  function bindEvents() {
+    if (!dom || !dom.dock) return;
+
+    var lastPreviewIdx = -1;
+
+    var finishDrag = function (clientX) {
+      if (!state.dragging) return;
+      state.dragging = false;
+      dom.dock.classList.remove('is-dragging');
+      var dockRect = dom.dock.getBoundingClientRect();
+      var relX = clamp(clientX - dockRect.left, state.centers[0] || 0, state.centers[state.centers.length - 1] || state.width);
+      var targetIdx = state.didDragMove ? nearestTabIdx(relX) : state.activeIdx;
+      selectTab(targetIdx, true);
+      applyTabAction(targetIdx);
+      lastPreviewIdx = -1;
+    };
+
+    dom.bead.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      measureGeometry();
+      state.dragging = true;
+      state.didDragMove = false;
+      state.dragStartX = e.clientX;
+      state.dragStartBeadX = state.x;
+      state.vx = 0;
+      dom.dock.classList.add('is-dragging');
+      if (dom.bead.setPointerCapture) {
+        try { dom.bead.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      startLoop();
+    });
+
+    dom.dock.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('#meniscus-bead')) return;
+      var btn = e.target.closest('.meniscus-tab');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-meniscus-idx'), 10);
+      if (isNaN(idx)) return;
+      measureGeometry();
+      state.dragging = true;
+      state.didDragMove = false;
+      state.dragStartX = e.clientX;
+      state.dragStartBeadX = state.x;
+      state.targetX = state.centers[idx];
+      state.activeIdx = idx;
+      dom.dock.classList.add('is-dragging');
+      if (dom.dock.setPointerCapture) {
+        try { dom.dock.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      startLoop();
+    });
+
+    global.addEventListener('pointermove', function (e) {
+      if (!state.dragging || !state.centers.length) return;
+      var dx = e.clientX - state.dragStartX;
+      if (Math.abs(dx) > 4) state.didDragMove = true;
+      if (!state.didDragMove) return;
+
+      var minX = state.centers[0];
+      var maxX = state.centers[state.centers.length - 1];
+      var nextX = clamp(state.dragStartBeadX + dx, minX, maxX);
+      state.vx = (nextX - state.x) * 42;
+      state.x = nextX;
+      state.targetX = nextX;
+
+      var nearIdx = nearestTabIdx(nextX);
+      if (nearIdx !== lastPreviewIdx) {
+        lastPreviewIdx = nearIdx;
+        applyTabAction(nearIdx);
+      }
+      paint();
+    });
+
+    global.addEventListener('pointerup', function (e) {
+      if (!state.dragging) return;
+      finishDrag(e.clientX);
+    });
+
+    global.addEventListener('pointercancel', function (e) {
+      if (!state.dragging) return;
+      finishDrag(e.clientX);
+    });
+
+    global.addEventListener('resize', function () {
+      syncFromStore(true);
+    });
+  }
+
+  function init() {
+    dom = buildDOM();
+    if (!dom) return;
+    bindEvents();
+    syncFromStore(true);
+  }
+
+  Fanstodo.Meniscus = {
+    init: init,
+    syncFromStore: syncFromStore,
+    selectTab: selectTab,
+    getState: function () { return state; },
+    TABS: TABS
+  };
+})(window);
+
+/* ==========================================================================
    Fanstodo Renderer — Apple Reminders (iOS 18 HIG) Dashboard, Calendar & Kanban
    ========================================================================== */
 (function (global) {
@@ -7605,6 +8658,8 @@ button {
       btn.classList.toggle('active', isAct);
       btn.setAttribute('aria-current', isAct ? 'page' : 'false');
     });
+
+    if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
   }
 
   /* ---------------- Shared Toolbar: Daftar | Papan + Filter ---------------- */
@@ -7616,7 +8671,7 @@ button {
     var html = '<div class="view-toolbar">';
     if (showModeSwitcher) {
       html +=
-        '<div class="mode-switcher" role="tablist" aria-label="Mode tampilan To Do">' +
+        '<div class="mode-switcher" data-motion-host="todo-mode" role="tablist" aria-label="Mode tampilan To Do">' +
         '<button type="button" class="mode-btn' + (!isBoard ? ' active' : '') + '" data-set-mode="list" role="tab" aria-selected="' + (!isBoard) + '">' +
         U.ICONS.listMode + '<span>Daftar</span></button>' +
         '<button type="button" class="mode-btn' + (isBoard ? ' active' : '') + '" data-set-mode="board" role="tab" aria-selected="' + isBoard + '">' +
@@ -7660,11 +8715,13 @@ button {
         { k: 'upcoming', t: 'Terjadwal', c: dueCounts.upcoming },
         { k: 'none', t: 'Tanpa Tenggat', c: dueCounts.none }
       ];
+      html += '<div class="ios-due-pills" data-motion-host="due-filters">';
       dueOpts.forEach(function (o) {
         html +=
           '<button type="button" class="filter-chip' + (ui.filterDue === o.k ? ' active' : '') + '" data-filter-due="' + o.k + '">' +
           '<span>' + o.t + '</span><span class="filter-chip-count">' + o.c + '</span></button>';
       });
+      html += '</div>';
     }
     if (S.hasActiveFilters()) {
       html += '<button type="button" class="btn-ghost" style="padding:4px 8px;font-size:12px" id="reset-filters-btn">Reset</button>';
@@ -8182,7 +9239,7 @@ button {
 
     agendaHTML +=
       '<div class="ios-quick-toolbar" aria-label="Toolbar cepat jadwal dan proyek">' +
-      '<div class="ios-quick-pills">' +
+      '<div class="ios-quick-pills" data-motion-host="dash-quick-pills" data-motion-mask="true">' +
       '<button type="button" class="ios-quick-pill' + (isTodayActive ? ' active' : '') + '" data-quick-date-pill="today">Hari Ini</button>' +
       '<button type="button" class="ios-quick-pill' + (isTomorrowActive ? ' active' : '') + '" data-quick-date-pill="tomorrow">Besok</button>' +
       '<button type="button" class="ios-quick-pill' + (isNextWeekActive ? ' active' : '') + '" data-quick-date-pill="nextweek">Minggu Depan</button>' +
@@ -8234,7 +9291,7 @@ button {
       : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai';
 
     var html =
-      '<header class="ios-sticky-header">' +
+      '<header class="ios-sticky-header is-todo-header">' +
       '<div class="ios-sticky-header-inner">' +
       '<div class="ios-title-block">' +
       '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
@@ -8273,7 +9330,7 @@ button {
     } else {
       html += '<div class="task-list ios-grouped-rows">';
       activeTasks.forEach(function (t) {
-        html += renderTaskRow(t, { draggable: true, showColBadge: true });
+        html += renderTaskRow(t, { draggable: true, showColBadge: true, showPin: true });
       });
       html += '</div>';
     }
@@ -8324,6 +9381,7 @@ button {
       var colInp = document.getElementById('new-kanban-col-input');
       if (colInp) colInp.focus();
     }
+    if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
   }
 
   Fanstodo.Render = {
@@ -8847,6 +9905,7 @@ button {
     var bd = document.getElementById('sidebar-backdrop');
     if (sb) sb.classList.add('open');
     if (bd) bd.classList.add('visible');
+    if (Fanstodo.Motion) setTimeout(function () { Fanstodo.Motion.syncAll(true); }, 30);
   }
 
   function closeSidebar() {
@@ -8862,6 +9921,7 @@ button {
     if (!el) return;
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
+    if (Fanstodo.Motion) setTimeout(function () { Fanstodo.Motion.syncAll(true); }, 20);
   }
 
   function closeModal(id) {
@@ -9831,33 +10891,28 @@ button {
         if (btn) {
           var targetNav = btn.getAttribute('data-nav');
           if (targetNav === 'todo') {
-            S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
+            S.navigate({ activeView: 'todo', due: 'all', projectId: null, areaId: null });
+          } else {
+            S.navigate({ activeView: targetNav });
           }
-          S.setActiveView(targetNav);
           closeSidebar();
           return;
         }
         var smartBtn = e.target.closest('[data-smart-due]');
         if (smartBtn) {
-          S.setDisplayMode('list');
-          S.setFilter({ due: smartBtn.getAttribute('data-smart-due'), projectId: null, areaId: null, source: 'nav' });
-          S.setActiveView('todo');
+          S.navigate({ activeView: 'todo', displayMode: 'list', due: smartBtn.getAttribute('data-smart-due'), projectId: null, areaId: null });
           closeSidebar();
           return;
         }
         var projBtn = e.target.closest('[data-filter-project]');
         if (projBtn) {
-          S.setDisplayMode('list');
-          S.setFilter({ due: 'all', projectId: projBtn.getAttribute('data-filter-project'), areaId: null, source: 'nav' });
-          S.setActiveView('todo');
+          S.navigate({ activeView: 'todo', displayMode: 'list', due: 'all', projectId: projBtn.getAttribute('data-filter-project'), areaId: null });
           closeSidebar();
           return;
         }
         var areaBtn = e.target.closest('[data-filter-area]');
         if (areaBtn) {
-          S.setDisplayMode('list');
-          S.setFilter({ due: 'all', projectId: null, areaId: areaBtn.getAttribute('data-filter-area'), source: 'nav' });
-          S.setActiveView('todo');
+          S.navigate({ activeView: 'todo', displayMode: 'list', due: 'all', projectId: null, areaId: areaBtn.getAttribute('data-filter-area') });
           closeSidebar();
         }
       });
@@ -9874,8 +10929,12 @@ button {
 
     var qfBtn = document.getElementById('quick-find-trigger');
     var mSearchBtn = document.getElementById('mobile-search-btn');
+    var mQuickAddBtn = document.getElementById('mobile-quick-add-btn');
+    var mSettingsBtn = document.getElementById('mobile-settings-btn');
     if (qfBtn) qfBtn.addEventListener('click', openQuickFind);
     if (mSearchBtn) mSearchBtn.addEventListener('click', openQuickFind);
+    if (mQuickAddBtn) mQuickAddBtn.addEventListener('click', function () { openMobileQuickAdd(); });
+    if (mSettingsBtn) mSettingsBtn.addEventListener('click', openSettingsModal);
 
     var fab = document.getElementById('mobile-fab');
     if (fab) fab.addEventListener('click', function () { openMobileQuickAdd(); });
@@ -10349,6 +11408,7 @@ button {
       btn.addEventListener('click', function () {
         createListType = btn.getAttribute('data-create-type');
         updateCreateListModalUI();
+        if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
       });
     });
 
@@ -10385,7 +11445,11 @@ button {
     if (themeSegment) {
       themeSegment.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-theme-choice]');
-        if (btn) { Fanstodo.App.setThemePreference(btn.getAttribute('data-theme-choice')); updateSettingsUI(); }
+        if (btn) {
+          Fanstodo.App.setThemePreference(btn.getAttribute('data-theme-choice'));
+          updateSettingsUI();
+          if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
+        }
       });
     }
 
@@ -10623,6 +11687,7 @@ button {
 
     // Keep sidebar counts & project progress rings live
     R.renderSidebar();
+    if (Fanstodo.Meniscus) Fanstodo.Meniscus.syncFromStore();
 
     // Avoid re-rendering main view if editing project title/notes or Kanban column title inline
     var activeEl = document.activeElement;
@@ -10730,6 +11795,7 @@ button {
     S.subscribe(renderAll);
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
+    if (Fanstodo.Meniscus) Fanstodo.Meniscus.init();
     if (Fanstodo.Security) Fanstodo.Security.init();
     renderAll({ source: 'init' });
     startPeriodicWatchers();

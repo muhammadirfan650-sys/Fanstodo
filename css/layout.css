@@ -285,7 +285,7 @@
 .ios-page-body {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 18px 24px 64px;
+  padding: 18px 24px 118px;
   width: 100%;
 }
 
@@ -295,7 +295,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px 24px 14px;
+  padding: 14px 24px 96px;
 }
 
 @keyframes viewFadeIn {
@@ -432,30 +432,16 @@
   }
 
   .ios-page-body {
-    padding: 12px 14px calc(var(--mobile-nav-height) + 22px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 14px calc(112px + env(safe-area-inset-bottom, 0px));
   }
 
   .main-canvas.board-mode .ios-page-body {
-    padding: 10px 12px calc(var(--mobile-nav-height) + 8px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px calc(102px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* iOS 18 Translucent Bottom Navigation Bar */
+  /* Replaced by unified Meniscus Floating Liquid Bead Dock */
   .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: center;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
-    padding: 4px 8px env(safe-area-inset-bottom, 0px);
-    background: var(--vibrancy-bg);
-    backdrop-filter: var(--vibrancy-blur);
-    -webkit-backdrop-filter: var(--vibrancy-blur);
-    border-top: 1px solid var(--vibrancy-border);
-    box-shadow: var(--vibrancy-highlight);
-    z-index: 22;
+    display: none !important;
   }
 
   .bottom-nav-btn {

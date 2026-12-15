@@ -25,9 +25,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./css/tokens.css?v=7" />
-  <link rel="stylesheet" href="./css/layout.css?v=7" />
-  <link rel="stylesheet" href="./css/components.css?v=7" />
+  <link rel="stylesheet" href="./css/tokens.css?v=10" />
+  <link rel="stylesheet" href="./css/layout.css?v=10" />
+  <link rel="stylesheet" href="./css/components.css?v=10" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -56,7 +56,7 @@
         </button>
       </div>
 
-      <nav id="sidebar-nav" class="sidebar-scroll" aria-label="Daftar tampilan dan proyek">
+      <nav id="sidebar-nav" class="sidebar-scroll" data-motion-host="sidebar" data-motion-mask="true" aria-label="Daftar tampilan dan proyek">
         <!-- Rendered dynamically by render.js -->
       </nav>
 
@@ -92,8 +92,14 @@
         </button>
         <div id="mobile-header-title" class="mobile-header-title">Dashboard</div>
         <div class="mobile-header-actions">
+          <button id="mobile-quick-add-btn" class="icon-btn touch-target" type="button" aria-label="Tambah tugas baru" style="color:var(--accent-today)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
           <button id="mobile-search-btn" class="icon-btn touch-target" type="button" aria-label="Cari tugas">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button id="mobile-settings-btn" class="icon-btn touch-target" type="button" aria-label="Pengaturan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -104,6 +110,9 @@
           <!-- Rendered dynamically by render.js -->
         </div>
       </main>
+
+      <!-- Floating Meniscus Liquid Bead Navigation Dock (Desktop & Mobile) -->
+      <div id="meniscus-dock-root" class="meniscus-dock-root"></div>
     </div>
 
     <!-- Detail Backdrop (mobile / tablet) -->
@@ -196,7 +205,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="segmented-control" role="tablist">
+      <div class="segmented-control" data-motion-host="create-type" role="tablist">
         <button type="button" class="segment-btn active" data-create-type="project">Project</button>
         <button type="button" class="segment-btn" data-create-type="area">Area</button>
       </div>
@@ -258,7 +267,7 @@
             <div class="settings-label">Tampilan Warna</div>
             <div class="settings-desc">Pilih tema terang, gelap lembut, atau ikuti sistem.</div>
           </div>
-          <div class="segmented-control compact" id="theme-segment">
+          <div class="segmented-control compact" id="theme-segment" data-motion-host="settings-theme">
             <button type="button" class="segment-btn" data-theme-choice="light">Terang</button>
             <button type="button" class="segment-btn" data-theme-choice="dark">Gelap</button>
             <button type="button" class="segment-btn" data-theme-choice="system">Sistem</button>
@@ -416,13 +425,15 @@
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts in clean dependency order (works on file:// and http://) -->
-  <script defer src="./js/utils.js?v=7"></script>
-  <script defer src="./js/security.js?v=7"></script>
-  <script defer src="./js/store.js?v=7"></script>
-  <script defer src="./js/sheets.js?v=7"></script>
-  <script defer src="./js/render.js?v=7"></script>
-  <script defer src="./js/detail.js?v=7"></script>
-  <script defer src="./js/interactions.js?v=7"></script>
-  <script defer src="./js/app.js?v=7"></script>
+  <script defer src="./js/utils.js?v=10"></script>
+  <script defer src="./js/security.js?v=10"></script>
+  <script defer src="./js/store.js?v=10"></script>
+  <script defer src="./js/sheets.js?v=10"></script>
+  <script defer src="./js/motion.js?v=10"></script>
+  <script defer src="./js/meniscus.js?v=10"></script>
+  <script defer src="./js/render.js?v=10"></script>
+  <script defer src="./js/detail.js?v=10"></script>
+  <script defer src="./js/interactions.js?v=10"></script>
+  <script defer src="./js/app.js?v=10"></script>
 </body>
 </html>

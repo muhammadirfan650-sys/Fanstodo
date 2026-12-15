@@ -1,7 +1,7 @@
 /* ==========================================================================
    Fanstodo Service Worker — Offline Static Asset Cache (PWA)
    ========================================================================== */
-var CACHE_NAME = 'fanstodo-static-v8';
+var CACHE_NAME = 'fanstodo-static-v11';
 var STATIC_ASSETS = [
   './',
   './index.html',
@@ -9,17 +9,19 @@ var STATIC_ASSETS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './css/tokens.css?v=7',
-  './css/layout.css?v=7',
-  './css/components.css?v=7',
-  './js/utils.js?v=7',
-  './js/security.js?v=7',
-  './js/store.js?v=7',
-  './js/sheets.js?v=7',
-  './js/render.js?v=7',
-  './js/detail.js?v=7',
-  './js/interactions.js?v=7',
-  './js/app.js?v=7'
+  './css/tokens.css?v=10',
+  './css/layout.css?v=10',
+  './css/components.css?v=10',
+  './js/utils.js?v=10',
+  './js/security.js?v=10',
+  './js/store.js?v=10',
+  './js/sheets.js?v=10',
+  './js/motion.js?v=10',
+  './js/meniscus.js?v=10',
+  './js/render.js?v=10',
+  './js/detail.js?v=10',
+  './js/interactions.js?v=10',
+  './js/app.js?v=10'
 ];
 
 self.addEventListener('install', function (event) {

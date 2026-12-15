@@ -61,6 +61,7 @@
 
     // Keep sidebar counts & project progress rings live
     R.renderSidebar();
+    if (Fanstodo.Meniscus) Fanstodo.Meniscus.syncFromStore();
 
     // Avoid re-rendering main view if editing project title/notes or Kanban column title inline
     var activeEl = document.activeElement;
@@ -168,6 +169,7 @@
     S.subscribe(renderAll);
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
+    if (Fanstodo.Meniscus) Fanstodo.Meniscus.init();
     if (Fanstodo.Security) Fanstodo.Security.init();
     renderAll({ source: 'init' });
     startPeriodicWatchers();
