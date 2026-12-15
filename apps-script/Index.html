@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0B0F19" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F2F2F7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Fanstodo — Manajemen Tugas Minimalis</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,125 +14,133 @@
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem('fanstodo_theme') || 'dark';
+        var pref = localStorage.getItem('fanstodo_theme') || 'light';
         var resolved = pref === 'system'
-          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-          : (pref === 'light' ? 'light' : 'dark');
+          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : (pref === 'dark' ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', resolved);
       } catch (e) {}
     })();
   </script>
       <style>
 /* ==========================================================================
-   Fanstodo Design Tokens — Midnight Glass (Default Dark) & Crisp Frost (Light)
+   Fanstodo Design Tokens — Apple Reminders (iOS 18 HIG) Light & OLED Dark
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Apple System Font Stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
 
-  /* Dark Mode — Midnight Glass (DEFAULT) */
-  --bg-canvas: #0B0F19;
-  --bg-canvas-glow:
-    radial-gradient(circle at 20% 0%, rgba(6, 182, 212, 0.08), transparent 45%),
-    radial-gradient(circle at 86% 92%, rgba(56, 189, 248, 0.05), transparent 46%);
-  --bg-surface: rgba(17, 24, 39, 0.72);
-  --bg-panel: rgba(17, 24, 39, 0.72);
-  --bg-sidebar: rgba(17, 24, 39, 0.72);
-  --bg-column: rgba(24, 33, 52, 0.65);
-  --bg-card: rgba(24, 33, 52, 0.65);
-  --bg-card-solid: #151E30;
-  --bg-elevated: rgba(15, 23, 42, 0.90);
-  --bg-hover: rgba(255, 255, 255, 0.05);
-  --bg-active: rgba(6, 182, 212, 0.14);
-  --bg-subtle: rgba(255, 255, 255, 0.045);
-  --bg-input: rgba(11, 15, 25, 0.60);
-  --bg-backdrop: rgba(4, 7, 15, 0.72);
+  /* Light Mode — iOS System Gray & Pure White (DEFAULT) */
+  --bg-canvas: #F2F2F7;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #FFFFFF;
+  --bg-sidebar: rgba(242, 242, 247, 0.72);
+  --bg-column: rgba(120, 120, 128, 0.08);
+  --bg-card: #FFFFFF;
+  --bg-card-solid: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-hover: rgba(120, 120, 128, 0.10);
+  --bg-active: rgba(0, 122, 255, 0.12);
+  --bg-subtle: rgba(118, 118, 128, 0.12);
+  --bg-input: rgba(118, 118, 128, 0.12);
+  --bg-backdrop: rgba(0, 0, 0, 0.28);
 
-  /* Glassmorphism Specs */
-  --glass-blur: blur(16px);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* iOS 18 Translucent Vibrancy Material (Header, Sidebar, Bottom Bar) */
+  --vibrancy-bg: rgba(242, 242, 247, 0.72);
+  --vibrancy-border: rgba(60, 60, 67, 0.15);
+  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --vibrancy-blur: saturate(180%) blur(20px);
+  --sidebar-ambient:
+    radial-gradient(circle at 18% 12%, rgba(0, 122, 255, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 82%, rgba(255, 149, 0, 0.11), transparent 52%),
+    radial-gradient(circle at 30% 55%, rgba(52, 199, 89, 0.09), transparent 50%);
 
-  /* Borders */
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.14);
-  --border-card: rgba(255, 255, 255, 0.08);
-  --border-calendar-cell: rgba(255, 255, 255, 0.055);
-  --border-checkbox: rgba(148, 163, 184, 0.42);
+  /* Borders & Hairline Dividers */
+  --border-hairline: rgba(60, 60, 67, 0.12);
+  --border-subtle: rgba(60, 60, 67, 0.20);
+  --border-card: rgba(60, 60, 67, 0.08);
+  --border-checkbox: #C7C7CC;
 
   /* Text */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --text-inverse: #042F2E;
+  --text-primary: #000000;
+  --text-secondary: #8E8E93;
+  --text-muted: #8E8E93;
+  --text-inverse: #FFFFFF;
 
-  /* Primary Electric Cyan / Teal & Semantic Accents */
-  --accent-today: #06B6D4;
-  --accent-today-hover: #22D3EE;
-  --accent-today-fg: #042F2E;
-  --accent-today-soft: rgba(6, 182, 212, 0.14);
-  --accent-today-glow: 0 0 20px rgba(6, 182, 212, 0.26);
-  --accent-inbox: #38BDF8;
-  --accent-upcoming: #06B6D4;
-  --accent-upcoming-soft: rgba(6, 182, 212, 0.14);
-  --accent-anytime: #2DD4BF;
-  --accent-someday: #A78BFA;
-  --accent-someday-soft: rgba(167, 139, 250, 0.16);
-  --accent-logbook: #10B981;
-  --accent-logbook-soft: rgba(16, 185, 129, 0.16);
-  --accent-evening: #94A3B8;
-  --accent-danger: #F87171;
-  --accent-danger-soft: rgba(248, 113, 113, 0.16);
-  --accent-warn: #FBBF24;
-  --accent-warn-soft: rgba(251, 191, 36, 0.16);
-  --accent-board: #06B6D4;
+  /* iOS System Semantic Accents */
+  --accent-today: #007AFF;
+  --accent-today-hover: #0066D6;
+  --accent-today-fg: #FFFFFF;
+  --accent-today-soft: rgba(0, 122, 255, 0.12);
+  --accent-red: #FF3B30;
+  --accent-red-soft: rgba(255, 59, 48, 0.12);
+  --accent-orange: #FF9500;
+  --accent-orange-soft: rgba(255, 149, 0, 0.13);
+  --accent-green: #34C759;
+  --accent-green-soft: rgba(52, 199, 89, 0.13);
+  --accent-slate: #1C1C1E;
 
-  /* Kanban Column Top Accent Stripes */
-  --col-accent-todo: #94A3B8;
-  --col-accent-prog: #06B6D4;
-  --col-accent-rev: #8B5CF6;
-  --col-accent-done: #10B981;
-  --col-accent-custom: #F59E0B;
+  --accent-inbox: #007AFF;
+  --accent-upcoming: #FF3B30;
+  --accent-upcoming-soft: rgba(255, 59, 48, 0.12);
+  --accent-anytime: #007AFF;
+  --accent-someday: #AF52DE;
+  --accent-someday-soft: rgba(175, 82, 222, 0.12);
+  --accent-logbook: #34C759;
+  --accent-logbook-soft: rgba(52, 199, 89, 0.13);
+  --accent-evening: #5856D6;
+  --accent-danger: #FF3B30;
+  --accent-danger-soft: rgba(255, 59, 48, 0.12);
+  --accent-warn: #FF9500;
+  --accent-warn-soft: rgba(255, 149, 0, 0.13);
+  --accent-board: #007AFF;
 
-  /* High-Contrast Translucent Label Pills (Dark Midnight Glass) */
-  --lbl-high-bg: rgba(248, 113, 113, 0.16); --lbl-high-fg: #FCA5A5;
-  --lbl-amber-bg: rgba(251, 191, 36, 0.16); --lbl-amber-fg: #FDE68A;
-  --lbl-feat-bg: rgba(6, 182, 212, 0.18); --lbl-feat-fg: #67E8F9;
-  --lbl-bug-bg: rgba(251, 146, 60, 0.18); --lbl-bug-fg: #FDBA74;
-  --lbl-design-bg: rgba(167, 139, 250, 0.18); --lbl-design-fg: #C4B5FD;
-  --lbl-personal-bg: rgba(16, 185, 129, 0.16); --lbl-personal-fg: #6EE7B7;
+  /* Kanban Column Accent Stripes */
+  --col-accent-todo: #8E8E93;
+  --col-accent-prog: #007AFF;
+  --col-accent-rev: #FF9500;
+  --col-accent-done: #34C759;
+  --col-accent-custom: #AF52DE;
 
-  /* Swatches */
-  --swatch-sky: #38BDF8;
-  --swatch-sage: #34D399;
-  --swatch-amber: #FBBF24;
-  --swatch-terracotta: #FB923C;
-  --swatch-lavender: #A78BFA;
-  --swatch-rose: #FB7185;
-  --swatch-slate: #94A3B8;
+  /* iOS Soft Label Pills */
+  --lbl-high-bg: rgba(255, 59, 48, 0.13); --lbl-high-fg: #D70015;
+  --lbl-amber-bg: rgba(255, 149, 0, 0.15); --lbl-amber-fg: #B25000;
+  --lbl-feat-bg: rgba(0, 122, 255, 0.12); --lbl-feat-fg: #0066CC;
+  --lbl-bug-bg: rgba(255, 59, 48, 0.12); --lbl-bug-fg: #C93400;
+  --lbl-design-bg: rgba(175, 82, 222, 0.13); --lbl-design-fg: #8944AB;
+  --lbl-personal-bg: rgba(52, 199, 89, 0.14); --lbl-personal-fg: #248A3D;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
-  --shadow-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-card-hover: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0, 0, 0, 0.38);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+  /* iOS Project / Area Swatches */
+  --swatch-sky: #007AFF;
+  --swatch-sage: #34C759;
+  --swatch-amber: #FF9500;
+  --swatch-terracotta: #FF3B30;
+  --swatch-lavender: #AF52DE;
+  --swatch-rose: #FF2D55;
+  --swatch-slate: #8E8E93;
 
-  /* Radii */
+  /* Flat iOS Surface Elevation (no heavy shadows on grouped cards) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-soft: none;
+  --shadow-card: none;
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.16);
+
+  /* Radii — iOS 18 Rounded Geometry */
   --radius-xs: 6px;
-  --radius-sm: 9px;
-  --radius-md: 13px;
-  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 14px;
   --radius-xl: 20px;
   --radius-full: 9999px;
 
   /* Layout Dimensions */
-  --sidebar-width: 236px;
+  --sidebar-width: 248px;
   --detail-width: 376px;
-  --content-max-width: 1220px;
+  --content-max-width: 1200px;
   --mobile-header-height: 54px;
   --mobile-nav-height: 62px;
 
@@ -145,87 +153,95 @@
 }
 
 /* ==========================================================================
-   Light Mode — Crisp Frost (Clean Alternative)
+   Dark Mode — iOS OLED True Black
    ========================================================================== */
-html[data-theme='light'] {
-  --bg-canvas: #F1F5F9;
-  --bg-canvas-glow:
-    radial-gradient(circle at 20% 0%, rgba(8, 145, 178, 0.08), transparent 45%),
-    radial-gradient(circle at 86% 92%, rgba(56, 189, 248, 0.06), transparent 46%);
-  --bg-surface: rgba(255, 255, 255, 0.85);
-  --bg-panel: rgba(255, 255, 255, 0.82);
-  --bg-sidebar: rgba(248, 250, 252, 0.84);
-  --bg-column: rgba(255, 255, 255, 0.72);
-  --bg-card: rgba(255, 255, 255, 0.88);
-  --bg-card-solid: #FFFFFF;
-  --bg-elevated: rgba(255, 255, 255, 0.94);
-  --bg-hover: rgba(15, 23, 42, 0.045);
-  --bg-active: rgba(8, 145, 178, 0.11);
-  --bg-subtle: rgba(15, 23, 42, 0.04);
-  --bg-input: rgba(241, 245, 249, 0.85);
-  --bg-backdrop: rgba(15, 23, 42, 0.36);
+html[data-theme='dark'] {
+  --bg-canvas: #000000;
+  --bg-surface: #1C1C1E;
+  --bg-panel: #1C1C1E;
+  --bg-sidebar: rgba(28, 28, 30, 0.72);
+  --bg-column: rgba(28, 28, 30, 0.56);
+  --bg-card: #1C1C1E;
+  --bg-card-solid: #1C1C1E;
+  --bg-elevated: rgba(28, 28, 30, 0.94);
+  --bg-hover: rgba(255, 255, 255, 0.07);
+  --bg-active: rgba(10, 132, 255, 0.18);
+  --bg-subtle: #2C2C2E;
+  --bg-input: #2C2C2E;
+  --bg-backdrop: rgba(0, 0, 0, 0.65);
 
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --vibrancy-bg: rgba(28, 28, 30, 0.72);
+  --vibrancy-border: rgba(255, 255, 255, 0.12);
+  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sidebar-ambient:
+    radial-gradient(circle at 20% 14%, rgba(10, 132, 255, 0.22), transparent 56%),
+    radial-gradient(circle at 78% 80%, rgba(255, 159, 10, 0.14), transparent 52%),
+    radial-gradient(circle at 30% 56%, rgba(48, 209, 88, 0.12), transparent 50%);
 
-  --border-hairline: #CBD5E1;
-  --border-subtle: #94A3B8;
-  --border-card: rgba(203, 213, 225, 0.92);
-  --border-calendar-cell: rgba(203, 213, 225, 0.6);
-  --border-checkbox: rgba(71, 85, 105, 0.38);
+  --border-hairline: rgba(84, 84, 88, 0.36);
+  --border-subtle: rgba(120, 120, 128, 0.45);
+  --border-card: rgba(84, 84, 88, 0.36);
+  --border-checkbox: #48484A;
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --text-muted: #8E8E93;
   --text-inverse: #FFFFFF;
 
-  --accent-today: #0891B2;
-  --accent-today-hover: #0E7490;
+  --accent-today: #0A84FF;
+  --accent-today-hover: #409CFF;
   --accent-today-fg: #FFFFFF;
-  --accent-today-soft: rgba(8, 145, 178, 0.11);
-  --accent-today-glow: 0 4px 14px rgba(8, 145, 178, 0.24);
-  --accent-inbox: #0284C7;
-  --accent-upcoming: #0891B2;
-  --accent-upcoming-soft: rgba(8, 145, 178, 0.11);
-  --accent-anytime: #0D9488;
-  --accent-someday: #7C3AED;
-  --accent-someday-soft: rgba(124, 58, 237, 0.10);
-  --accent-logbook: #059669;
-  --accent-logbook-soft: rgba(5, 150, 105, 0.12);
-  --accent-evening: #475569;
-  --accent-danger: #DC2626;
-  --accent-danger-soft: rgba(220, 38, 38, 0.10);
-  --accent-warn: #D97706;
-  --accent-warn-soft: rgba(217, 119, 6, 0.11);
-  --accent-board: #0891B2;
+  --accent-today-soft: rgba(10, 132, 255, 0.18);
+  --accent-red: #FF453A;
+  --accent-red-soft: rgba(255, 69, 58, 0.18);
+  --accent-orange: #FF9F0A;
+  --accent-orange-soft: rgba(255, 159, 10, 0.18);
+  --accent-green: #30D158;
+  --accent-green-soft: rgba(48, 209, 88, 0.18);
+  --accent-slate: #636366;
 
-  --col-accent-todo: #64748B;
-  --col-accent-prog: #0891B2;
-  --col-accent-rev: #7C3AED;
-  --col-accent-done: #059669;
-  --col-accent-custom: #D97706;
+  --accent-inbox: #0A84FF;
+  --accent-upcoming: #FF453A;
+  --accent-upcoming-soft: rgba(255, 69, 58, 0.18);
+  --accent-anytime: #0A84FF;
+  --accent-someday: #BF5AF2;
+  --accent-someday-soft: rgba(191, 90, 242, 0.18);
+  --accent-logbook: #30D158;
+  --accent-logbook-soft: rgba(48, 209, 88, 0.18);
+  --accent-evening: #5E5CE6;
+  --accent-danger: #FF453A;
+  --accent-danger-soft: rgba(255, 69, 58, 0.18);
+  --accent-warn: #FF9F0A;
+  --accent-warn-soft: rgba(255, 159, 10, 0.18);
+  --accent-board: #0A84FF;
 
-  --lbl-high-bg: #FEE2E2; --lbl-high-fg: #B91C1C;
-  --lbl-amber-bg: #FEF3C7; --lbl-amber-fg: #B45309;
-  --lbl-feat-bg: #CFFAFE; --lbl-feat-fg: #0E7490;
-  --lbl-bug-bg: #FFEDD5; --lbl-bug-fg: #C2410C;
-  --lbl-design-bg: #EDE9FE; --lbl-design-fg: #6D28D9;
-  --lbl-personal-bg: #D1FAE5; --lbl-personal-fg: #047857;
+  --col-accent-todo: #636366;
+  --col-accent-prog: #0A84FF;
+  --col-accent-rev: #FF9F0A;
+  --col-accent-done: #30D158;
+  --col-accent-custom: #BF5AF2;
 
-  --swatch-sky: #0284C7;
-  --swatch-sage: #059669;
-  --swatch-amber: #D97706;
-  --swatch-terracotta: #EA580C;
-  --swatch-lavender: #7C3AED;
-  --swatch-rose: #E11D48;
-  --swatch-slate: #475569;
+  --lbl-high-bg: rgba(255, 69, 58, 0.20); --lbl-high-fg: #FF6961;
+  --lbl-amber-bg: rgba(255, 159, 10, 0.20); --lbl-amber-fg: #FFB340;
+  --lbl-feat-bg: rgba(10, 132, 255, 0.20); --lbl-feat-fg: #5AC8FA;
+  --lbl-bug-bg: rgba(255, 69, 58, 0.20); --lbl-bug-fg: #FF8A7A;
+  --lbl-design-bg: rgba(191, 90, 242, 0.20); --lbl-design-fg: #DA8FFF;
+  --lbl-personal-bg: rgba(48, 209, 88, 0.20); --lbl-personal-fg: #66E383;
 
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.05);
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(15, 23, 42, 0.045);
-  --shadow-card-hover: 0 8px 22px rgba(15, 23, 42, 0.09);
-  --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.10);
-  --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.15);
+  --swatch-sky: #0A84FF;
+  --swatch-sage: #30D158;
+  --swatch-amber: #FF9F0A;
+  --swatch-terracotta: #FF453A;
+  --swatch-lavender: #BF5AF2;
+  --swatch-rose: #FF375F;
+  --swatch-slate: #8E8E93;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-soft: none;
+  --shadow-card: none;
+  --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.72);
 }
 
 /* Base Reset */
@@ -237,13 +253,11 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background-color: var(--bg-canvas);
-  background-image: var(--bg-canvas-glow);
-  background-attachment: fixed;
+  background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -320,7 +334,7 @@ button {
 }
 
 /* ==========================================================================
-   Fanstodo Layout — Midnight Glass Sidebar, Ambient Workspace, Mobile Bottom Nav
+   Fanstodo Layout — iOS 18 Vibrancy Sidebar, Sticky Header & Bottom Nav
    ========================================================================== */
 
 .app-shell {
@@ -328,21 +342,34 @@ button {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background-color: var(--bg-canvas);
-  background-image: var(--bg-canvas-glow);
+  background: var(--bg-canvas);
   position: relative;
 }
 
-/* ---------------- Slim Glass Sidebar ---------------- */
+/* Subtle ambient gradient behind sidebar so iOS 18 vibrancy shows natural depth */
+.app-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background-image: var(--sidebar-ambient);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------------- iOS 18 Translucent Sidebar ---------------- */
 .sidebar {
+  position: relative;
   width: var(--sidebar-width);
   flex-shrink: 0;
   height: 100%;
-  background: var(--bg-sidebar);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-right: 1px solid var(--border-hairline);
-  box-shadow: var(--glass-highlight);
+  background: var(--vibrancy-bg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border-right: 1px solid var(--vibrancy-border);
+  box-shadow: var(--vibrancy-highlight);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
@@ -379,21 +406,20 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
-  color: var(--accent-today-fg);
+  background: var(--accent-today);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
-  box-shadow: var(--accent-today-glow);
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -409,25 +435,25 @@ button {
   border-radius: var(--radius-xs);
   background: var(--accent-today-soft);
   color: var(--accent-today);
-  border: 1px solid rgba(6, 182, 212, 0.22);
 }
 
+/* iOS Rounded Search Field (border-radius: 10px) */
 .search-trigger {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
   padding: 7.5px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: var(--bg-input);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 13.5px;
   transition: border-color var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
 }
 
 .search-trigger:hover {
-  border-color: var(--border-subtle);
+  border-color: var(--border-hairline);
   color: var(--text-primary);
 }
 
@@ -439,7 +465,7 @@ button {
 .sidebar-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 10px 12px;
+  padding: 4px 10px 14px;
 }
 
 /* Minimalist Sidebar Footer */
@@ -462,17 +488,16 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 9px;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-size: 12.5px;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  color: var(--accent-today);
+  font-size: 13px;
   font-weight: 500;
-  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm);
 }
 
 .sidebar-footer-btn:hover {
   background: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 .sidebar-footer-actions {
@@ -488,10 +513,9 @@ button {
   gap: 8px;
   width: 100%;
   padding: 8px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--glass-highlight);
+  border: 1px solid var(--border-card);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
@@ -514,12 +538,14 @@ button {
 
 /* ---------------- Main Workspace Column ---------------- */
 .workspace-column {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: transparent;
+  background: var(--bg-canvas);
 }
 
 .mobile-header {
@@ -528,18 +554,22 @@ button {
   justify-content: space-between;
   height: var(--mobile-header-height);
   padding: env(safe-area-inset-top, 0px) 12px 0;
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--border-hairline);
+  background: var(--vibrancy-bg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border-bottom: 1px solid var(--vibrancy-border);
+  box-shadow: var(--vibrancy-highlight);
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 25;
 }
 
 .mobile-header-title {
   font-family: var(--font-display);
-  font-size: 15.5px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -553,16 +583,17 @@ button {
   gap: 2px;
 }
 
+/* Main Canvas uses edge-to-edge padding: 0 so .ios-sticky-header sticks cleanly at top: 0 */
 .main-canvas {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 20px 24px 64px;
+  padding: 0;
   scroll-behavior: smooth;
 }
 
 .main-canvas.board-mode {
-  padding: 18px 22px 14px;
+  padding: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -573,19 +604,33 @@ button {
 }
 
 .main-container {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
   width: 100%;
+  margin: 0;
   animation: viewFadeIn 170ms var(--ease-calm);
 }
 
 .main-canvas.board-mode .main-container {
-  max-width: none;
-  margin: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+
+/* Scrollable body inside main-container beneath sticky header */
+.ios-page-body {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 18px 24px 64px;
+  width: 100%;
+}
+
+.main-canvas.board-mode .ios-page-body {
+  max-width: none;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 24px 14px;
 }
 
 @keyframes viewFadeIn {
@@ -598,9 +643,7 @@ button {
   width: 0;
   flex-shrink: 0;
   height: 100%;
-  background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--bg-surface);
   border-left: 1px solid transparent;
   overflow: hidden;
   display: flex;
@@ -636,8 +679,6 @@ button {
   position: fixed;
   inset: 0;
   background: var(--bg-backdrop);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-normal) var(--ease-calm);
@@ -667,7 +708,7 @@ button {
 
 /* ---------------- Tablet Breakpoint (<= 1024px) ---------------- */
 @media (max-width: 1024px) {
-  .main-canvas {
+  .ios-page-body {
     padding: 16px 18px 64px;
   }
 
@@ -694,6 +735,10 @@ button {
 
 /* ---------------- Mobile Breakpoint (<= 768px) ---------------- */
 @media (max-width: 768px) {
+  .app-shell::before {
+    display: none;
+  }
+
   .mobile-only {
     display: inline-flex !important;
   }
@@ -711,7 +756,7 @@ button {
     top: 0;
     left: 0;
     bottom: 0;
-    width: min(286px, 84vw);
+    width: min(292px, 84vw);
     transform: translateX(-104%);
     box-shadow: var(--shadow-lg);
     padding-top: env(safe-area-inset-top, 0px);
@@ -721,15 +766,15 @@ button {
     transform: translateX(0);
   }
 
-  .main-canvas {
-    padding: 12px 12px calc(var(--mobile-nav-height) + 20px + env(safe-area-inset-bottom, 0px));
+  .ios-page-body {
+    padding: 12px 14px calc(var(--mobile-nav-height) + 22px + env(safe-area-inset-bottom, 0px));
   }
 
-  .main-canvas.board-mode {
-    padding: 10px 10px calc(var(--mobile-nav-height) + 8px + env(safe-area-inset-bottom, 0px));
+  .main-canvas.board-mode .ios-page-body {
+    padding: 10px 12px calc(var(--mobile-nav-height) + 8px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* Bottom Navigation Bar (Glass Thumb Zone) */
+  /* iOS 18 Translucent Bottom Navigation Bar */
   .mobile-bottom-nav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -740,10 +785,11 @@ button {
     bottom: 0;
     height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
     padding: 4px 8px env(safe-area-inset-bottom, 0px);
-    background: var(--bg-elevated);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border-top: 1px solid var(--border-hairline);
+    background: var(--vibrancy-bg);
+    backdrop-filter: var(--vibrancy-blur);
+    -webkit-backdrop-filter: var(--vibrancy-blur);
+    border-top: 1px solid var(--vibrancy-border);
+    box-shadow: var(--vibrancy-highlight);
     z-index: 22;
   }
 
@@ -758,7 +804,7 @@ button {
     color: var(--text-muted);
     font-size: 10.5px;
     font-weight: 600;
-    transition: color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
+    transition: color var(--dur-fast) var(--ease-calm);
   }
 
   .bottom-nav-btn.active {
@@ -771,16 +817,15 @@ button {
     min-height: 44px;
     margin: 0 auto;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
-    color: var(--accent-today-fg);
-    box-shadow: var(--accent-today-glow);
+    background: var(--accent-today);
+    color: #FFFFFF;
   }
 
   .bottom-nav-btn.add-cta:active {
     transform: scale(0.94);
   }
 
-  /* Bottom Sheet Detail Panel */
+  /* iOS Bottom Sheet Detail Panel */
   .detail-panel {
     position: fixed;
     top: auto;
@@ -792,7 +837,7 @@ button {
     max-height: 88dvh;
     border-left: none;
     border-top: 1px solid var(--border-hairline);
-    border-radius: 18px 18px 0 0;
+    border-radius: 20px 20px 0 0;
     transform: translateY(104%);
     box-shadow: var(--shadow-lg);
   }
@@ -865,9 +910,8 @@ button {
   background: var(--accent-today);
   color: var(--accent-today-fg);
   font-size: 13.5px;
-  font-weight: 650;
-  box-shadow: var(--accent-today-glow);
-  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
 }
 
 .btn-primary:hover {
@@ -944,7 +988,7 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------- Sidebar Navigation Items (Warm Paper / Carbon Dual-Theme) ---------------- */
+/* ---------------- Sidebar Navigation Items (Apple Reminders Smart Lists & My Lists) ---------------- */
 .nav-group {
   display: flex;
   flex-direction: column;
@@ -958,59 +1002,61 @@ button {
 }
 
 .nav-section-label {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
   padding: 6px 10px 4px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   width: 100%;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  color: var(--text-secondary);
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--text-primary);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
 }
 
 .nav-item:hover {
   background: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 .nav-item.active {
-  background: var(--bg-active);
-  color: var(--text-primary);
+  background: var(--accent-today);
+  color: #FFFFFF;
   font-weight: 600;
-  border-color: rgba(6, 182, 212, 0.28);
-  box-shadow: var(--glass-highlight);
 }
 
-.nav-item.active .nav-item-icon {
-  color: var(--accent-today) !important;
+.ios-circle-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-circle-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-item.active .ios-circle-badge {
+  background: rgba(255, 255, 255, 0.24) !important;
 }
 
 .nav-item.nested {
   padding-left: 24px;
   font-size: 13px;
-}
-
-.nav-item-icon {
-  width: 17px;
-  height: 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--text-muted);
 }
 
 .nav-item-label {
@@ -1022,189 +1068,294 @@ button {
 }
 
 .nav-item-count {
-  font-size: 11px;
-  font-weight: 600;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-hover);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-.nav-item-count.hot {
-  background: var(--accent-today);
-  color: var(--accent-today-fg);
-  font-weight: 700;
-}
-
 .nav-item.active .nav-item-count {
-  background: var(--accent-today-soft);
-  color: var(--accent-today);
-}
-
-.nav-item.active .nav-item-count.hot {
-  background: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .sidebar .progress-ring-track {
   stroke: var(--border-subtle);
 }
 
-/* ---------------- Compact 1-Row Glass Bento Metric Strip (Dashboard) ---------------- */
-.bento-metric-strip {
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: 11px 16px;
-  margin-bottom: 18px;
-  box-shadow: var(--glass-shadow);
+/* ---------------- Sticky iOS 18 Vibrancy Header ---------------- */
+.ios-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--vibrancy-bg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border-bottom: 1px solid var(--vibrancy-border);
+  box-shadow: var(--vibrancy-highlight);
+}
+
+.ios-sticky-header-inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: nowrap;
+  gap: 16px;
 }
 
-.bento-metrics-row {
+.main-canvas.board-mode .ios-sticky-header-inner {
+  max-width: none;
+}
+
+.ios-title-block {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  flex: 1;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
-.bento-stat-item {
-  display: inline-flex;
+.ios-large-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.ios-header-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-header-actions {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm);
-}
-
-.bento-stat-item:hover {
-  background: var(--bg-hover);
-}
-
-.bento-stat-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.bento-stat-dot.today { background: var(--accent-today); }
-.bento-stat-dot.active { background: var(--accent-inbox); }
-.bento-stat-dot.overdue { background: var(--accent-danger); }
-.bento-stat-dot.done { background: var(--accent-logbook); }
-
-.bento-stat-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.ios-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5.5px 12px 5.5px 9px;
+  border-radius: var(--radius-full);
+  background: var(--accent-green-soft);
+  border: 1px solid rgba(52, 199, 89, 0.24);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.bento-stat-val {
+.ios-progress-pill .progress-ring {
+  width: 20px;
+  height: 20px;
+}
+
+.ios-progress-pill .progress-ring-track {
+  stroke: rgba(52, 199, 89, 0.24);
+}
+
+.ios-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today-soft);
+  color: var(--accent-today);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
+}
+
+.ios-primary-cta:hover {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+.ios-cta-plus {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-primary-cta:hover .ios-cta-plus {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------- iPhone Reminders 4 Smart List Tiles ---------------- */
+.smart-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.smart-tile {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border-card);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
+}
+
+.smart-tile:hover {
+  transform: translateY(-1px);
+  background: var(--bg-card);
+}
+
+.smart-tile.active.tile-blue {
+  border-color: var(--accent-today);
+  background: var(--accent-today-soft);
+  box-shadow: 0 0 0 2px var(--accent-today-soft);
+}
+
+.smart-tile.active.tile-red {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+  box-shadow: 0 0 0 2px var(--accent-red-soft);
+}
+
+.smart-tile.active.tile-slate {
+  border-color: var(--accent-slate);
+  box-shadow: 0 0 0 2px var(--bg-subtle);
+}
+
+.smart-tile.active.tile-orange {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange-soft);
+  box-shadow: 0 0 0 2px var(--accent-orange-soft);
+}
+
+.smart-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.smart-tile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.smart-tile-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.smart-tile-count {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.bento-stat-val.danger {
-  color: var(--accent-danger);
-}
-
-.bento-stat-lbl {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.bento-divider {
-  width: 1px;
-  height: 22px;
-  background: var(--border-hairline);
-  flex-shrink: 0;
-}
-
-.bento-progress-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 155px;
-  flex: 0 1 210px;
-}
-
-.bento-progress-track {
-  flex: 1;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: var(--bg-subtle);
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-}
-
-.bento-progress-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--accent-today);
-  transition: width 260ms var(--ease-calm);
-}
-
-.bento-progress-fill.complete {
-  background: var(--accent-logbook);
-}
-
-.bento-progress-pct {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.bento-strip-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.bento-date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  font-size: 12px;
+.smart-tile-label {
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
-/* Glass Content Card Wrapper */
+/* ---------------- iOS Grouped List Card & Bottom + Pengingat Baru ---------------- */
+.ios-grouped-card {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+}
+
+.ios-add-reminder-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-hairline);
+  transition: background var(--dur-fast) var(--ease-calm);
+}
+
+.ios-add-reminder-bar:focus-within {
+  background: var(--bg-hover);
+}
+
+.ios-add-plus-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-add-plus-circle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ios-add-reminder-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ios-add-reminder-input::placeholder {
+  color: var(--accent-today);
+  font-weight: 500;
+}
+
+.ios-add-submit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-today);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-calm);
+}
+
+.ios-add-reminder-bar.has-value .ios-add-submit {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Grouped Content Card Wrapper */
 .surface-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
+  border-radius: 14px;
   padding: 20px 24px;
-  box-shadow: var(--glass-shadow);
   border: 1px solid var(--border-card);
 }
 
@@ -1499,7 +1650,7 @@ button {
   color: var(--text-primary);
 }
 
-/* ---------------- Task List & Rows ---------------- */
+/* ---------------- Task List & Apple Reminders Indented Hairline Dividers ---------------- */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -1510,13 +1661,29 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 9.5px 12px;
-  margin: 0 -12px;
+  padding: 10px 14px;
+  margin: 0;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-calm),
               opacity 320ms var(--ease-calm),
               transform 280ms var(--ease-calm);
+}
+
+.ios-grouped-rows .task-row {
+  padding: 11px 16px;
+  border-radius: 0;
+}
+
+.ios-grouped-rows .task-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: var(--border-hairline);
+  pointer-events: none;
 }
 
 .task-row:hover {
@@ -1536,8 +1703,8 @@ button {
   content: '';
   position: absolute;
   top: 0;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   height: 2px;
   background: var(--accent-today);
   border-radius: var(--radius-full);
@@ -1547,14 +1714,14 @@ button {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   height: 2px;
   background: var(--accent-today);
   border-radius: var(--radius-full);
 }
 
-/* Completing Transition (Things 3 graceful pause before moving to Logbook) */
+/* Completing Transition (~400ms pause before moving to Logbook) */
 .task-row.completing {
   opacity: 0.45;
 }
@@ -1570,17 +1737,16 @@ button {
 
 .task-row.is-overdue {
   box-shadow: inset 3px 0 0 0 var(--accent-danger);
-  background: linear-gradient(90deg, var(--accent-danger-soft) 0%, transparent 45%);
 }
 
-/* Circular Checkbox (Things 3 Signature) */
+/* Apple Reminders 22x22 Circular Checkbox + Inner Ring Effect */
 .task-checkbox {
   position: relative;
-  width: 19px;
-  height: 19px;
-  margin-top: 2px;
-  border-radius: var(--radius-full);
-  border: 1.6px solid var(--border-checkbox);
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-checkbox);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1588,6 +1754,7 @@ button {
   background: transparent;
   transition: border-color var(--dur-fast) var(--ease-calm),
               background var(--dur-fast) var(--ease-calm),
+              box-shadow var(--dur-fast) var(--ease-calm),
               transform 200ms var(--ease-spring);
 }
 
@@ -1598,7 +1765,7 @@ button {
 .task-checkbox svg {
   width: 11px;
   height: 11px;
-  stroke: var(--accent-today-fg);
+  stroke: #FFFFFF;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1611,12 +1778,14 @@ button {
 .task-checkbox.checked {
   background: var(--accent-today);
   border-color: var(--accent-today);
+  box-shadow: inset 0 0 0 2.5px var(--bg-surface);
   animation: checkboxPop 240ms var(--ease-spring);
 }
 
 .task-checkbox.checked.logbook-check {
   background: var(--accent-logbook);
   border-color: var(--accent-logbook);
+  box-shadow: inset 0 0 0 2.5px var(--bg-surface);
 }
 
 .task-checkbox.checked.logbook-check svg {
@@ -1644,9 +1813,112 @@ button {
 
 .task-main-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+}
+
+.task-pin-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
+}
+
+.task-row:hover .task-pin-btn,
+.task-row:focus-within .task-pin-btn,
+.task-pin-btn.pinned {
+  opacity: 1;
+}
+
+.task-pin-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-orange);
+}
+
+.task-pin-btn.pinned {
+  color: var(--accent-orange);
+  background: var(--accent-orange-soft);
+}
+
+.task-pin-btn.pinned svg {
+  fill: currentColor;
+}
+
+.ios-panel-clear-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-today);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today-soft);
+  flex-shrink: 0;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.ios-panel-clear-btn:hover {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+/* Quick Date Pills & Context Dropdown Toolbar below Quick Input */
+.ios-quick-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px 12px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.ios-quick-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ios-quick-pill {
+  padding: 4.5px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.ios-quick-pill:hover {
+  color: var(--text-primary);
+}
+
+.ios-quick-pill.active {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+.ios-quick-select {
+  max-width: 170px;
+  padding: 4.5px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+}
+
+.ios-quick-select:focus {
+  border-color: var(--accent-today);
 }
 
 .task-title {
@@ -2148,11 +2420,11 @@ button {
   width: 100%;
   max-width: 560px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   transform: translateY(-6px) scale(0.99);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -2251,11 +2523,11 @@ button {
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
   padding: 20px 22px;
   transform: scale(0.97);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -2629,15 +2901,15 @@ button {
   align-items: center;
   gap: 14px;
   padding: 10px 14px 10px 16px;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
   color: var(--text-primary);
   font-size: 13.5px;
-  font-weight: 450;
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
   animation: toastIn 200ms var(--ease-calm);
   max-width: min(420px, 90vw);
 }
@@ -2979,12 +3251,9 @@ button {
   display: flex;
   flex-direction: column;
   background: var(--bg-column);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-card);
   border-top: 3px solid var(--col-accent-custom);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
   padding: 10px;
   transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm), opacity var(--dur-fast) var(--ease-calm);
 }
@@ -3257,12 +3526,10 @@ button {
   width: 100%;
   max-width: 360px;
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-card);
-  border-radius: 24px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
   padding: 28px 26px;
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  box-shadow: var(--shadow-lg);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -3273,13 +3540,12 @@ button {
 .app-lock-icon {
   width: 56px;
   height: 56px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
-  color: var(--accent-today-fg);
+  border-radius: 16px;
+  background: var(--accent-today);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--accent-today-glow);
   margin-bottom: 4px;
 }
 
@@ -3519,21 +3785,18 @@ button {
   transition: none !important;
 }
 
-/* ---------------- Interactive Monthly Calendar (Dashboard — 2 Column Glass) ---------------- */
+/* ---------------- Interactive Monthly Calendar (Apple Calendar / Reminders Clean 2-Col) ---------------- */
 .dashboard-calendar-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
   gap: 20px;
   align-items: start;
 }
 
 .calendar-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
+  padding: 18px 20px;
   border: 1px solid var(--border-card);
 }
 
@@ -3542,7 +3805,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
@@ -3562,11 +3825,6 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.calendar-subtitle {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
 .calendar-nav {
   display: inline-flex;
   align-items: center;
@@ -3574,47 +3832,43 @@ button {
 }
 
 .calendar-nav-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
+  background: transparent;
+  color: var(--accent-today);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-nav-btn:hover {
   background: var(--bg-hover);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
 }
 
 .calendar-today-btn {
-  height: 34px;
+  height: 32px;
   padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-xs);
   background: var(--accent-today-soft);
   color: var(--accent-today);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  transition: all var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-today-btn:hover {
   background: var(--accent-today);
-  border-color: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: #FFFFFF;
 }
 
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  margin-bottom: 6px;
+  gap: 2px;
+  margin-bottom: 4px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -3622,145 +3876,103 @@ button {
 .calendar-weekday {
   text-align: center;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   padding: 4px 0;
 }
 
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  gap: 2px;
 }
 
-/* Transparent lightweight calendar cells — no heavy solid boxes */
+/* Transparent clean iOS calendar date cells — no solid box backgrounds */
 .calendar-cell {
-  min-height: 74px;
-  padding: 7px 6px 6px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-calendar-cell);
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: none;
   background: transparent;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
-  overflow: hidden;
+  transition: background var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-cell:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border-subtle);
-}
-
-html[data-theme='light'] .calendar-cell:hover {
-  background: rgba(8, 145, 178, 0.05);
+  background: var(--bg-hover);
 }
 
 .calendar-cell.outside {
-  opacity: 0.35;
-  border-color: transparent;
-}
-
-.calendar-cell.is-today:not(.selected) .calendar-day-num {
-  border: 1px solid var(--accent-today);
-  color: var(--accent-today);
-}
-
-.calendar-cell.selected {
-  border-color: var(--accent-today);
-  background: var(--accent-today-soft);
-  box-shadow: 0 0 0 1px var(--accent-today), 0 0 16px rgba(6, 182, 212, 0.16);
-}
-
-.calendar-day-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  opacity: 0.32;
 }
 
 .calendar-day-num {
-  font-size: 12.5px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.calendar-cell.is-today:not(.selected) .calendar-day-num {
+  color: var(--accent-red);
+  font-weight: 700;
 }
 
 .calendar-cell.selected .calendar-day-num {
   background: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: #FFFFFF;
   font-weight: 700;
 }
 
-.calendar-day-badge {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--accent-today);
-  font-variant-numeric: tabular-nums;
+.calendar-cell.is-today.selected .calendar-day-num {
+  background: var(--accent-red);
+  color: #FFFFFF;
 }
 
-.calendar-cell-events {
-  display: flex;
-  flex-direction: column;
+.calendar-ios-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 3px;
-  min-width: 0;
+  height: 5px;
 }
 
-.calendar-mini-pill {
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: var(--accent-today-soft);
-  color: var(--accent-today);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.calendar-ios-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-today);
 }
 
-.calendar-mini-pill.overdue {
-  background: var(--accent-danger-soft);
-  color: var(--accent-danger);
+.calendar-ios-dot.overdue {
+  background: var(--accent-red);
 }
 
-.calendar-mini-pill.done {
-  background: var(--accent-logbook-soft);
-  color: var(--accent-logbook);
-  text-decoration: line-through;
-  opacity: 0.78;
-}
-
-.calendar-more-count {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding-left: 3px;
-  font-variant-numeric: tabular-nums;
+.calendar-ios-dot.done {
+  background: var(--accent-green);
 }
 
 /* Selected Day Agenda Panel (Right Column of Dashboard) */
 .day-agenda-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
   border: 1px solid var(--border-card);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .day-agenda-header {
@@ -3768,70 +3980,33 @@ html[data-theme='light'] .calendar-cell:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 10px;
+  padding: 16px 18px 12px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .day-agenda-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .day-agenda-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
 
-.day-agenda-quick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-input);
-  transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
-}
-
-.day-agenda-quick:focus-within {
-  border-color: var(--accent-today);
-  background: var(--bg-card);
-}
-
-.day-agenda-quick input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: 13.5px;
-}
-
-.day-agenda-quick input::placeholder {
-  color: var(--text-muted);
-}
-
 .day-agenda-empty {
-  padding: 24px 12px;
+  padding: 28px 16px;
   text-align: center;
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 13.5px;
+  color: var(--text-secondary);
 }
 
-.calendar-day-dots {
-  display: none;
-}
-
-@media (max-width: 960px) {
-  .bento-metric-strip {
-    flex-wrap: wrap;
-  }
-
+@media (max-width: 920px) {
   .dashboard-calendar-grid {
     grid-template-columns: 1fr;
   }
@@ -3839,66 +4014,57 @@ html[data-theme='light'] .calendar-cell:hover {
 
 /* ---------------- Mobile Refinements ---------------- */
 @media (max-width: 768px) {
+  .ios-sticky-header-inner {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ios-large-title {
+    font-size: 24px;
+  }
+
+  .ios-sticky-header .ios-primary-cta {
+    display: none;
+  }
+
+  .task-pin-btn {
+    opacity: 0.72;
+  }
+
+  .smart-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .smart-tile {
+    padding: 11px 12px;
+  }
+
+  .smart-tile-count {
+    font-size: 22px;
+  }
+
   .calendar-card,
-  .day-agenda-card {
-    padding: 15px 14px;
-    border-radius: 18px;
+  .day-agenda-card,
+  .ios-grouped-card {
+    border-radius: 14px;
+  }
+
+  .calendar-card {
+    padding: 14px 12px;
   }
 
   .calendar-cell {
-    min-height: 54px;
-    padding: 5px 4px;
-    border-radius: 11px;
+    min-height: 44px;
+    padding: 4px 2px;
   }
 
-  .calendar-mini-pill,
-  .calendar-more-count {
-    display: none;
-  }
-
-  .calendar-day-dots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-    padding: 0 2px;
-  }
-
-  .calendar-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: var(--accent-today);
-  }
-
-  .calendar-dot.overdue {
-    background: var(--accent-danger);
-  }
-
-  .calendar-dot.done {
-    background: var(--accent-logbook);
-  }
-  .bento-metric-strip {
-    padding: 12px 13px;
-    gap: 10px;
-    border-radius: var(--radius-md);
-  }
-
-  .bento-metrics-row {
-    gap: 8px 10px;
-  }
-
-  .bento-divider {
-    display: none;
-  }
-
-  .bento-progress-wrap {
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-
-  .bento-strip-actions {
-    width: 100%;
-    justify-content: space-between;
+  .calendar-day-num {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
   }
 
   .surface-card {
@@ -3959,13 +4125,18 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   .task-row {
-    padding: 11px 10px;
-    margin: 0 -10px;
+    padding: 11px 12px;
+    margin: 0;
+  }
+
+  .ios-grouped-rows .task-row:not(:last-child)::after {
+    left: 46px;
+    right: 12px;
   }
 
   .task-checkbox {
-    width: 21px;
-    height: 21px;
+    width: 22px;
+    height: 22px;
   }
 
   .task-hover-actions,
@@ -4008,9 +4179,10 @@ html[data-theme='light'] .calendar-cell:hover {
       <div class="sidebar-top">
         <div class="brand-row">
           <div class="brand-inline">
-            <div class="brand-logo-mini" aria-hidden="true">F</div>
+            <div class="brand-logo-mini" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
             <span class="brand-name">Fanstodo</span>
-            <span class="brand-tag">v2</span>
           </div>
           <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Tutup navigasi">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -4019,7 +4191,7 @@ html[data-theme='light'] .calendar-cell:hover {
 
         <button id="quick-find-trigger" class="search-trigger" type="button" aria-label="Pencarian cepat">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Cari cepat...</span>
+          <span>Cari pengingat...</span>
           <kbd class="kbd-hint">Ctrl K</kbd>
         </button>
       </div>
@@ -4519,6 +4691,16 @@ html[data-theme='light'] .calendar-cell:hover {
     return addDaysISO(todayISO(), delta);
   }
 
+  function formatLiveHeaderClock(d) {
+    var now = d instanceof Date ? d : new Date();
+    var p2 = function (n) { return n < 10 ? '0' + n : String(n); };
+    return DAY_FULL_ID[now.getDay()] + ', ' +
+      now.getDate() + ' ' +
+      MONTH_FULL_ID[now.getMonth()] + ' ' +
+      now.getFullYear() + ' \u00B7 ' +
+      p2(now.getHours()) + ':' + p2(now.getMinutes()) + ':' + p2(now.getSeconds());
+  }
+
   function formatTodayHeader(iso) {
     var d = parseISODate(iso || todayISO());
     if (!d) return '';
@@ -4661,6 +4843,7 @@ html[data-theme='light'] .calendar-cell:hover {
     logbook: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
     evening: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
     area: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+    project: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
     note: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
     checklist: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
     flag: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
@@ -4674,6 +4857,7 @@ html[data-theme='light'] .calendar-cell:hover {
     moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
     repeat: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
     lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
     arrowRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
   };
 
@@ -4699,6 +4883,7 @@ html[data-theme='light'] .calendar-cell:hover {
     getWeekendISO: getWeekendISO,
     getNextMondayISO: getNextMondayISO,
     formatTodayHeader: formatTodayHeader,
+    formatLiveHeaderClock: formatLiveHeaderClock,
     formatShortDate: formatShortDate,
     formatUpcomingDayHeader: formatUpcomingDayHeader,
     formatMonthHeader: formatMonthHeader,
@@ -5153,9 +5338,13 @@ html[data-theme='light'] .calendar-cell:hover {
     calendarYear: nowInit.getFullYear(),
     calendarMonth: nowInit.getMonth(), // 0..11
     selectedDate: U.todayISO(),
+    dashboardFilter: null,   // null (selected calendar date) | 'today' | 'upcoming' | 'all' | 'overdue'
+    dashboardQuickPreset: 'selected', // 'selected' | 'today' | 'tomorrow' | 'nextweek'
     filterOpen: false,
     filterLabel: null,
     filterDue: 'all',        // 'all' | 'overdue' | 'today' | 'upcoming' | 'none'
+    filterProjectId: null,
+    filterAreaId: null,
     kanbanQuery: '',
     addingKanbanCol: false,
     selectedTaskId: null,
@@ -5649,6 +5838,7 @@ html[data-theme='light'] .calendar-cell:hover {
           kanbanListId: colId,
           labels: Array.isArray(t.labels) ? t.labels.map(function (lid) { return U.sanitizeId(lid, 'lbl'); }) : [],
           checklist: checklist,
+          pinned: Boolean(t.pinned),
           order: typeof t.order === 'number' ? t.order : i,
           createdAt: t.createdAt || new Date().toISOString(),
           completedAt: t.completedAt || null
@@ -5739,9 +5929,12 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function getTaskDueCategory(task) {
+    var today = U.todayISO();
+    if (task.deadline && task.deadline < today) return 'overdue';
+    if (task.deadline === today || (!task.deadline && task.whenDate === today)) return 'today';
+    if (isTaskUpcoming(task, today)) return 'upcoming';
     if (!task.deadline) return 'none';
-    var info = U.formatDeadlineBadge(task.deadline);
-    return info ? info.status : 'none';
+    return 'none';
   }
 
   function taskMatchesQuery(task, rawQuery) {
@@ -5762,13 +5955,28 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function taskMatchesFilters(task) {
+    if (ui.filterProjectId && task.projectId !== ui.filterProjectId) {
+      return false;
+    }
+    if (ui.filterAreaId && task.areaId !== ui.filterAreaId) {
+      return false;
+    }
     if (ui.filterLabel === '__none__') {
       if ((task.labels || []).length > 0) return false;
     } else if (ui.filterLabel && (task.labels || []).indexOf(ui.filterLabel) === -1) {
       return false;
     }
     if (ui.filterDue !== 'all') {
-      if (getTaskDueCategory(task) !== ui.filterDue) return false;
+      var today = U.todayISO();
+      if (ui.filterDue === 'overdue') {
+        if (task.status !== 'active' || !task.deadline || task.deadline >= today) return false;
+      } else if (ui.filterDue === 'today') {
+        if (task.status !== 'active' || !(task.deadline === today || (!task.deadline && task.whenDate === today))) return false;
+      } else if (ui.filterDue === 'upcoming') {
+        if (!isTaskUpcoming(task, today)) return false;
+      } else if (ui.filterDue === 'none') {
+        if (task.deadline) return false;
+      }
     }
     if (ui.kanbanQuery && !taskMatchesQuery(task, ui.kanbanQuery)) {
       return false;
@@ -5777,19 +5985,23 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function hasActiveFilters() {
-    return Boolean(ui.filterLabel || ui.filterDue !== 'all' || (ui.kanbanQuery && ui.kanbanQuery.trim()));
+    return Boolean(ui.filterLabel || ui.filterDue !== 'all' || ui.filterProjectId || ui.filterAreaId || (ui.kanbanQuery && ui.kanbanQuery.trim()));
   }
 
   function getDueFilterCounts(tasks) {
+    var today = U.todayISO();
     var counts = { all: 0, overdue: 0, today: 0, upcoming: 0, none: 0 };
     (tasks || []).forEach(function (t) {
-      // Respect active label & quick search so counts reflect the active card set
+      if (ui.filterProjectId && t.projectId !== ui.filterProjectId) return;
+      if (ui.filterAreaId && t.areaId !== ui.filterAreaId) return;
       if (ui.filterLabel === '__none__' && (t.labels || []).length > 0) return;
       if (ui.filterLabel && ui.filterLabel !== '__none__' && (t.labels || []).indexOf(ui.filterLabel) === -1) return;
       if (ui.kanbanQuery && !taskMatchesQuery(t, ui.kanbanQuery)) return;
       counts.all += 1;
-      var cat = getTaskDueCategory(t);
-      if (counts[cat] !== undefined) counts[cat] += 1;
+      if (t.status === 'active' && t.deadline && t.deadline < today) counts.overdue += 1;
+      if (t.status === 'active' && (t.deadline === today || (!t.deadline && t.whenDate === today))) counts.today += 1;
+      if (isTaskUpcoming(t, today)) counts.upcoming += 1;
+      if (!t.deadline) counts.none += 1;
     });
     return counts;
   }
@@ -5837,6 +6049,9 @@ html[data-theme='light'] .calendar-cell:hover {
 
   function sortTasks(list) {
     return list.slice().sort(function (a, b) {
+      var ap = a.status === 'active' && Boolean(a.pinned);
+      var bp = b.status === 'active' && Boolean(b.pinned);
+      if (ap !== bp) return ap ? -1 : 1;
       if (a.order !== b.order) return a.order - b.order;
       return String(a.createdAt).localeCompare(String(b.createdAt));
     });
@@ -5978,6 +6193,47 @@ html[data-theme='light'] .calendar-cell:hover {
     return ui.activeView === 'todo' && ui.displayMode === 'board';
   }
 
+  function getTasksForDashboardPanel() {
+    var today = U.todayISO();
+    if (!ui.dashboardFilter) {
+      return getTasksForCalendarDate(ui.selectedDate);
+    }
+    if (ui.dashboardFilter === 'today') {
+      return sortTasks(state.tasks.filter(function (t) {
+        return t.status === 'active' && (t.deadline === today || (!t.deadline && t.whenDate === today));
+      }));
+    }
+    if (ui.dashboardFilter === 'upcoming') {
+      return sortTasks(state.tasks.filter(function (t) { return isTaskUpcoming(t, today); }));
+    }
+    if (ui.dashboardFilter === 'overdue') {
+      return sortTasks(state.tasks.filter(function (t) {
+        return t.status === 'active' && Boolean(t.deadline && t.deadline < today);
+      }));
+    }
+    return sortTasks(state.tasks.filter(function (t) { return t.status === 'active'; }));
+  }
+
+  function getTodayCompletionStats() {
+    var today = U.todayISO();
+    var todayActive = 0;
+    var todayDone = 0;
+    state.tasks.forEach(function (t) {
+      var isScheduledToday = t.deadline === today || (!t.deadline && t.whenDate === today);
+      if (t.status === 'active' && isScheduledToday) {
+        todayActive += 1;
+      } else if (t.status === 'completed') {
+        var doneDate = t.completedAt ? U.toISODate(new Date(t.completedAt)) : null;
+        if (isScheduledToday || doneDate === today) {
+          todayDone += 1;
+        }
+      }
+    });
+    var total = todayActive + todayDone;
+    var pct = total > 0 ? Math.round((todayDone / total) * 100) : 0;
+    return { done: todayDone, total: total, pct: pct };
+  }
+
   function getCounts() {
     var today = U.todayISO();
     var active = state.tasks.filter(function (t) { return t.status === 'active'; });
@@ -6026,18 +6282,44 @@ html[data-theme='light'] .calendar-cell:hover {
     ui.calendarYear = now.getFullYear();
     ui.calendarMonth = now.getMonth();
     ui.selectedDate = U.todayISO();
+    ui.dashboardFilter = null;
+    ui.dashboardQuickPreset = 'selected';
     notify({ source: 'calendar' });
   }
 
   function selectCalendarDate(dateISO) {
     if (!dateISO) return;
     ui.selectedDate = dateISO;
+    ui.dashboardFilter = null;
+    ui.dashboardQuickPreset = 'selected';
     var parsed = U.parseISODate(dateISO);
     if (parsed) {
       ui.calendarYear = parsed.getFullYear();
       ui.calendarMonth = parsed.getMonth();
     }
     notify({ source: 'calendar' });
+  }
+
+  function setDashboardFilter(filterKey) {
+    var key = filterKey || null;
+    ui.dashboardFilter = ui.dashboardFilter === key ? null : key;
+    if (ui.dashboardFilter === 'upcoming') ui.dashboardQuickPreset = 'tomorrow';
+    else if (ui.dashboardFilter === 'today') ui.dashboardQuickPreset = 'today';
+    else if (!ui.dashboardFilter) ui.dashboardQuickPreset = 'selected';
+    notify({ source: 'dashboard-filter' });
+  }
+
+  function setDashboardQuickPreset(preset) {
+    ui.dashboardQuickPreset = preset || 'selected';
+    notify({ source: 'dashboard-quick-preset' });
+  }
+
+  function toggleTaskPin(taskId) {
+    var task = getTask(taskId);
+    if (!task) return;
+    task.pinned = !task.pinned;
+    notify({ source: 'pin-task', taskId: taskId });
+    showToast(task.pinned ? 'Tugas disematkan di posisi teratas.' : 'Semat tugas dilepas.');
   }
 
   function toggleFilterBar() {
@@ -6048,6 +6330,8 @@ html[data-theme='light'] .calendar-cell:hover {
   function setFilter(patch) {
     if (patch.label !== undefined) ui.filterLabel = patch.label;
     if (patch.due !== undefined) ui.filterDue = patch.due;
+    if (patch.projectId !== undefined) ui.filterProjectId = patch.projectId;
+    if (patch.areaId !== undefined) ui.filterAreaId = patch.areaId;
     if (patch.query !== undefined) ui.kanbanQuery = String(patch.query);
     notify({ source: patch.source || 'filter' });
   }
@@ -6055,6 +6339,8 @@ html[data-theme='light'] .calendar-cell:hover {
   function resetFilters() {
     ui.filterLabel = null;
     ui.filterDue = 'all';
+    ui.filterProjectId = null;
+    ui.filterAreaId = null;
     ui.kanbanQuery = '';
     notify({ source: 'filter' });
   }
@@ -6119,6 +6405,7 @@ html[data-theme='light'] .calendar-cell:hover {
       kanbanListId: kanbanListId,
       labels: Array.isArray(payload.labels) ? payload.labels.slice() : [],
       checklist: [],
+      pinned: Boolean(payload.pinned),
       order: payload.appendBottom ? state.tasks.length : minOrder - 1,
       createdAt: new Date().toISOString(),
       completedAt: isDone ? new Date().toISOString() : null
@@ -6631,7 +6918,17 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function replaceFromRemote(rawData) {
+    var prevPins = {};
+    state.tasks.forEach(function (t) {
+      if (t.pinned) prevPins[t.id] = true;
+    });
     state = normalizeData(rawData);
+    state.tasks.forEach(function (t, idx) {
+      var rawT = rawData && Array.isArray(rawData.tasks) ? rawData.tasks[idx] : null;
+      if ((!rawT || rawT.pinned === undefined) && prevPins[t.id]) {
+        t.pinned = true;
+      }
+    });
     if (ui.selectedTaskId && !getTask(ui.selectedTaskId)) {
       ui.selectedTaskId = null;
     }
@@ -6717,6 +7014,8 @@ html[data-theme='light'] .calendar-cell:hover {
     getAreaProjects: getAreaProjects,
     getStandaloneProjects: getStandaloneProjects,
     getTasksForTodo: getTasksForTodo,
+    getTasksForDashboardPanel: getTasksForDashboardPanel,
+    getTodayCompletionStats: getTodayCompletionStats,
     getTaskCalendarDate: getTaskCalendarDate,
     getTasksForCalendarDate: getTasksForCalendarDate,
     getTasksMapForMonth: getTasksMapForMonth,
@@ -6730,6 +7029,9 @@ html[data-theme='light'] .calendar-cell:hover {
     shiftCalendarMonth: shiftCalendarMonth,
     jumpCalendarToday: jumpCalendarToday,
     selectCalendarDate: selectCalendarDate,
+    setDashboardFilter: setDashboardFilter,
+    setDashboardQuickPreset: setDashboardQuickPreset,
+    toggleTaskPin: toggleTaskPin,
     toggleFilterBar: toggleFilterBar,
     setFilter: setFilter,
     resetFilters: resetFilters,
@@ -7195,7 +7497,7 @@ html[data-theme='light'] .calendar-cell:hover {
 })(window);
 
 /* ==========================================================================
-   Fanstodo Renderer — 2-Item Sidebar (Dashboard & To Do), Calendar, List/Board
+   Fanstodo Renderer — Apple Reminders (iOS 18 HIG) Dashboard, Calendar & Kanban
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7205,11 +7507,23 @@ html[data-theme='light'] .calendar-cell:hover {
   var S = Fanstodo.Store;
 
   function getActiveViewTitle() {
-    var view = S.getUI().activeView;
-    return view === 'todo' ? 'To Do' : 'Dashboard';
+    var ui = S.getUI();
+    if (ui.activeView !== 'todo') return 'Dashboard';
+    if (ui.filterProjectId) {
+      var proj = S.getProject(ui.filterProjectId);
+      if (proj) return proj.title;
+    }
+    if (ui.filterAreaId) {
+      var area = S.getArea(ui.filterAreaId);
+      if (area) return area.name;
+    }
+    if (ui.filterDue === 'today') return 'Hari Ini';
+    if (ui.filterDue === 'upcoming') return 'Terjadwal';
+    if (ui.filterDue === 'overdue') return 'Lewat Tenggat';
+    return 'To Do';
   }
 
-  /* ---------------- Simplified 2-Item Sidebar ---------------- */
+  /* ---------------- iOS Translucent Sidebar (Smart Lists + Daftar Saya) ---------------- */
   function renderSidebar() {
     var navEl = document.getElementById('sidebar-nav');
     var mobileTitleEl = document.getElementById('mobile-header-title');
@@ -7217,30 +7531,70 @@ html[data-theme='light'] .calendar-cell:hover {
 
     var ui = S.getUI();
     var counts = S.getCounts();
+    var isDash = ui.activeView === 'dashboard';
+    var isTodoAll = ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
 
     if (mobileTitleEl) {
       mobileTitleEl.textContent = getActiveViewTitle();
     }
 
-    var navItemHTML = function (key, label, iconHTML, count, hotBadge) {
-      var isActive = ui.activeView === key;
-      var countStr = typeof count === 'number' && count > 0
-        ? '<span class="nav-item-count' + (hotBadge ? ' hot' : '') + '">' + count + '</span>'
-        : '';
+    var smartRow = function (attrs, label, iconHTML, badgeBg, count, active) {
       return (
-        '<button type="button" class="nav-item' + (isActive ? ' active' : '') +
-        '" data-nav="' + key + '" aria-current="' + (isActive ? 'page' : 'false') + '">' +
-        '<span class="nav-item-icon">' + iconHTML + '</span>' +
+        '<button type="button" class="nav-item' + (active ? ' active' : '') + '" ' + attrs +
+        ' aria-current="' + (active ? 'page' : 'false') + '">' +
+        '<span class="ios-circle-badge" style="background:' + badgeBg + '">' + iconHTML + '</span>' +
         '<span class="nav-item-label">' + U.escapeHTML(label) + '</span>' +
-        countStr +
+        '<span class="nav-item-count">' + count + '</span>' +
         '</button>'
       );
     };
 
-    var html = '<div class="nav-group">';
-    html += navItemHTML('dashboard', 'Dashboard', U.ICONS.dashboard, 0, false);
-    html += navItemHTML('todo', 'To Do', U.ICONS.today, counts.todo, true);
+    var html = '<div class="nav-section-label">Pintar</div>';
+    html += '<div class="nav-group">';
+    html += smartRow('data-nav="dashboard"', 'Dashboard', U.ICONS.dashboard, 'var(--accent-today)', counts.today, isDash);
+    html += smartRow('data-nav="todo"', 'Semua Aktif', U.ICONS.listMode, 'var(--accent-slate)', counts.totalActive, isTodoAll);
+    html += smartRow('data-smart-due="today"', 'Hari Ini', U.ICONS.today, 'var(--accent-today)', counts.today, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'today');
+    html += smartRow('data-smart-due="upcoming"', 'Terjadwal', U.ICONS.upcoming, 'var(--accent-red)', counts.upcoming, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'upcoming');
+    html += smartRow('data-smart-due="overdue"', 'Lewat Tenggat', U.ICONS.flag, 'var(--accent-orange)', counts.overdue, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'overdue');
     html += '</div>';
+
+    // Daftar Saya (Projects & Areas)
+    var projects = S.getState().projects.filter(function (p) { return p.status === 'active'; })
+      .sort(function (a, b) { return a.order - b.order; });
+    var areas = S.getState().areas.slice().sort(function (a, b) { return a.order - b.order; });
+
+    if (projects.length || areas.length) {
+      html += '<div class="nav-divider"></div>';
+      html += '<div class="nav-section-label">Daftar Saya</div>';
+      html += '<div class="nav-group">';
+      projects.forEach(function (p) {
+        var prog = S.getProjectProgress(p.id);
+        var activeProj = ui.activeView === 'todo' && ui.filterProjectId === p.id;
+        html += smartRow(
+          'data-filter-project="' + U.escapeHTML(p.id) + '"',
+          p.title,
+          U.ICONS.project,
+          U.swatchCSS(p.color),
+          prog.active,
+          activeProj
+        );
+      });
+      areas.forEach(function (a) {
+        var areaCount = S.getState().tasks.filter(function (t) {
+          return t.status === 'active' && t.areaId === a.id;
+        }).length;
+        var activeArea = ui.activeView === 'todo' && !ui.filterProjectId && ui.filterAreaId === a.id;
+        html += smartRow(
+          'data-filter-area="' + U.escapeHTML(a.id) + '"',
+          a.name,
+          U.ICONS.area,
+          U.swatchCSS(a.color),
+          areaCount,
+          activeArea
+        );
+      });
+      html += '</div>';
+    }
 
     navEl.innerHTML = html;
 
@@ -7279,7 +7633,8 @@ html[data-theme='light'] .calendar-cell:hover {
   function renderFilterBar(rawViewTasks) {
     var ui = S.getUI();
     var isBoard = S.isBoardModeActive();
-    var showChips = ui.filterOpen || Boolean(ui.filterLabel || ui.filterDue !== 'all');
+    var hasContext = Boolean(ui.filterProjectId || ui.filterAreaId);
+    var showChips = ui.filterOpen || Boolean(ui.filterLabel || ui.filterDue !== 'all' || hasContext);
     if (!isBoard && !showChips && !(ui.kanbanQuery && ui.kanbanQuery.trim())) return '';
 
     var baseTasks = rawViewTasks || S.getRawTasksForView('todo');
@@ -7302,7 +7657,7 @@ html[data-theme='light'] .calendar-cell:hover {
         { k: 'all', t: 'Semua', c: dueCounts.all },
         { k: 'overdue', t: 'Lewat Tenggat', c: dueCounts.overdue },
         { k: 'today', t: 'Hari Ini', c: dueCounts.today },
-        { k: 'upcoming', t: 'Mendatang', c: dueCounts.upcoming },
+        { k: 'upcoming', t: 'Terjadwal', c: dueCounts.upcoming },
         { k: 'none', t: 'Tanpa Tenggat', c: dueCounts.none }
       ];
       dueOpts.forEach(function (o) {
@@ -7334,7 +7689,7 @@ html[data-theme='light'] .calendar-cell:hover {
     return html;
   }
 
-  /* ---------------- Reusable Task Row (List & Day Agenda) ---------------- */
+  /* ---------------- Reusable Apple Reminders Task Row ---------------- */
   function renderTaskRow(task, options) {
     var opts = options || {};
     var ui = S.getUI();
@@ -7409,6 +7764,12 @@ html[data-theme='light'] .calendar-cell:hover {
     var isOverdue = !isCompleted && Boolean(deadlineInfo && deadlineInfo.status === 'overdue');
     var draggableAttr = opts.draggable ? ' draggable="true"' : '';
     var safeId = U.escapeHTML(task.id);
+    var pinBtnHTML = opts.showPin && !isCompleted
+      ? '<button type="button" class="task-pin-btn' + (task.pinned ? ' pinned' : '') +
+        '" data-toggle-pin="' + safeId + '" title="' + (task.pinned ? 'Lepas semat prioritas' : 'Sematkan di atas') +
+        '" aria-label="' + (task.pinned ? 'Lepas semat ' : 'Sematkan ') + U.escapeHTML(task.title) + '">' +
+        U.ICONS.pin + '</button>'
+      : '';
 
     return (
       '<div class="task-row' +
@@ -7416,6 +7777,7 @@ html[data-theme='light'] .calendar-cell:hover {
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleting ? ' completing' : '') +
       (isCompleted ? ' completed-row' : '') +
+      (task.pinned && !isCompleted ? ' is-pinned' : '') +
       (isOverdue ? ' is-overdue' : '') +
       '" data-task-id="' + safeId + '"' + draggableAttr + '>' +
       (opts.draggable ? '<span class="drag-handle" aria-hidden="true">' + U.ICONS.grip + '</span>' : '') +
@@ -7429,6 +7791,7 @@ html[data-theme='light'] .calendar-cell:hover {
       '<div class="task-body">' +
       '<div class="task-main-line">' +
       '<span class="task-title">' + U.escapeHTML(task.title) + '</span>' +
+      pinBtnHTML +
       '</div>' +
       (metaItems.length ? '<div class="task-meta-sub">' + metaItems.join('') + '</div>' : '') +
       '</div>' +
@@ -7436,6 +7799,7 @@ html[data-theme='light'] .calendar-cell:hover {
     );
   }
 
+  /* ---------------- Kanban Card & Board Renderer (iOS Column View) ---------------- */
   function getColumnAccentKey(col) {
     if (!col) return 'custom';
     if (col.isDone || col.id === 'col_done') return 'done';
@@ -7450,7 +7814,6 @@ html[data-theme='light'] .calendar-cell:hover {
     return 'custom';
   }
 
-  /* ---------------- Kanban Card & Board Renderer ---------------- */
   function renderKanbanCard(task) {
     var ui = S.getUI();
     var isCompleting = Boolean(ui.completingIds[task.id]);
@@ -7547,7 +7910,7 @@ html[data-theme='light'] .calendar-cell:hover {
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
+      '" style="width:20px;height:20px;margin-top:1px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
       U.ICONS.check +
       '</button>' +
       '<span class="kanban-card-title">' + U.escapeHTML(task.title) + '</span>' +
@@ -7569,7 +7932,7 @@ html[data-theme='light'] .calendar-cell:hover {
     if (filtered && tasks.length === 0 && rawTasks.length > 0) {
       html +=
         '<div class="kanban-filter-empty">' +
-        '<span>Tidak ada kartu yang cocok dengan filter atau pencarian saat ini.</span>' +
+        '<span>Tidak ada pengingat yang cocok dengan filter saat ini.</span>' +
         '<button type="button" class="pill-action" id="reset-filters-empty-btn">Reset Filter</button>' +
         '</div>';
     }
@@ -7603,8 +7966,8 @@ html[data-theme='light'] .calendar-cell:hover {
         '</div>' +
         '<div class="kanban-col-footer">' +
         '<form class="kanban-quick-form" data-kanban-add-col="' + safeColId + '" data-default-bucket="anytime">' +
-        '<span style="color:var(--text-muted);display:inline-flex">' + U.ICONS.plus + '</span>' +
-        '<input type="text" class="kanban-quick-input" placeholder="Tambah kartu... (Enter)" autocomplete="off" />' +
+        '<span style="color:var(--accent-today);display:inline-flex">' + U.ICONS.plus + '</span>' +
+        '<input type="text" class="kanban-quick-input" placeholder="Pengingat Baru... (Enter)" autocomplete="off" />' +
         '</form>' +
         '</div>' +
         '</section>';
@@ -7614,26 +7977,26 @@ html[data-theme='light'] .calendar-cell:hover {
     if (ui.addingKanbanCol) {
       html +=
         '<form id="new-kanban-col-form" class="kanban-add-col-form">' +
-        '<input id="new-kanban-col-input" class="text-input" type="text" placeholder="Nama list baru..." autocomplete="off" required />' +
+        '<input id="new-kanban-col-input" class="text-input" type="text" placeholder="Nama kolom baru..." autocomplete="off" required />' +
         '<div style="display:flex;gap:6px;justify-content:flex-end">' +
         '<button type="button" class="btn-ghost" id="cancel-kanban-col">Batal</button>' +
-        '<button type="submit" class="btn-primary">Tambah List</button>' +
+        '<button type="submit" class="btn-primary">Tambah</button>' +
         '</div></form>';
     } else {
-      html += '<button type="button" id="show-add-kanban-col" class="kanban-add-col-btn">+ Tambah List</button>';
+      html += '<button type="button" id="show-add-kanban-col" class="kanban-add-col-btn">+ Tambah Kolom</button>';
     }
     html += '</div></div>';
 
     return html;
   }
 
-  function renderQuickAdd(placeholder) {
+  function renderQuickAddBottom(formId, inputId, placeholder, extraAttrs) {
     return (
-      '<form class="quick-add-bar" id="inline-quick-add-form" data-default-bucket="anytime">' +
-      '<span class="quick-add-plus" aria-hidden="true">' + U.ICONS.plus + '</span>' +
-      '<input id="inline-quick-add-input" type="text" class="quick-add-input" placeholder="' +
-      U.escapeHTML(placeholder) + '" autocomplete="off" />' +
-      '<button type="submit" class="quick-add-submit">Tambah</button>' +
+      '<form class="ios-add-reminder-bar" id="' + formId + '" ' + (extraAttrs || '') + '>' +
+      '<span class="ios-add-plus-circle" aria-hidden="true">' + U.ICONS.plus + '</span>' +
+      '<input id="' + inputId + '" type="text" class="ios-add-reminder-input" placeholder="' +
+      U.escapeHTML(placeholder || 'Pengingat Baru') + '" autocomplete="off" />' +
+      '<button type="submit" class="ios-add-submit">Simpan</button>' +
       '</form>'
     );
   }
@@ -7647,60 +8010,83 @@ html[data-theme='light'] .calendar-cell:hover {
     );
   }
 
-  /* ---------------- 1. DASHBOARD VIEW (Compact 1-Row Bento Metric Strip + Interactive Calendar) ---------------- */
+  /* ---------------- 1. DASHBOARD VIEW (Personal Header + Live Clock + Progress Ring + Interactive Smart Tiles + 2-Col Calendar/Agenda) ---------------- */
+  function resolveQuickTargetDate(ui, today) {
+    if (ui.dashboardQuickPreset === 'today') return today;
+    if (ui.dashboardQuickPreset === 'tomorrow') return U.addDaysISO(today, 1);
+    if (ui.dashboardQuickPreset === 'nextweek') return U.addDaysISO(today, 7);
+    return ui.selectedDate || today;
+  }
+
   function renderDashboardView() {
     var ui = S.getUI();
     var today = U.todayISO();
     var counts = S.getCounts();
-    var dateParts = U.parseISODate(today);
-    var shortDateFull = dateParts
-      ? dateParts.getDate() + ' ' + U.MONTH_SHORT_ID[dateParts.getMonth()] + ' ' + dateParts.getFullYear()
-      : today;
-
-    var totalAll = counts.totalActive + counts.completed;
-    var progressPct = totalAll > 0 ? Math.round((counts.completed / totalAll) * 100) : 0;
+    var todayStats = S.getTodayCompletionStats();
+    var liveClockStr = U.formatLiveHeaderClock(new Date());
+    var activeTile = ui.dashboardFilter;
 
     var html =
-      '<section class="bento-metric-strip" aria-label="Ringkasan progres harian">' +
-      '<div class="bento-metrics-row">' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Lihat semua tugas aktif">' +
-      '<span class="bento-stat-dot active" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.totalActive + '</span><span class="bento-stat-lbl">Aktif</span></span>' +
+      '<header class="ios-sticky-header">' +
+      '<div class="ios-sticky-header-inner">' +
+      '<div class="ios-title-block">' +
+      '<h1 class="ios-large-title">Selamat datang, Irfan</h1>' +
+      '<div id="live-clock-text" class="ios-header-sub tabular-nums">' + U.escapeHTML(liveClockStr) + '</div>' +
+      '</div>' +
+      '<div class="ios-header-actions">' +
+      '<div class="ios-progress-pill" title="Persentase tugas harian tuntas (' + todayStats.done + '/' + todayStats.total + ')">' +
+      U.progressRingSVG(todayStats.done, todayStats.total, 'var(--accent-logbook)', 20) +
+      '<span class="tabular-nums">' + todayStats.pct + '% tuntas</span>' +
+      '</div>' +
+      '<button type="button" class="ios-primary-cta" data-hero-add="true">' +
+      '<span class="ios-cta-plus" aria-hidden="true">' + U.ICONS.plus + '</span>' +
+      '<span>Pengingat Baru</span>' +
       '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="board" title="Buka Papan Kerja Kanban">' +
-      '<span class="bento-stat-dot today" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.today + '</span><span class="bento-stat-lbl">Hari Ini</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo-due="overdue" title="Lihat tugas lewat tenggat">' +
-      '<span class="bento-stat-dot overdue" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val' + (counts.overdue > 0 ? ' danger' : '') + '">' + counts.overdue + '</span><span class="bento-stat-lbl">Overdue</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Tugas tuntas">' +
-      '<span class="bento-stat-dot done" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.completed + '</span><span class="bento-stat-lbl">Tuntas</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<div class="bento-progress-wrap" title="Progres penyelesaian tugas">' +
-      '<div class="bento-progress-track"><div class="bento-progress-fill' + (progressPct === 100 ? ' complete' : '') + '" style="width:' + progressPct + '%"></div></div>' +
-      '<span class="bento-progress-pct">' + progressPct + '%</span>' +
       '</div>' +
       '</div>' +
-      '<div class="bento-strip-actions">' +
-      '<span class="bento-date-pill">' + U.ICONS.upcoming + '<span>' + U.escapeHTML(shortDateFull) + '</span></span>' +
-      '<button type="button" class="btn-primary" data-hero-add="true">' + U.ICONS.plus + '<span>Catat Tugas</span></button>' +
+      '</header>';
+
+    html += '<div class="ios-page-body">';
+
+    // 4 Interactive iPhone Reminders Smart List Tiles (filter right panel directly)
+    html +=
+      '<section class="smart-tiles-grid" aria-label="Daftar Pintar">' +
+      '<button type="button" class="smart-tile tile-blue' + (activeTile === 'today' ? ' active' : '') + '" data-dashboard-filter="today" aria-pressed="' + (activeTile === 'today') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-today)">' + U.ICONS.today + '</span>' +
+      '<span class="smart-tile-count">' + counts.today + '</span>' +
       '</div>' +
+      '<span class="smart-tile-label">Hari Ini</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-red' + (activeTile === 'upcoming' ? ' active' : '') + '" data-dashboard-filter="upcoming" aria-pressed="' + (activeTile === 'upcoming') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-red)">' + U.ICONS.upcoming + '</span>' +
+      '<span class="smart-tile-count">' + counts.upcoming + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Terjadwal</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-slate' + (activeTile === 'all' ? ' active' : '') + '" data-dashboard-filter="all" aria-pressed="' + (activeTile === 'all') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-slate)">' + U.ICONS.listMode + '</span>' +
+      '<span class="smart-tile-count">' + counts.totalActive + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Semua Aktif</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-orange' + (activeTile === 'overdue' ? ' active' : '') + '" data-dashboard-filter="overdue" aria-pressed="' + (activeTile === 'overdue') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-orange)">' + U.ICONS.flag + '</span>' +
+      '<span class="smart-tile-count">' + counts.overdue + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Lewat Tenggat</span>' +
+      '</button>' +
       '</section>';
 
-    // Interactive Monthly Calendar + Selected Day Agenda Panel
+    // Interactive Monthly Calendar (Clean iOS Transparent Cells + 4px Dots) & Right Agenda Panel (2 Columns)
     var year = ui.calendarYear;
     var month = ui.calendarMonth;
     var selectedDate = ui.selectedDate || today;
     var monthMap = S.getTasksMapForMonth(year, month);
 
-    // Build 42-cell (6-week) Monday-first calendar grid
     var firstOfMonth = new Date(year, month, 1);
     var startOffset = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
     var gridStart = new Date(year, month, 1 - startOffset);
@@ -7714,26 +8100,16 @@ html[data-theme='light'] .calendar-cell:hover {
       var iso = U.toISODate(cellDate);
       var isOutside = cellDate.getMonth() !== month;
       var isToday = iso === today;
-      var isSelected = iso === selectedDate;
+      var isSelected = !activeTile && iso === selectedDate;
       var dayTasks = isOutside ? S.getTasksForCalendarDate(iso) : (monthMap[iso] || []);
 
-      var pillsHTML = '';
       var dotsHTML = '';
       if (dayTasks.length) {
-        dayTasks.slice(0, 2).forEach(function (t) {
-          var isDone = t.status === 'completed';
-          var isOverdue = !isDone && t.deadline && t.deadline < today;
-          var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
-          pillsHTML += '<span class="calendar-mini-pill' + cls + '">' + U.escapeHTML(t.title) + '</span>';
-        });
-        if (dayTasks.length > 2) {
-          pillsHTML += '<span class="calendar-more-count">+' + (dayTasks.length - 2) + ' lagi</span>';
-        }
         dayTasks.slice(0, 4).forEach(function (t) {
           var isDone = t.status === 'completed';
           var isOverdue = !isDone && t.deadline && t.deadline < today;
           var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
-          dotsHTML += '<span class="calendar-dot' + cls + '"></span>';
+          dotsHTML += '<span class="calendar-ios-dot' + cls + '"></span>';
         });
       }
 
@@ -7742,43 +8118,80 @@ html[data-theme='light'] .calendar-cell:hover {
         (isOutside ? ' outside' : '') +
         (isToday ? ' is-today' : '') +
         (isSelected ? ' selected' : '') +
-        '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + dayTasks.length + ' tugas)">' +
-        '<div class="calendar-day-top">' +
+        '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + dayTasks.length + ' pengingat)">' +
         '<span class="calendar-day-num">' + cellDate.getDate() + '</span>' +
-        (dayTasks.length ? '<span class="calendar-day-badge">' + dayTasks.length + '</span>' : '') +
-        '</div>' +
-        (pillsHTML ? '<div class="calendar-cell-events">' + pillsHTML + '</div>' : '') +
-        (dotsHTML ? '<div class="calendar-day-dots">' + dotsHTML + '</div>' : '') +
+        '<span class="calendar-ios-dots" aria-hidden="true">' + dotsHTML + '</span>' +
         '</button>';
     }
 
-    // Selected Day Agenda Panel
-    var selTasks = S.getTasksForCalendarDate(selectedDate);
-    var selDateHeading = U.formatTodayHeader(selectedDate);
-    var selYear = (U.parseISODate(selectedDate) || new Date()).getFullYear();
+    // Right Panel (shows either Smart Filter results or Selected Calendar Date agenda)
+    var panelTasks = S.getTasksForDashboardPanel();
+    var panelTitle = U.formatTodayHeader(selectedDate);
+    var panelSub = ((U.parseISODate(selectedDate) || new Date()).getFullYear()) + ' · ' + panelTasks.length + ' pengingat';
+    var panelActionHTML = '';
+
+    if (activeTile) {
+      var filterTitles = {
+        today: 'Hari Ini',
+        upcoming: 'Terjadwal',
+        all: 'Semua Aktif',
+        overdue: 'Lewat Tenggat'
+      };
+      panelTitle = filterTitles[activeTile] || 'Pengingat';
+      panelSub = panelTasks.length + ' pengingat aktif · filter Smart List';
+      panelActionHTML =
+        '<button type="button" class="ios-panel-clear-btn" data-dashboard-filter="' + activeTile + '">Kalender</button>';
+    }
+
+    var targetDate = resolveQuickTargetDate(ui, today);
+    var preset = ui.dashboardQuickPreset || 'selected';
+    var isTodayActive = preset === 'today' || (preset === 'selected' && targetDate === today);
+    var isTomorrowActive = preset === 'tomorrow' || (preset === 'selected' && targetDate === U.addDaysISO(today, 1));
+    var isNextWeekActive = preset === 'nextweek' || (preset === 'selected' && targetDate === U.addDaysISO(today, 7));
+
+    var contextOptionsHTML = Fanstodo.Detail && Fanstodo.Detail.buildContextOptions
+      ? Fanstodo.Detail.buildContextOptions(null, null)
+      : '<option value="">Tanpa Proyek / Area</option>';
 
     var agendaHTML =
-      '<aside class="day-agenda-card" aria-label="Tugas pada tanggal terpilih">' +
+      '<aside class="day-agenda-card" aria-label="Agenda dan filter tugas">' +
       '<div class="day-agenda-header">' +
       '<div>' +
-      '<h2 class="day-agenda-title">' + U.escapeHTML(selDateHeading) + '</h2>' +
-      '<div class="day-agenda-sub">' + selYear + ' · ' + selTasks.length + ' tugas pada tanggal ini</div>' +
+      '<h2 class="day-agenda-title">' + U.escapeHTML(panelTitle) + '</h2>' +
+      '<div class="day-agenda-sub">' + U.escapeHTML(panelSub) + '</div>' +
       '</div>' +
-      '</div>' +
-      '<form class="day-agenda-quick" id="calendar-day-add-form" data-target-date="' + selectedDate + '">' +
-      '<span style="color:var(--accent-today);display:inline-flex">' + U.ICONS.plus + '</span>' +
-      '<input id="calendar-day-add-input" type="text" placeholder="Tambah tugas di ' + U.escapeHTML(U.formatShortDate(selectedDate)) + '... (Enter)" autocomplete="off" />' +
-      '</form>';
+      panelActionHTML +
+      '</div>';
 
-    if (selTasks.length === 0) {
-      agendaHTML += '<div class="day-agenda-empty">Tidak ada tenggat atau agenda pada tanggal ini. Ketik di atas untuk menambahkan cepat.</div>';
+    if (panelTasks.length === 0) {
+      agendaHTML += '<div class="day-agenda-empty">Tidak ada pengingat pada tampilan ini.</div>';
     } else {
-      agendaHTML += '<div class="task-list">';
-      selTasks.forEach(function (t) {
-        agendaHTML += renderTaskRow(t, { draggable: false, showColBadge: true, hideDeadline: true });
+      agendaHTML += '<div class="task-list ios-grouped-rows">';
+      panelTasks.forEach(function (t) {
+        agendaHTML += renderTaskRow(t, { draggable: false, showColBadge: true, hideDeadline: !activeTile, showPin: true });
       });
       agendaHTML += '</div>';
     }
+
+    agendaHTML += renderQuickAddBottom(
+      'calendar-day-add-form',
+      'calendar-day-add-input',
+      '+ Tambah tugas di ' + U.formatShortDate(targetDate) + '...',
+      'data-target-date="' + targetDate + '"'
+    );
+
+    agendaHTML +=
+      '<div class="ios-quick-toolbar" aria-label="Toolbar cepat jadwal dan proyek">' +
+      '<div class="ios-quick-pills">' +
+      '<button type="button" class="ios-quick-pill' + (isTodayActive ? ' active' : '') + '" data-quick-date-pill="today">Hari Ini</button>' +
+      '<button type="button" class="ios-quick-pill' + (isTomorrowActive ? ' active' : '') + '" data-quick-date-pill="tomorrow">Besok</button>' +
+      '<button type="button" class="ios-quick-pill' + (isNextWeekActive ? ' active' : '') + '" data-quick-date-pill="nextweek">Minggu Depan</button>' +
+      '</div>' +
+      '<select id="dashboard-quick-context" class="ios-quick-select" aria-label="Pilih Proyek atau Area">' +
+      contextOptionsHTML +
+      '</select>' +
+      '</div>';
+
     agendaHTML += '</aside>';
 
     html +=
@@ -7787,7 +8200,6 @@ html[data-theme='light'] .calendar-cell:hover {
       '<div class="calendar-header">' +
       '<div class="calendar-title-group">' +
       '<h2 class="calendar-month-title">' + U.escapeHTML(monthTitle) + '</h2>' +
-      '<span class="calendar-subtitle">Klik tanggal untuk melihat atau menambah tugas</span>' +
       '</div>' +
       '<div class="calendar-nav">' +
       '<button type="button" class="calendar-nav-btn" data-cal-nav="-1" aria-label="Bulan sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
@@ -7803,35 +8215,37 @@ html[data-theme='light'] .calendar-cell:hover {
       agendaHTML +
       '</div>';
 
+    html += '</div>'; // close .ios-page-body
     return html;
   }
 
-  /* ---------------- 2. TO DO VIEW (Clean Daftar | Papan Toggle) ---------------- */
+  /* ---------------- 2. TO DO VIEW (Sticky Vibrancy Header + Daftar | Papan Toggle) ---------------- */
   function renderTodoView() {
+    var ui = S.getUI();
     var isBoard = S.isBoardModeActive();
     var rawAll = S.getRawTasksForView('todo');
     var filteredAll = S.getTasksForTodo(true);
     var activeTasks = filteredAll.filter(function (t) { return t.status === 'active'; });
     var completedTasks = filteredAll.filter(function (t) { return t.status === 'completed'; });
-    var totalActiveRaw = rawAll.filter(function (t) { return t.status === 'active'; }).length;
+    var titleText = getActiveViewTitle();
 
     var subtitle = isBoard
-      ? totalActiveRaw + ' kartu aktif · seret kartu antar kolom atau tarik ke Done untuk menyelesaikan'
-      : totalActiveRaw + ' tugas aktif · ' + completedTasks.length + ' selesai';
+      ? activeTasks.length + ' kartu aktif · seret antar kolom atau ke Done'
+      : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai';
 
     var html =
-      '<div class="surface-card">' +
-      '<div class="view-header">' +
-      '<div class="view-title-group">' +
-      '<div class="view-title-row">' +
-      '<span class="view-icon" style="color:var(--accent-today)">' + (isBoard ? U.ICONS.board : U.ICONS.today) + '</span>' +
-      '<h1 class="view-title">To Do</h1>' +
-      '</div>' +
-      '<div class="view-subtitle">' + U.escapeHTML(subtitle) + '</div>' +
+      '<header class="ios-sticky-header">' +
+      '<div class="ios-sticky-header-inner">' +
+      '<div class="ios-title-block">' +
+      '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
+      '<div class="ios-header-sub">' + U.escapeHTML(subtitle) + '</div>' +
       '</div>' +
       renderViewToolbar(true) +
       '</div>' +
-      renderFilterBar(rawAll);
+      '</header>';
+
+    html += '<div class="ios-page-body">';
+    html += renderFilterBar(rawAll);
 
     if (isBoard) {
       html += renderKanbanBoard(filteredAll, rawAll);
@@ -7839,43 +8253,45 @@ html[data-theme='light'] .calendar-cell:hover {
       return html;
     }
 
-    // List Mode (Daftar)
-    html += renderQuickAdd('Tambah tugas baru... (Tekan Enter)');
+    // List Mode (Apple Reminders Grouped White/Dark Surface with Indented Hairlines & Bottom + Pengingat Baru)
+    var ctxAttrs = 'data-default-bucket="' + (ui.filterDue === 'today' ? 'scheduled' : 'anytime') + '"' +
+      (ui.filterDue === 'today' ? ' data-default-when="' + U.todayISO() + '"' : '') +
+      (ui.filterProjectId ? ' data-default-project="' + U.escapeHTML(ui.filterProjectId) + '"' : '') +
+      (ui.filterAreaId ? ' data-default-area="' + U.escapeHTML(ui.filterAreaId) + '"' : '');
 
-    if (filteredAll.length === 0) {
-      if (S.hasActiveFilters() && rawAll.length > 0) {
+    html += '<section class="ios-grouped-card">';
+    if (activeTasks.length === 0) {
+      if (S.hasActiveFilters() && rawAll.length > 0 && completedTasks.length === 0) {
         html +=
-          '<div class="kanban-filter-empty">' +
-          '<span>Tidak ada tugas yang cocok dengan filter atau pencarian saat ini.</span>' +
+          '<div class="kanban-filter-empty" style="margin:12px">' +
+          '<span>Tidak ada pengingat yang cocok dengan filter saat ini.</span>' +
           '<button type="button" class="pill-action" id="reset-filters-empty-btn">Reset Filter</button>' +
           '</div>';
-      } else {
-        html += renderEmptyState(U.ICONS.today, 'Belum ada tugas. Mulai tambahkan pekerjaan pertama Anda di atas.');
+      } else if (completedTasks.length === 0) {
+        html += renderEmptyState(U.ICONS.today, 'Belum ada pengingat. Ketik di bawah untuk menambahkan.');
       }
-      html += '</div>';
-      return html;
-    }
-
-    if (activeTasks.length > 0) {
-      html += '<section class="task-section"><div class="task-list">';
+    } else {
+      html += '<div class="task-list ios-grouped-rows">';
       activeTasks.forEach(function (t) {
         html += renderTaskRow(t, { draggable: true, showColBadge: true });
       });
-      html += '</div></section>';
+      html += '</div>';
     }
+    html += renderQuickAddBottom('inline-quick-add-form', 'inline-quick-add-input', '+ Pengingat Baru... (Tekan Enter)', ctxAttrs);
+    html += '</section>';
 
     if (completedTasks.length > 0) {
       html +=
-        '<section class="task-section">' +
-        '<div class="section-header">' +
+        '<section class="task-section" style="margin-top:20px">' +
+        '<div class="section-header" style="padding:0 4px 8px">' +
         '<span class="section-title">' + U.ICONS.logbook + ' Selesai</span>' +
         '<span class="section-count">' + completedTasks.length + '</span>' +
         '</div>' +
-        '<div class="task-list">';
+        '<div class="ios-grouped-card"><div class="task-list ios-grouped-rows">';
       completedTasks.forEach(function (t) {
         html += renderTaskRow(t, { draggable: false });
       });
-      html += '</div></section>';
+      html += '</div></div></section>';
     }
 
     html += '</div>';
@@ -8579,9 +8995,15 @@ html[data-theme='light'] .calendar-cell:hover {
     closeModal('search-modal');
 
     if (item.kind === 'task' || item.kind === 'completed-task') {
+      S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
       S.setActiveView('todo');
       S.selectTask(item.id);
-    } else if (item.kind === 'project' || item.kind === 'area') {
+    } else if (item.kind === 'project') {
+      S.setFilter({ due: 'all', projectId: item.id, areaId: null, source: 'nav' });
+      S.setActiveView('todo');
+      S.selectTask(null);
+    } else if (item.kind === 'area') {
+      S.setFilter({ due: 'all', projectId: null, areaId: item.id, source: 'nav' });
       S.setActiveView('todo');
       S.selectTask(null);
     }
@@ -8725,8 +9147,8 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function updateSettingsUI() {
-    var pref = 'dark';
-    try { pref = localStorage.getItem('fanstodo_theme') || 'dark'; } catch (e) {}
+    var pref = 'light';
+    try { pref = localStorage.getItem('fanstodo_theme') || 'light'; } catch (e) {}
     document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === pref);
     });
@@ -9406,9 +9828,38 @@ html[data-theme='light'] .calendar-cell:hover {
     if (sidebarNav) {
       sidebarNav.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-nav]');
-        if (!btn) return;
-        S.setActiveView(btn.getAttribute('data-nav'));
-        closeSidebar();
+        if (btn) {
+          var targetNav = btn.getAttribute('data-nav');
+          if (targetNav === 'todo') {
+            S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
+          }
+          S.setActiveView(targetNav);
+          closeSidebar();
+          return;
+        }
+        var smartBtn = e.target.closest('[data-smart-due]');
+        if (smartBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: smartBtn.getAttribute('data-smart-due'), projectId: null, areaId: null, source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+          return;
+        }
+        var projBtn = e.target.closest('[data-filter-project]');
+        if (projBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: 'all', projectId: projBtn.getAttribute('data-filter-project'), areaId: null, source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+          return;
+        }
+        var areaBtn = e.target.closest('[data-filter-area]');
+        if (areaBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: 'all', projectId: null, areaId: areaBtn.getAttribute('data-filter-area'), source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+        }
       });
     }
 
@@ -9481,10 +9932,47 @@ html[data-theme='light'] .calendar-cell:hover {
         var calCell = e.target.closest('[data-cal-select]');
         if (calCell) { S.selectCalendarDate(calCell.getAttribute('data-cal-select')); return; }
 
-        // Hero CTA & Stat Card quick navigation
+        // Smart List Tiles direct filter on Dashboard right panel
+        var dashFilterBtn = e.target.closest('[data-dashboard-filter]');
+        if (dashFilterBtn) {
+          S.setDashboardFilter(dashFilterBtn.getAttribute('data-dashboard-filter'));
+          return;
+        }
+
+        // Quick Date Pills underneath Dashboard quick input (preserves typed draft & context select)
+        var qDatePill = e.target.closest('[data-quick-date-pill]');
+        if (qDatePill) {
+          var presetKey = qDatePill.getAttribute('data-quick-date-pill');
+          var draftInp = document.getElementById('calendar-day-add-input');
+          var draftVal = draftInp ? draftInp.value : '';
+          var ctxSel = document.getElementById('dashboard-quick-context');
+          var ctxVal = ctxSel ? ctxSel.value : '';
+          S.setDashboardQuickPreset(presetKey);
+          var nextInp = document.getElementById('calendar-day-add-input');
+          var nextCtx = document.getElementById('dashboard-quick-context');
+          if (nextInp) {
+            nextInp.value = draftVal;
+            var nextForm = document.getElementById('calendar-day-add-form');
+            if (nextForm) nextForm.classList.toggle('has-value', draftVal.trim().length > 0);
+            nextInp.focus();
+          }
+          if (nextCtx && ctxVal) nextCtx.value = ctxVal;
+          return;
+        }
+
+        // Pin priority task toggle
+        var pinBtn = e.target.closest('[data-toggle-pin]');
+        if (pinBtn) {
+          e.stopPropagation();
+          S.toggleTaskPin(pinBtn.getAttribute('data-toggle-pin'));
+          return;
+        }
+
+        // Smart List Tiles & CTA quick navigation
         var jumpTodo = e.target.closest('[data-jump-todo]');
         if (jumpTodo) {
           var mode = jumpTodo.getAttribute('data-jump-todo');
+          S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
           S.setDisplayMode(mode === 'board' ? 'board' : 'list');
           S.setActiveView('todo');
           return;
@@ -9492,8 +9980,8 @@ html[data-theme='light'] .calendar-cell:hover {
         var jumpDue = e.target.closest('[data-jump-todo-due]');
         if (jumpDue) {
           S.setDisplayMode('list');
+          S.setFilter({ due: jumpDue.getAttribute('data-jump-todo-due'), projectId: null, areaId: null, source: 'nav' });
           S.setActiveView('todo');
-          S.setFilter({ due: jumpDue.getAttribute('data-jump-todo-due') });
           return;
         }
         if (e.target.closest('[data-hero-add]')) {
@@ -9644,6 +10132,9 @@ html[data-theme='light'] .calendar-cell:hover {
         if (e.target.id === 'inline-quick-add-input') {
           var form = document.getElementById('inline-quick-add-form');
           if (form) form.classList.toggle('has-value', e.target.value.trim().length > 0);
+        } else if (e.target.id === 'calendar-day-add-input') {
+          var cForm = document.getElementById('calendar-day-add-form');
+          if (cForm) cForm.classList.toggle('has-value', e.target.value.trim().length > 0);
         } else if (e.target.id === 'project-title-edit') {
           var pid = e.target.getAttribute('data-project-id');
           if (e.target.value.trim()) S.updateProject(pid, { title: e.target.value });
@@ -9658,16 +10149,22 @@ html[data-theme='light'] .calendar-cell:hover {
       });
 
       main.addEventListener('submit', function (e) {
-        // Calendar Selected Day Quick-Add
+        // Calendar Selected Day Quick-Add (with Quick Date Pills & Project/Area Context)
         if (e.target.id === 'calendar-day-add-form') {
           e.preventDefault();
           var targetDate = e.target.getAttribute('data-target-date') || S.getUI().selectedDate;
           var cInput = document.getElementById('calendar-day-add-input');
           if (!cInput || !cInput.value.trim()) return;
+          var ctxEl = document.getElementById('dashboard-quick-context');
+          var ctxVal = ctxEl ? ctxEl.value : '';
+          var projId = ctxVal.indexOf('project:') === 0 ? ctxVal.slice(8) : null;
+          var areaId = ctxVal.indexOf('area:') === 0 ? ctxVal.slice(5) : null;
           S.addTask({
             title: cInput.value.trim(),
             deadline: targetDate,
             whenDate: targetDate,
+            projectId: projId,
+            areaId: areaId,
             bucket: 'scheduled'
           });
           setTimeout(function () {
@@ -10080,17 +10577,17 @@ html[data-theme='light'] .calendar-cell:hover {
   var lastKnownToday = U.todayISO();
 
   function getStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
   }
 
   function getResolvedTheme(pref) {
     var mode = pref || getStoredTheme();
     if (mode === 'system') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
     }
-    return mode === 'light' ? 'light' : 'dark';
+    return mode === 'dark' ? 'dark' : 'light';
   }
 
   function applyTheme() {
@@ -10100,7 +10597,7 @@ html[data-theme='light'] .calendar-cell:hover {
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'dark' ? '#0B0F19' : '#F1F5F9');
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#000000' : '#F2F2F7');
     }
 
     var btn = document.getElementById('theme-toggle-btn');
@@ -10162,6 +10659,14 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   function startPeriodicWatchers() {
+    // Live 1-second clock updater (DOM text-only update to avoid layout thrash)
+    setInterval(function () {
+      var clockEl = document.getElementById('live-clock-text');
+      if (clockEl) {
+        clockEl.textContent = U.formatLiveHeaderClock(new Date());
+      }
+    }, 1000);
+
     // Watch for midnight rollover & reminders every 30s
     setInterval(function () {
       var nowToday = U.todayISO();

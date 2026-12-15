@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fanstodo Renderer — 2-Item Sidebar (Dashboard & To Do), Calendar, List/Board
+   Fanstodo Renderer — Apple Reminders (iOS 18 HIG) Dashboard, Calendar & Kanban
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -9,11 +9,23 @@
   var S = Fanstodo.Store;
 
   function getActiveViewTitle() {
-    var view = S.getUI().activeView;
-    return view === 'todo' ? 'To Do' : 'Dashboard';
+    var ui = S.getUI();
+    if (ui.activeView !== 'todo') return 'Dashboard';
+    if (ui.filterProjectId) {
+      var proj = S.getProject(ui.filterProjectId);
+      if (proj) return proj.title;
+    }
+    if (ui.filterAreaId) {
+      var area = S.getArea(ui.filterAreaId);
+      if (area) return area.name;
+    }
+    if (ui.filterDue === 'today') return 'Hari Ini';
+    if (ui.filterDue === 'upcoming') return 'Terjadwal';
+    if (ui.filterDue === 'overdue') return 'Lewat Tenggat';
+    return 'To Do';
   }
 
-  /* ---------------- Simplified 2-Item Sidebar ---------------- */
+  /* ---------------- iOS Translucent Sidebar (Smart Lists + Daftar Saya) ---------------- */
   function renderSidebar() {
     var navEl = document.getElementById('sidebar-nav');
     var mobileTitleEl = document.getElementById('mobile-header-title');
@@ -21,30 +33,70 @@
 
     var ui = S.getUI();
     var counts = S.getCounts();
+    var isDash = ui.activeView === 'dashboard';
+    var isTodoAll = ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
 
     if (mobileTitleEl) {
       mobileTitleEl.textContent = getActiveViewTitle();
     }
 
-    var navItemHTML = function (key, label, iconHTML, count, hotBadge) {
-      var isActive = ui.activeView === key;
-      var countStr = typeof count === 'number' && count > 0
-        ? '<span class="nav-item-count' + (hotBadge ? ' hot' : '') + '">' + count + '</span>'
-        : '';
+    var smartRow = function (attrs, label, iconHTML, badgeBg, count, active) {
       return (
-        '<button type="button" class="nav-item' + (isActive ? ' active' : '') +
-        '" data-nav="' + key + '" aria-current="' + (isActive ? 'page' : 'false') + '">' +
-        '<span class="nav-item-icon">' + iconHTML + '</span>' +
+        '<button type="button" class="nav-item' + (active ? ' active' : '') + '" ' + attrs +
+        ' aria-current="' + (active ? 'page' : 'false') + '">' +
+        '<span class="ios-circle-badge" style="background:' + badgeBg + '">' + iconHTML + '</span>' +
         '<span class="nav-item-label">' + U.escapeHTML(label) + '</span>' +
-        countStr +
+        '<span class="nav-item-count">' + count + '</span>' +
         '</button>'
       );
     };
 
-    var html = '<div class="nav-group">';
-    html += navItemHTML('dashboard', 'Dashboard', U.ICONS.dashboard, 0, false);
-    html += navItemHTML('todo', 'To Do', U.ICONS.today, counts.todo, true);
+    var html = '<div class="nav-section-label">Pintar</div>';
+    html += '<div class="nav-group">';
+    html += smartRow('data-nav="dashboard"', 'Dashboard', U.ICONS.dashboard, 'var(--accent-today)', counts.today, isDash);
+    html += smartRow('data-nav="todo"', 'Semua Aktif', U.ICONS.listMode, 'var(--accent-slate)', counts.totalActive, isTodoAll);
+    html += smartRow('data-smart-due="today"', 'Hari Ini', U.ICONS.today, 'var(--accent-today)', counts.today, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'today');
+    html += smartRow('data-smart-due="upcoming"', 'Terjadwal', U.ICONS.upcoming, 'var(--accent-red)', counts.upcoming, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'upcoming');
+    html += smartRow('data-smart-due="overdue"', 'Lewat Tenggat', U.ICONS.flag, 'var(--accent-orange)', counts.overdue, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'overdue');
     html += '</div>';
+
+    // Daftar Saya (Projects & Areas)
+    var projects = S.getState().projects.filter(function (p) { return p.status === 'active'; })
+      .sort(function (a, b) { return a.order - b.order; });
+    var areas = S.getState().areas.slice().sort(function (a, b) { return a.order - b.order; });
+
+    if (projects.length || areas.length) {
+      html += '<div class="nav-divider"></div>';
+      html += '<div class="nav-section-label">Daftar Saya</div>';
+      html += '<div class="nav-group">';
+      projects.forEach(function (p) {
+        var prog = S.getProjectProgress(p.id);
+        var activeProj = ui.activeView === 'todo' && ui.filterProjectId === p.id;
+        html += smartRow(
+          'data-filter-project="' + U.escapeHTML(p.id) + '"',
+          p.title,
+          U.ICONS.project,
+          U.swatchCSS(p.color),
+          prog.active,
+          activeProj
+        );
+      });
+      areas.forEach(function (a) {
+        var areaCount = S.getState().tasks.filter(function (t) {
+          return t.status === 'active' && t.areaId === a.id;
+        }).length;
+        var activeArea = ui.activeView === 'todo' && !ui.filterProjectId && ui.filterAreaId === a.id;
+        html += smartRow(
+          'data-filter-area="' + U.escapeHTML(a.id) + '"',
+          a.name,
+          U.ICONS.area,
+          U.swatchCSS(a.color),
+          areaCount,
+          activeArea
+        );
+      });
+      html += '</div>';
+    }
 
     navEl.innerHTML = html;
 
@@ -83,7 +135,8 @@
   function renderFilterBar(rawViewTasks) {
     var ui = S.getUI();
     var isBoard = S.isBoardModeActive();
-    var showChips = ui.filterOpen || Boolean(ui.filterLabel || ui.filterDue !== 'all');
+    var hasContext = Boolean(ui.filterProjectId || ui.filterAreaId);
+    var showChips = ui.filterOpen || Boolean(ui.filterLabel || ui.filterDue !== 'all' || hasContext);
     if (!isBoard && !showChips && !(ui.kanbanQuery && ui.kanbanQuery.trim())) return '';
 
     var baseTasks = rawViewTasks || S.getRawTasksForView('todo');
@@ -106,7 +159,7 @@
         { k: 'all', t: 'Semua', c: dueCounts.all },
         { k: 'overdue', t: 'Lewat Tenggat', c: dueCounts.overdue },
         { k: 'today', t: 'Hari Ini', c: dueCounts.today },
-        { k: 'upcoming', t: 'Mendatang', c: dueCounts.upcoming },
+        { k: 'upcoming', t: 'Terjadwal', c: dueCounts.upcoming },
         { k: 'none', t: 'Tanpa Tenggat', c: dueCounts.none }
       ];
       dueOpts.forEach(function (o) {
@@ -138,7 +191,7 @@
     return html;
   }
 
-  /* ---------------- Reusable Task Row (List & Day Agenda) ---------------- */
+  /* ---------------- Reusable Apple Reminders Task Row ---------------- */
   function renderTaskRow(task, options) {
     var opts = options || {};
     var ui = S.getUI();
@@ -213,6 +266,12 @@
     var isOverdue = !isCompleted && Boolean(deadlineInfo && deadlineInfo.status === 'overdue');
     var draggableAttr = opts.draggable ? ' draggable="true"' : '';
     var safeId = U.escapeHTML(task.id);
+    var pinBtnHTML = opts.showPin && !isCompleted
+      ? '<button type="button" class="task-pin-btn' + (task.pinned ? ' pinned' : '') +
+        '" data-toggle-pin="' + safeId + '" title="' + (task.pinned ? 'Lepas semat prioritas' : 'Sematkan di atas') +
+        '" aria-label="' + (task.pinned ? 'Lepas semat ' : 'Sematkan ') + U.escapeHTML(task.title) + '">' +
+        U.ICONS.pin + '</button>'
+      : '';
 
     return (
       '<div class="task-row' +
@@ -220,6 +279,7 @@
       (isFocused && !isSelected ? ' kbd-focused' : '') +
       (isCompleting ? ' completing' : '') +
       (isCompleted ? ' completed-row' : '') +
+      (task.pinned && !isCompleted ? ' is-pinned' : '') +
       (isOverdue ? ' is-overdue' : '') +
       '" data-task-id="' + safeId + '"' + draggableAttr + '>' +
       (opts.draggable ? '<span class="drag-handle" aria-hidden="true">' + U.ICONS.grip + '</span>' : '') +
@@ -233,6 +293,7 @@
       '<div class="task-body">' +
       '<div class="task-main-line">' +
       '<span class="task-title">' + U.escapeHTML(task.title) + '</span>' +
+      pinBtnHTML +
       '</div>' +
       (metaItems.length ? '<div class="task-meta-sub">' + metaItems.join('') + '</div>' : '') +
       '</div>' +
@@ -240,6 +301,7 @@
     );
   }
 
+  /* ---------------- Kanban Card & Board Renderer (iOS Column View) ---------------- */
   function getColumnAccentKey(col) {
     if (!col) return 'custom';
     if (col.isDone || col.id === 'col_done') return 'done';
@@ -254,7 +316,6 @@
     return 'custom';
   }
 
-  /* ---------------- Kanban Card & Board Renderer ---------------- */
   function renderKanbanCard(task) {
     var ui = S.getUI();
     var isCompleting = Boolean(ui.completingIds[task.id]);
@@ -351,7 +412,7 @@
       '<button type="button" class="task-checkbox' +
       (isCompleting || isCompleted ? ' checked' : '') +
       (isCompleted ? ' logbook-check' : '') +
-      '" style="width:17px;height:17px;margin-top:2px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
+      '" style="width:20px;height:20px;margin-top:1px" data-toggle-task="' + safeId + '" aria-label="Tandai selesai">' +
       U.ICONS.check +
       '</button>' +
       '<span class="kanban-card-title">' + U.escapeHTML(task.title) + '</span>' +
@@ -373,7 +434,7 @@
     if (filtered && tasks.length === 0 && rawTasks.length > 0) {
       html +=
         '<div class="kanban-filter-empty">' +
-        '<span>Tidak ada kartu yang cocok dengan filter atau pencarian saat ini.</span>' +
+        '<span>Tidak ada pengingat yang cocok dengan filter saat ini.</span>' +
         '<button type="button" class="pill-action" id="reset-filters-empty-btn">Reset Filter</button>' +
         '</div>';
     }
@@ -407,8 +468,8 @@
         '</div>' +
         '<div class="kanban-col-footer">' +
         '<form class="kanban-quick-form" data-kanban-add-col="' + safeColId + '" data-default-bucket="anytime">' +
-        '<span style="color:var(--text-muted);display:inline-flex">' + U.ICONS.plus + '</span>' +
-        '<input type="text" class="kanban-quick-input" placeholder="Tambah kartu... (Enter)" autocomplete="off" />' +
+        '<span style="color:var(--accent-today);display:inline-flex">' + U.ICONS.plus + '</span>' +
+        '<input type="text" class="kanban-quick-input" placeholder="Pengingat Baru... (Enter)" autocomplete="off" />' +
         '</form>' +
         '</div>' +
         '</section>';
@@ -418,26 +479,26 @@
     if (ui.addingKanbanCol) {
       html +=
         '<form id="new-kanban-col-form" class="kanban-add-col-form">' +
-        '<input id="new-kanban-col-input" class="text-input" type="text" placeholder="Nama list baru..." autocomplete="off" required />' +
+        '<input id="new-kanban-col-input" class="text-input" type="text" placeholder="Nama kolom baru..." autocomplete="off" required />' +
         '<div style="display:flex;gap:6px;justify-content:flex-end">' +
         '<button type="button" class="btn-ghost" id="cancel-kanban-col">Batal</button>' +
-        '<button type="submit" class="btn-primary">Tambah List</button>' +
+        '<button type="submit" class="btn-primary">Tambah</button>' +
         '</div></form>';
     } else {
-      html += '<button type="button" id="show-add-kanban-col" class="kanban-add-col-btn">+ Tambah List</button>';
+      html += '<button type="button" id="show-add-kanban-col" class="kanban-add-col-btn">+ Tambah Kolom</button>';
     }
     html += '</div></div>';
 
     return html;
   }
 
-  function renderQuickAdd(placeholder) {
+  function renderQuickAddBottom(formId, inputId, placeholder, extraAttrs) {
     return (
-      '<form class="quick-add-bar" id="inline-quick-add-form" data-default-bucket="anytime">' +
-      '<span class="quick-add-plus" aria-hidden="true">' + U.ICONS.plus + '</span>' +
-      '<input id="inline-quick-add-input" type="text" class="quick-add-input" placeholder="' +
-      U.escapeHTML(placeholder) + '" autocomplete="off" />' +
-      '<button type="submit" class="quick-add-submit">Tambah</button>' +
+      '<form class="ios-add-reminder-bar" id="' + formId + '" ' + (extraAttrs || '') + '>' +
+      '<span class="ios-add-plus-circle" aria-hidden="true">' + U.ICONS.plus + '</span>' +
+      '<input id="' + inputId + '" type="text" class="ios-add-reminder-input" placeholder="' +
+      U.escapeHTML(placeholder || 'Pengingat Baru') + '" autocomplete="off" />' +
+      '<button type="submit" class="ios-add-submit">Simpan</button>' +
       '</form>'
     );
   }
@@ -451,60 +512,83 @@
     );
   }
 
-  /* ---------------- 1. DASHBOARD VIEW (Compact 1-Row Bento Metric Strip + Interactive Calendar) ---------------- */
+  /* ---------------- 1. DASHBOARD VIEW (Personal Header + Live Clock + Progress Ring + Interactive Smart Tiles + 2-Col Calendar/Agenda) ---------------- */
+  function resolveQuickTargetDate(ui, today) {
+    if (ui.dashboardQuickPreset === 'today') return today;
+    if (ui.dashboardQuickPreset === 'tomorrow') return U.addDaysISO(today, 1);
+    if (ui.dashboardQuickPreset === 'nextweek') return U.addDaysISO(today, 7);
+    return ui.selectedDate || today;
+  }
+
   function renderDashboardView() {
     var ui = S.getUI();
     var today = U.todayISO();
     var counts = S.getCounts();
-    var dateParts = U.parseISODate(today);
-    var shortDateFull = dateParts
-      ? dateParts.getDate() + ' ' + U.MONTH_SHORT_ID[dateParts.getMonth()] + ' ' + dateParts.getFullYear()
-      : today;
-
-    var totalAll = counts.totalActive + counts.completed;
-    var progressPct = totalAll > 0 ? Math.round((counts.completed / totalAll) * 100) : 0;
+    var todayStats = S.getTodayCompletionStats();
+    var liveClockStr = U.formatLiveHeaderClock(new Date());
+    var activeTile = ui.dashboardFilter;
 
     var html =
-      '<section class="bento-metric-strip" aria-label="Ringkasan progres harian">' +
-      '<div class="bento-metrics-row">' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Lihat semua tugas aktif">' +
-      '<span class="bento-stat-dot active" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.totalActive + '</span><span class="bento-stat-lbl">Aktif</span></span>' +
+      '<header class="ios-sticky-header">' +
+      '<div class="ios-sticky-header-inner">' +
+      '<div class="ios-title-block">' +
+      '<h1 class="ios-large-title">Selamat datang, Irfan</h1>' +
+      '<div id="live-clock-text" class="ios-header-sub tabular-nums">' + U.escapeHTML(liveClockStr) + '</div>' +
+      '</div>' +
+      '<div class="ios-header-actions">' +
+      '<div class="ios-progress-pill" title="Persentase tugas harian tuntas (' + todayStats.done + '/' + todayStats.total + ')">' +
+      U.progressRingSVG(todayStats.done, todayStats.total, 'var(--accent-logbook)', 20) +
+      '<span class="tabular-nums">' + todayStats.pct + '% tuntas</span>' +
+      '</div>' +
+      '<button type="button" class="ios-primary-cta" data-hero-add="true">' +
+      '<span class="ios-cta-plus" aria-hidden="true">' + U.ICONS.plus + '</span>' +
+      '<span>Pengingat Baru</span>' +
       '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="board" title="Buka Papan Kerja Kanban">' +
-      '<span class="bento-stat-dot today" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.today + '</span><span class="bento-stat-lbl">Hari Ini</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo-due="overdue" title="Lihat tugas lewat tenggat">' +
-      '<span class="bento-stat-dot overdue" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val' + (counts.overdue > 0 ? ' danger' : '') + '">' + counts.overdue + '</span><span class="bento-stat-lbl">Overdue</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<button type="button" class="bento-stat-item" data-jump-todo="list" title="Tugas tuntas">' +
-      '<span class="bento-stat-dot done" aria-hidden="true"></span>' +
-      '<span class="bento-stat-meta"><span class="bento-stat-val">' + counts.completed + '</span><span class="bento-stat-lbl">Tuntas</span></span>' +
-      '</button>' +
-      '<span class="bento-divider" aria-hidden="true"></span>' +
-      '<div class="bento-progress-wrap" title="Progres penyelesaian tugas">' +
-      '<div class="bento-progress-track"><div class="bento-progress-fill' + (progressPct === 100 ? ' complete' : '') + '" style="width:' + progressPct + '%"></div></div>' +
-      '<span class="bento-progress-pct">' + progressPct + '%</span>' +
       '</div>' +
       '</div>' +
-      '<div class="bento-strip-actions">' +
-      '<span class="bento-date-pill">' + U.ICONS.upcoming + '<span>' + U.escapeHTML(shortDateFull) + '</span></span>' +
-      '<button type="button" class="btn-primary" data-hero-add="true">' + U.ICONS.plus + '<span>Catat Tugas</span></button>' +
+      '</header>';
+
+    html += '<div class="ios-page-body">';
+
+    // 4 Interactive iPhone Reminders Smart List Tiles (filter right panel directly)
+    html +=
+      '<section class="smart-tiles-grid" aria-label="Daftar Pintar">' +
+      '<button type="button" class="smart-tile tile-blue' + (activeTile === 'today' ? ' active' : '') + '" data-dashboard-filter="today" aria-pressed="' + (activeTile === 'today') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-today)">' + U.ICONS.today + '</span>' +
+      '<span class="smart-tile-count">' + counts.today + '</span>' +
       '</div>' +
+      '<span class="smart-tile-label">Hari Ini</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-red' + (activeTile === 'upcoming' ? ' active' : '') + '" data-dashboard-filter="upcoming" aria-pressed="' + (activeTile === 'upcoming') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-red)">' + U.ICONS.upcoming + '</span>' +
+      '<span class="smart-tile-count">' + counts.upcoming + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Terjadwal</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-slate' + (activeTile === 'all' ? ' active' : '') + '" data-dashboard-filter="all" aria-pressed="' + (activeTile === 'all') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-slate)">' + U.ICONS.listMode + '</span>' +
+      '<span class="smart-tile-count">' + counts.totalActive + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Semua Aktif</span>' +
+      '</button>' +
+      '<button type="button" class="smart-tile tile-orange' + (activeTile === 'overdue' ? ' active' : '') + '" data-dashboard-filter="overdue" aria-pressed="' + (activeTile === 'overdue') + '">' +
+      '<div class="smart-tile-top">' +
+      '<span class="smart-tile-icon" style="background:var(--accent-orange)">' + U.ICONS.flag + '</span>' +
+      '<span class="smart-tile-count">' + counts.overdue + '</span>' +
+      '</div>' +
+      '<span class="smart-tile-label">Lewat Tenggat</span>' +
+      '</button>' +
       '</section>';
 
-    // Interactive Monthly Calendar + Selected Day Agenda Panel
+    // Interactive Monthly Calendar (Clean iOS Transparent Cells + 4px Dots) & Right Agenda Panel (2 Columns)
     var year = ui.calendarYear;
     var month = ui.calendarMonth;
     var selectedDate = ui.selectedDate || today;
     var monthMap = S.getTasksMapForMonth(year, month);
 
-    // Build 42-cell (6-week) Monday-first calendar grid
     var firstOfMonth = new Date(year, month, 1);
     var startOffset = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
     var gridStart = new Date(year, month, 1 - startOffset);
@@ -518,26 +602,16 @@
       var iso = U.toISODate(cellDate);
       var isOutside = cellDate.getMonth() !== month;
       var isToday = iso === today;
-      var isSelected = iso === selectedDate;
+      var isSelected = !activeTile && iso === selectedDate;
       var dayTasks = isOutside ? S.getTasksForCalendarDate(iso) : (monthMap[iso] || []);
 
-      var pillsHTML = '';
       var dotsHTML = '';
       if (dayTasks.length) {
-        dayTasks.slice(0, 2).forEach(function (t) {
-          var isDone = t.status === 'completed';
-          var isOverdue = !isDone && t.deadline && t.deadline < today;
-          var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
-          pillsHTML += '<span class="calendar-mini-pill' + cls + '">' + U.escapeHTML(t.title) + '</span>';
-        });
-        if (dayTasks.length > 2) {
-          pillsHTML += '<span class="calendar-more-count">+' + (dayTasks.length - 2) + ' lagi</span>';
-        }
         dayTasks.slice(0, 4).forEach(function (t) {
           var isDone = t.status === 'completed';
           var isOverdue = !isDone && t.deadline && t.deadline < today;
           var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
-          dotsHTML += '<span class="calendar-dot' + cls + '"></span>';
+          dotsHTML += '<span class="calendar-ios-dot' + cls + '"></span>';
         });
       }
 
@@ -546,43 +620,80 @@
         (isOutside ? ' outside' : '') +
         (isToday ? ' is-today' : '') +
         (isSelected ? ' selected' : '') +
-        '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + dayTasks.length + ' tugas)">' +
-        '<div class="calendar-day-top">' +
+        '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + dayTasks.length + ' pengingat)">' +
         '<span class="calendar-day-num">' + cellDate.getDate() + '</span>' +
-        (dayTasks.length ? '<span class="calendar-day-badge">' + dayTasks.length + '</span>' : '') +
-        '</div>' +
-        (pillsHTML ? '<div class="calendar-cell-events">' + pillsHTML + '</div>' : '') +
-        (dotsHTML ? '<div class="calendar-day-dots">' + dotsHTML + '</div>' : '') +
+        '<span class="calendar-ios-dots" aria-hidden="true">' + dotsHTML + '</span>' +
         '</button>';
     }
 
-    // Selected Day Agenda Panel
-    var selTasks = S.getTasksForCalendarDate(selectedDate);
-    var selDateHeading = U.formatTodayHeader(selectedDate);
-    var selYear = (U.parseISODate(selectedDate) || new Date()).getFullYear();
+    // Right Panel (shows either Smart Filter results or Selected Calendar Date agenda)
+    var panelTasks = S.getTasksForDashboardPanel();
+    var panelTitle = U.formatTodayHeader(selectedDate);
+    var panelSub = ((U.parseISODate(selectedDate) || new Date()).getFullYear()) + ' · ' + panelTasks.length + ' pengingat';
+    var panelActionHTML = '';
+
+    if (activeTile) {
+      var filterTitles = {
+        today: 'Hari Ini',
+        upcoming: 'Terjadwal',
+        all: 'Semua Aktif',
+        overdue: 'Lewat Tenggat'
+      };
+      panelTitle = filterTitles[activeTile] || 'Pengingat';
+      panelSub = panelTasks.length + ' pengingat aktif · filter Smart List';
+      panelActionHTML =
+        '<button type="button" class="ios-panel-clear-btn" data-dashboard-filter="' + activeTile + '">Kalender</button>';
+    }
+
+    var targetDate = resolveQuickTargetDate(ui, today);
+    var preset = ui.dashboardQuickPreset || 'selected';
+    var isTodayActive = preset === 'today' || (preset === 'selected' && targetDate === today);
+    var isTomorrowActive = preset === 'tomorrow' || (preset === 'selected' && targetDate === U.addDaysISO(today, 1));
+    var isNextWeekActive = preset === 'nextweek' || (preset === 'selected' && targetDate === U.addDaysISO(today, 7));
+
+    var contextOptionsHTML = Fanstodo.Detail && Fanstodo.Detail.buildContextOptions
+      ? Fanstodo.Detail.buildContextOptions(null, null)
+      : '<option value="">Tanpa Proyek / Area</option>';
 
     var agendaHTML =
-      '<aside class="day-agenda-card" aria-label="Tugas pada tanggal terpilih">' +
+      '<aside class="day-agenda-card" aria-label="Agenda dan filter tugas">' +
       '<div class="day-agenda-header">' +
       '<div>' +
-      '<h2 class="day-agenda-title">' + U.escapeHTML(selDateHeading) + '</h2>' +
-      '<div class="day-agenda-sub">' + selYear + ' · ' + selTasks.length + ' tugas pada tanggal ini</div>' +
+      '<h2 class="day-agenda-title">' + U.escapeHTML(panelTitle) + '</h2>' +
+      '<div class="day-agenda-sub">' + U.escapeHTML(panelSub) + '</div>' +
       '</div>' +
-      '</div>' +
-      '<form class="day-agenda-quick" id="calendar-day-add-form" data-target-date="' + selectedDate + '">' +
-      '<span style="color:var(--accent-today);display:inline-flex">' + U.ICONS.plus + '</span>' +
-      '<input id="calendar-day-add-input" type="text" placeholder="Tambah tugas di ' + U.escapeHTML(U.formatShortDate(selectedDate)) + '... (Enter)" autocomplete="off" />' +
-      '</form>';
+      panelActionHTML +
+      '</div>';
 
-    if (selTasks.length === 0) {
-      agendaHTML += '<div class="day-agenda-empty">Tidak ada tenggat atau agenda pada tanggal ini. Ketik di atas untuk menambahkan cepat.</div>';
+    if (panelTasks.length === 0) {
+      agendaHTML += '<div class="day-agenda-empty">Tidak ada pengingat pada tampilan ini.</div>';
     } else {
-      agendaHTML += '<div class="task-list">';
-      selTasks.forEach(function (t) {
-        agendaHTML += renderTaskRow(t, { draggable: false, showColBadge: true, hideDeadline: true });
+      agendaHTML += '<div class="task-list ios-grouped-rows">';
+      panelTasks.forEach(function (t) {
+        agendaHTML += renderTaskRow(t, { draggable: false, showColBadge: true, hideDeadline: !activeTile, showPin: true });
       });
       agendaHTML += '</div>';
     }
+
+    agendaHTML += renderQuickAddBottom(
+      'calendar-day-add-form',
+      'calendar-day-add-input',
+      '+ Tambah tugas di ' + U.formatShortDate(targetDate) + '...',
+      'data-target-date="' + targetDate + '"'
+    );
+
+    agendaHTML +=
+      '<div class="ios-quick-toolbar" aria-label="Toolbar cepat jadwal dan proyek">' +
+      '<div class="ios-quick-pills">' +
+      '<button type="button" class="ios-quick-pill' + (isTodayActive ? ' active' : '') + '" data-quick-date-pill="today">Hari Ini</button>' +
+      '<button type="button" class="ios-quick-pill' + (isTomorrowActive ? ' active' : '') + '" data-quick-date-pill="tomorrow">Besok</button>' +
+      '<button type="button" class="ios-quick-pill' + (isNextWeekActive ? ' active' : '') + '" data-quick-date-pill="nextweek">Minggu Depan</button>' +
+      '</div>' +
+      '<select id="dashboard-quick-context" class="ios-quick-select" aria-label="Pilih Proyek atau Area">' +
+      contextOptionsHTML +
+      '</select>' +
+      '</div>';
+
     agendaHTML += '</aside>';
 
     html +=
@@ -591,7 +702,6 @@
       '<div class="calendar-header">' +
       '<div class="calendar-title-group">' +
       '<h2 class="calendar-month-title">' + U.escapeHTML(monthTitle) + '</h2>' +
-      '<span class="calendar-subtitle">Klik tanggal untuk melihat atau menambah tugas</span>' +
       '</div>' +
       '<div class="calendar-nav">' +
       '<button type="button" class="calendar-nav-btn" data-cal-nav="-1" aria-label="Bulan sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
@@ -607,35 +717,37 @@
       agendaHTML +
       '</div>';
 
+    html += '</div>'; // close .ios-page-body
     return html;
   }
 
-  /* ---------------- 2. TO DO VIEW (Clean Daftar | Papan Toggle) ---------------- */
+  /* ---------------- 2. TO DO VIEW (Sticky Vibrancy Header + Daftar | Papan Toggle) ---------------- */
   function renderTodoView() {
+    var ui = S.getUI();
     var isBoard = S.isBoardModeActive();
     var rawAll = S.getRawTasksForView('todo');
     var filteredAll = S.getTasksForTodo(true);
     var activeTasks = filteredAll.filter(function (t) { return t.status === 'active'; });
     var completedTasks = filteredAll.filter(function (t) { return t.status === 'completed'; });
-    var totalActiveRaw = rawAll.filter(function (t) { return t.status === 'active'; }).length;
+    var titleText = getActiveViewTitle();
 
     var subtitle = isBoard
-      ? totalActiveRaw + ' kartu aktif · seret kartu antar kolom atau tarik ke Done untuk menyelesaikan'
-      : totalActiveRaw + ' tugas aktif · ' + completedTasks.length + ' selesai';
+      ? activeTasks.length + ' kartu aktif · seret antar kolom atau ke Done'
+      : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai';
 
     var html =
-      '<div class="surface-card">' +
-      '<div class="view-header">' +
-      '<div class="view-title-group">' +
-      '<div class="view-title-row">' +
-      '<span class="view-icon" style="color:var(--accent-today)">' + (isBoard ? U.ICONS.board : U.ICONS.today) + '</span>' +
-      '<h1 class="view-title">To Do</h1>' +
-      '</div>' +
-      '<div class="view-subtitle">' + U.escapeHTML(subtitle) + '</div>' +
+      '<header class="ios-sticky-header">' +
+      '<div class="ios-sticky-header-inner">' +
+      '<div class="ios-title-block">' +
+      '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
+      '<div class="ios-header-sub">' + U.escapeHTML(subtitle) + '</div>' +
       '</div>' +
       renderViewToolbar(true) +
       '</div>' +
-      renderFilterBar(rawAll);
+      '</header>';
+
+    html += '<div class="ios-page-body">';
+    html += renderFilterBar(rawAll);
 
     if (isBoard) {
       html += renderKanbanBoard(filteredAll, rawAll);
@@ -643,43 +755,45 @@
       return html;
     }
 
-    // List Mode (Daftar)
-    html += renderQuickAdd('Tambah tugas baru... (Tekan Enter)');
+    // List Mode (Apple Reminders Grouped White/Dark Surface with Indented Hairlines & Bottom + Pengingat Baru)
+    var ctxAttrs = 'data-default-bucket="' + (ui.filterDue === 'today' ? 'scheduled' : 'anytime') + '"' +
+      (ui.filterDue === 'today' ? ' data-default-when="' + U.todayISO() + '"' : '') +
+      (ui.filterProjectId ? ' data-default-project="' + U.escapeHTML(ui.filterProjectId) + '"' : '') +
+      (ui.filterAreaId ? ' data-default-area="' + U.escapeHTML(ui.filterAreaId) + '"' : '');
 
-    if (filteredAll.length === 0) {
-      if (S.hasActiveFilters() && rawAll.length > 0) {
+    html += '<section class="ios-grouped-card">';
+    if (activeTasks.length === 0) {
+      if (S.hasActiveFilters() && rawAll.length > 0 && completedTasks.length === 0) {
         html +=
-          '<div class="kanban-filter-empty">' +
-          '<span>Tidak ada tugas yang cocok dengan filter atau pencarian saat ini.</span>' +
+          '<div class="kanban-filter-empty" style="margin:12px">' +
+          '<span>Tidak ada pengingat yang cocok dengan filter saat ini.</span>' +
           '<button type="button" class="pill-action" id="reset-filters-empty-btn">Reset Filter</button>' +
           '</div>';
-      } else {
-        html += renderEmptyState(U.ICONS.today, 'Belum ada tugas. Mulai tambahkan pekerjaan pertama Anda di atas.');
+      } else if (completedTasks.length === 0) {
+        html += renderEmptyState(U.ICONS.today, 'Belum ada pengingat. Ketik di bawah untuk menambahkan.');
       }
-      html += '</div>';
-      return html;
-    }
-
-    if (activeTasks.length > 0) {
-      html += '<section class="task-section"><div class="task-list">';
+    } else {
+      html += '<div class="task-list ios-grouped-rows">';
       activeTasks.forEach(function (t) {
         html += renderTaskRow(t, { draggable: true, showColBadge: true });
       });
-      html += '</div></section>';
+      html += '</div>';
     }
+    html += renderQuickAddBottom('inline-quick-add-form', 'inline-quick-add-input', '+ Pengingat Baru... (Tekan Enter)', ctxAttrs);
+    html += '</section>';
 
     if (completedTasks.length > 0) {
       html +=
-        '<section class="task-section">' +
-        '<div class="section-header">' +
+        '<section class="task-section" style="margin-top:20px">' +
+        '<div class="section-header" style="padding:0 4px 8px">' +
         '<span class="section-title">' + U.ICONS.logbook + ' Selesai</span>' +
         '<span class="section-count">' + completedTasks.length + '</span>' +
         '</div>' +
-        '<div class="task-list">';
+        '<div class="ios-grouped-card"><div class="task-list ios-grouped-rows">';
       completedTasks.forEach(function (t) {
         html += renderTaskRow(t, { draggable: false });
       });
-      html += '</div></section>';
+      html += '</div></div></section>';
     }
 
     html += '</div>';

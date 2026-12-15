@@ -32,9 +32,13 @@
     calendarYear: nowInit.getFullYear(),
     calendarMonth: nowInit.getMonth(), // 0..11
     selectedDate: U.todayISO(),
+    dashboardFilter: null,   // null (selected calendar date) | 'today' | 'upcoming' | 'all' | 'overdue'
+    dashboardQuickPreset: 'selected', // 'selected' | 'today' | 'tomorrow' | 'nextweek'
     filterOpen: false,
     filterLabel: null,
     filterDue: 'all',        // 'all' | 'overdue' | 'today' | 'upcoming' | 'none'
+    filterProjectId: null,
+    filterAreaId: null,
     kanbanQuery: '',
     addingKanbanCol: false,
     selectedTaskId: null,
@@ -528,6 +532,7 @@
           kanbanListId: colId,
           labels: Array.isArray(t.labels) ? t.labels.map(function (lid) { return U.sanitizeId(lid, 'lbl'); }) : [],
           checklist: checklist,
+          pinned: Boolean(t.pinned),
           order: typeof t.order === 'number' ? t.order : i,
           createdAt: t.createdAt || new Date().toISOString(),
           completedAt: t.completedAt || null
@@ -618,9 +623,12 @@
   }
 
   function getTaskDueCategory(task) {
+    var today = U.todayISO();
+    if (task.deadline && task.deadline < today) return 'overdue';
+    if (task.deadline === today || (!task.deadline && task.whenDate === today)) return 'today';
+    if (isTaskUpcoming(task, today)) return 'upcoming';
     if (!task.deadline) return 'none';
-    var info = U.formatDeadlineBadge(task.deadline);
-    return info ? info.status : 'none';
+    return 'none';
   }
 
   function taskMatchesQuery(task, rawQuery) {
@@ -641,13 +649,28 @@
   }
 
   function taskMatchesFilters(task) {
+    if (ui.filterProjectId && task.projectId !== ui.filterProjectId) {
+      return false;
+    }
+    if (ui.filterAreaId && task.areaId !== ui.filterAreaId) {
+      return false;
+    }
     if (ui.filterLabel === '__none__') {
       if ((task.labels || []).length > 0) return false;
     } else if (ui.filterLabel && (task.labels || []).indexOf(ui.filterLabel) === -1) {
       return false;
     }
     if (ui.filterDue !== 'all') {
-      if (getTaskDueCategory(task) !== ui.filterDue) return false;
+      var today = U.todayISO();
+      if (ui.filterDue === 'overdue') {
+        if (task.status !== 'active' || !task.deadline || task.deadline >= today) return false;
+      } else if (ui.filterDue === 'today') {
+        if (task.status !== 'active' || !(task.deadline === today || (!task.deadline && task.whenDate === today))) return false;
+      } else if (ui.filterDue === 'upcoming') {
+        if (!isTaskUpcoming(task, today)) return false;
+      } else if (ui.filterDue === 'none') {
+        if (task.deadline) return false;
+      }
     }
     if (ui.kanbanQuery && !taskMatchesQuery(task, ui.kanbanQuery)) {
       return false;
@@ -656,19 +679,23 @@
   }
 
   function hasActiveFilters() {
-    return Boolean(ui.filterLabel || ui.filterDue !== 'all' || (ui.kanbanQuery && ui.kanbanQuery.trim()));
+    return Boolean(ui.filterLabel || ui.filterDue !== 'all' || ui.filterProjectId || ui.filterAreaId || (ui.kanbanQuery && ui.kanbanQuery.trim()));
   }
 
   function getDueFilterCounts(tasks) {
+    var today = U.todayISO();
     var counts = { all: 0, overdue: 0, today: 0, upcoming: 0, none: 0 };
     (tasks || []).forEach(function (t) {
-      // Respect active label & quick search so counts reflect the active card set
+      if (ui.filterProjectId && t.projectId !== ui.filterProjectId) return;
+      if (ui.filterAreaId && t.areaId !== ui.filterAreaId) return;
       if (ui.filterLabel === '__none__' && (t.labels || []).length > 0) return;
       if (ui.filterLabel && ui.filterLabel !== '__none__' && (t.labels || []).indexOf(ui.filterLabel) === -1) return;
       if (ui.kanbanQuery && !taskMatchesQuery(t, ui.kanbanQuery)) return;
       counts.all += 1;
-      var cat = getTaskDueCategory(t);
-      if (counts[cat] !== undefined) counts[cat] += 1;
+      if (t.status === 'active' && t.deadline && t.deadline < today) counts.overdue += 1;
+      if (t.status === 'active' && (t.deadline === today || (!t.deadline && t.whenDate === today))) counts.today += 1;
+      if (isTaskUpcoming(t, today)) counts.upcoming += 1;
+      if (!t.deadline) counts.none += 1;
     });
     return counts;
   }
@@ -716,6 +743,9 @@
 
   function sortTasks(list) {
     return list.slice().sort(function (a, b) {
+      var ap = a.status === 'active' && Boolean(a.pinned);
+      var bp = b.status === 'active' && Boolean(b.pinned);
+      if (ap !== bp) return ap ? -1 : 1;
       if (a.order !== b.order) return a.order - b.order;
       return String(a.createdAt).localeCompare(String(b.createdAt));
     });
@@ -857,6 +887,47 @@
     return ui.activeView === 'todo' && ui.displayMode === 'board';
   }
 
+  function getTasksForDashboardPanel() {
+    var today = U.todayISO();
+    if (!ui.dashboardFilter) {
+      return getTasksForCalendarDate(ui.selectedDate);
+    }
+    if (ui.dashboardFilter === 'today') {
+      return sortTasks(state.tasks.filter(function (t) {
+        return t.status === 'active' && (t.deadline === today || (!t.deadline && t.whenDate === today));
+      }));
+    }
+    if (ui.dashboardFilter === 'upcoming') {
+      return sortTasks(state.tasks.filter(function (t) { return isTaskUpcoming(t, today); }));
+    }
+    if (ui.dashboardFilter === 'overdue') {
+      return sortTasks(state.tasks.filter(function (t) {
+        return t.status === 'active' && Boolean(t.deadline && t.deadline < today);
+      }));
+    }
+    return sortTasks(state.tasks.filter(function (t) { return t.status === 'active'; }));
+  }
+
+  function getTodayCompletionStats() {
+    var today = U.todayISO();
+    var todayActive = 0;
+    var todayDone = 0;
+    state.tasks.forEach(function (t) {
+      var isScheduledToday = t.deadline === today || (!t.deadline && t.whenDate === today);
+      if (t.status === 'active' && isScheduledToday) {
+        todayActive += 1;
+      } else if (t.status === 'completed') {
+        var doneDate = t.completedAt ? U.toISODate(new Date(t.completedAt)) : null;
+        if (isScheduledToday || doneDate === today) {
+          todayDone += 1;
+        }
+      }
+    });
+    var total = todayActive + todayDone;
+    var pct = total > 0 ? Math.round((todayDone / total) * 100) : 0;
+    return { done: todayDone, total: total, pct: pct };
+  }
+
   function getCounts() {
     var today = U.todayISO();
     var active = state.tasks.filter(function (t) { return t.status === 'active'; });
@@ -905,18 +976,44 @@
     ui.calendarYear = now.getFullYear();
     ui.calendarMonth = now.getMonth();
     ui.selectedDate = U.todayISO();
+    ui.dashboardFilter = null;
+    ui.dashboardQuickPreset = 'selected';
     notify({ source: 'calendar' });
   }
 
   function selectCalendarDate(dateISO) {
     if (!dateISO) return;
     ui.selectedDate = dateISO;
+    ui.dashboardFilter = null;
+    ui.dashboardQuickPreset = 'selected';
     var parsed = U.parseISODate(dateISO);
     if (parsed) {
       ui.calendarYear = parsed.getFullYear();
       ui.calendarMonth = parsed.getMonth();
     }
     notify({ source: 'calendar' });
+  }
+
+  function setDashboardFilter(filterKey) {
+    var key = filterKey || null;
+    ui.dashboardFilter = ui.dashboardFilter === key ? null : key;
+    if (ui.dashboardFilter === 'upcoming') ui.dashboardQuickPreset = 'tomorrow';
+    else if (ui.dashboardFilter === 'today') ui.dashboardQuickPreset = 'today';
+    else if (!ui.dashboardFilter) ui.dashboardQuickPreset = 'selected';
+    notify({ source: 'dashboard-filter' });
+  }
+
+  function setDashboardQuickPreset(preset) {
+    ui.dashboardQuickPreset = preset || 'selected';
+    notify({ source: 'dashboard-quick-preset' });
+  }
+
+  function toggleTaskPin(taskId) {
+    var task = getTask(taskId);
+    if (!task) return;
+    task.pinned = !task.pinned;
+    notify({ source: 'pin-task', taskId: taskId });
+    showToast(task.pinned ? 'Tugas disematkan di posisi teratas.' : 'Semat tugas dilepas.');
   }
 
   function toggleFilterBar() {
@@ -927,6 +1024,8 @@
   function setFilter(patch) {
     if (patch.label !== undefined) ui.filterLabel = patch.label;
     if (patch.due !== undefined) ui.filterDue = patch.due;
+    if (patch.projectId !== undefined) ui.filterProjectId = patch.projectId;
+    if (patch.areaId !== undefined) ui.filterAreaId = patch.areaId;
     if (patch.query !== undefined) ui.kanbanQuery = String(patch.query);
     notify({ source: patch.source || 'filter' });
   }
@@ -934,6 +1033,8 @@
   function resetFilters() {
     ui.filterLabel = null;
     ui.filterDue = 'all';
+    ui.filterProjectId = null;
+    ui.filterAreaId = null;
     ui.kanbanQuery = '';
     notify({ source: 'filter' });
   }
@@ -998,6 +1099,7 @@
       kanbanListId: kanbanListId,
       labels: Array.isArray(payload.labels) ? payload.labels.slice() : [],
       checklist: [],
+      pinned: Boolean(payload.pinned),
       order: payload.appendBottom ? state.tasks.length : minOrder - 1,
       createdAt: new Date().toISOString(),
       completedAt: isDone ? new Date().toISOString() : null
@@ -1510,7 +1612,17 @@
   }
 
   function replaceFromRemote(rawData) {
+    var prevPins = {};
+    state.tasks.forEach(function (t) {
+      if (t.pinned) prevPins[t.id] = true;
+    });
     state = normalizeData(rawData);
+    state.tasks.forEach(function (t, idx) {
+      var rawT = rawData && Array.isArray(rawData.tasks) ? rawData.tasks[idx] : null;
+      if ((!rawT || rawT.pinned === undefined) && prevPins[t.id]) {
+        t.pinned = true;
+      }
+    });
     if (ui.selectedTaskId && !getTask(ui.selectedTaskId)) {
       ui.selectedTaskId = null;
     }
@@ -1596,6 +1708,8 @@
     getAreaProjects: getAreaProjects,
     getStandaloneProjects: getStandaloneProjects,
     getTasksForTodo: getTasksForTodo,
+    getTasksForDashboardPanel: getTasksForDashboardPanel,
+    getTodayCompletionStats: getTodayCompletionStats,
     getTaskCalendarDate: getTaskCalendarDate,
     getTasksForCalendarDate: getTasksForCalendarDate,
     getTasksMapForMonth: getTasksMapForMonth,
@@ -1609,6 +1723,9 @@
     shiftCalendarMonth: shiftCalendarMonth,
     jumpCalendarToday: jumpCalendarToday,
     selectCalendarDate: selectCalendarDate,
+    setDashboardFilter: setDashboardFilter,
+    setDashboardQuickPreset: setDashboardQuickPreset,
+    toggleTaskPin: toggleTaskPin,
     toggleFilterBar: toggleFilterBar,
     setFilter: setFilter,
     resetFilters: resetFilters,

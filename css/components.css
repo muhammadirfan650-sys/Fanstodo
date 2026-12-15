@@ -39,9 +39,8 @@
   background: var(--accent-today);
   color: var(--accent-today-fg);
   font-size: 13.5px;
-  font-weight: 650;
-  box-shadow: var(--accent-today-glow);
-  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
 }
 
 .btn-primary:hover {
@@ -118,7 +117,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------- Sidebar Navigation Items (Warm Paper / Carbon Dual-Theme) ---------------- */
+/* ---------------- Sidebar Navigation Items (Apple Reminders Smart Lists & My Lists) ---------------- */
 .nav-group {
   display: flex;
   flex-direction: column;
@@ -132,59 +131,61 @@
 }
 
 .nav-section-label {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
   padding: 6px 10px 4px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   width: 100%;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  color: var(--text-secondary);
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--text-primary);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
 }
 
 .nav-item:hover {
   background: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 .nav-item.active {
-  background: var(--bg-active);
-  color: var(--text-primary);
+  background: var(--accent-today);
+  color: #FFFFFF;
   font-weight: 600;
-  border-color: rgba(6, 182, 212, 0.28);
-  box-shadow: var(--glass-highlight);
 }
 
-.nav-item.active .nav-item-icon {
-  color: var(--accent-today) !important;
+.ios-circle-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-circle-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-item.active .ios-circle-badge {
+  background: rgba(255, 255, 255, 0.24) !important;
 }
 
 .nav-item.nested {
   padding-left: 24px;
   font-size: 13px;
-}
-
-.nav-item-icon {
-  width: 17px;
-  height: 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--text-muted);
 }
 
 .nav-item-label {
@@ -196,189 +197,294 @@
 }
 
 .nav-item-count {
-  font-size: 11px;
-  font-weight: 600;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-hover);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-.nav-item-count.hot {
-  background: var(--accent-today);
-  color: var(--accent-today-fg);
-  font-weight: 700;
-}
-
 .nav-item.active .nav-item-count {
-  background: var(--accent-today-soft);
-  color: var(--accent-today);
-}
-
-.nav-item.active .nav-item-count.hot {
-  background: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .sidebar .progress-ring-track {
   stroke: var(--border-subtle);
 }
 
-/* ---------------- Compact 1-Row Glass Bento Metric Strip (Dashboard) ---------------- */
-.bento-metric-strip {
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: 11px 16px;
-  margin-bottom: 18px;
-  box-shadow: var(--glass-shadow);
+/* ---------------- Sticky iOS 18 Vibrancy Header ---------------- */
+.ios-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--vibrancy-bg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border-bottom: 1px solid var(--vibrancy-border);
+  box-shadow: var(--vibrancy-highlight);
+}
+
+.ios-sticky-header-inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: nowrap;
+  gap: 16px;
 }
 
-.bento-metrics-row {
+.main-canvas.board-mode .ios-sticky-header-inner {
+  max-width: none;
+}
+
+.ios-title-block {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  flex: 1;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
-.bento-stat-item {
-  display: inline-flex;
+.ios-large-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.ios-header-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-header-actions {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm);
-}
-
-.bento-stat-item:hover {
-  background: var(--bg-hover);
-}
-
-.bento-stat-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.bento-stat-dot.today { background: var(--accent-today); }
-.bento-stat-dot.active { background: var(--accent-inbox); }
-.bento-stat-dot.overdue { background: var(--accent-danger); }
-.bento-stat-dot.done { background: var(--accent-logbook); }
-
-.bento-stat-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.ios-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5.5px 12px 5.5px 9px;
+  border-radius: var(--radius-full);
+  background: var(--accent-green-soft);
+  border: 1px solid rgba(52, 199, 89, 0.24);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.bento-stat-val {
+.ios-progress-pill .progress-ring {
+  width: 20px;
+  height: 20px;
+}
+
+.ios-progress-pill .progress-ring-track {
+  stroke: rgba(52, 199, 89, 0.24);
+}
+
+.ios-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today-soft);
+  color: var(--accent-today);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
+}
+
+.ios-primary-cta:hover {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+.ios-cta-plus {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-primary-cta:hover .ios-cta-plus {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------- iPhone Reminders 4 Smart List Tiles ---------------- */
+.smart-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.smart-tile {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border-card);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
+}
+
+.smart-tile:hover {
+  transform: translateY(-1px);
+  background: var(--bg-card);
+}
+
+.smart-tile.active.tile-blue {
+  border-color: var(--accent-today);
+  background: var(--accent-today-soft);
+  box-shadow: 0 0 0 2px var(--accent-today-soft);
+}
+
+.smart-tile.active.tile-red {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+  box-shadow: 0 0 0 2px var(--accent-red-soft);
+}
+
+.smart-tile.active.tile-slate {
+  border-color: var(--accent-slate);
+  box-shadow: 0 0 0 2px var(--bg-subtle);
+}
+
+.smart-tile.active.tile-orange {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange-soft);
+  box-shadow: 0 0 0 2px var(--accent-orange-soft);
+}
+
+.smart-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.smart-tile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.smart-tile-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.smart-tile-count {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.bento-stat-val.danger {
-  color: var(--accent-danger);
-}
-
-.bento-stat-lbl {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.bento-divider {
-  width: 1px;
-  height: 22px;
-  background: var(--border-hairline);
-  flex-shrink: 0;
-}
-
-.bento-progress-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 155px;
-  flex: 0 1 210px;
-}
-
-.bento-progress-track {
-  flex: 1;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: var(--bg-subtle);
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-}
-
-.bento-progress-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--accent-today);
-  transition: width 260ms var(--ease-calm);
-}
-
-.bento-progress-fill.complete {
-  background: var(--accent-logbook);
-}
-
-.bento-progress-pct {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.bento-strip-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.bento-date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  font-size: 12px;
+.smart-tile-label {
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
-/* Glass Content Card Wrapper */
+/* ---------------- iOS Grouped List Card & Bottom + Pengingat Baru ---------------- */
+.ios-grouped-card {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+}
+
+.ios-add-reminder-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-hairline);
+  transition: background var(--dur-fast) var(--ease-calm);
+}
+
+.ios-add-reminder-bar:focus-within {
+  background: var(--bg-hover);
+}
+
+.ios-add-plus-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-add-plus-circle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ios-add-reminder-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ios-add-reminder-input::placeholder {
+  color: var(--accent-today);
+  font-weight: 500;
+}
+
+.ios-add-submit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-today);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-calm);
+}
+
+.ios-add-reminder-bar.has-value .ios-add-submit {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Grouped Content Card Wrapper */
 .surface-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
+  border-radius: 14px;
   padding: 20px 24px;
-  box-shadow: var(--glass-shadow);
   border: 1px solid var(--border-card);
 }
 
@@ -673,7 +779,7 @@
   color: var(--text-primary);
 }
 
-/* ---------------- Task List & Rows ---------------- */
+/* ---------------- Task List & Apple Reminders Indented Hairline Dividers ---------------- */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -684,13 +790,29 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 9.5px 12px;
-  margin: 0 -12px;
+  padding: 10px 14px;
+  margin: 0;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-calm),
               opacity 320ms var(--ease-calm),
               transform 280ms var(--ease-calm);
+}
+
+.ios-grouped-rows .task-row {
+  padding: 11px 16px;
+  border-radius: 0;
+}
+
+.ios-grouped-rows .task-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: var(--border-hairline);
+  pointer-events: none;
 }
 
 .task-row:hover {
@@ -710,8 +832,8 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   height: 2px;
   background: var(--accent-today);
   border-radius: var(--radius-full);
@@ -721,14 +843,14 @@
   content: '';
   position: absolute;
   bottom: 0;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   height: 2px;
   background: var(--accent-today);
   border-radius: var(--radius-full);
 }
 
-/* Completing Transition (Things 3 graceful pause before moving to Logbook) */
+/* Completing Transition (~400ms pause before moving to Logbook) */
 .task-row.completing {
   opacity: 0.45;
 }
@@ -744,17 +866,16 @@
 
 .task-row.is-overdue {
   box-shadow: inset 3px 0 0 0 var(--accent-danger);
-  background: linear-gradient(90deg, var(--accent-danger-soft) 0%, transparent 45%);
 }
 
-/* Circular Checkbox (Things 3 Signature) */
+/* Apple Reminders 22x22 Circular Checkbox + Inner Ring Effect */
 .task-checkbox {
   position: relative;
-  width: 19px;
-  height: 19px;
-  margin-top: 2px;
-  border-radius: var(--radius-full);
-  border: 1.6px solid var(--border-checkbox);
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-checkbox);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -762,6 +883,7 @@
   background: transparent;
   transition: border-color var(--dur-fast) var(--ease-calm),
               background var(--dur-fast) var(--ease-calm),
+              box-shadow var(--dur-fast) var(--ease-calm),
               transform 200ms var(--ease-spring);
 }
 
@@ -772,7 +894,7 @@
 .task-checkbox svg {
   width: 11px;
   height: 11px;
-  stroke: var(--accent-today-fg);
+  stroke: #FFFFFF;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -785,12 +907,14 @@
 .task-checkbox.checked {
   background: var(--accent-today);
   border-color: var(--accent-today);
+  box-shadow: inset 0 0 0 2.5px var(--bg-surface);
   animation: checkboxPop 240ms var(--ease-spring);
 }
 
 .task-checkbox.checked.logbook-check {
   background: var(--accent-logbook);
   border-color: var(--accent-logbook);
+  box-shadow: inset 0 0 0 2.5px var(--bg-surface);
 }
 
 .task-checkbox.checked.logbook-check svg {
@@ -818,9 +942,112 @@
 
 .task-main-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+}
+
+.task-pin-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
+}
+
+.task-row:hover .task-pin-btn,
+.task-row:focus-within .task-pin-btn,
+.task-pin-btn.pinned {
+  opacity: 1;
+}
+
+.task-pin-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-orange);
+}
+
+.task-pin-btn.pinned {
+  color: var(--accent-orange);
+  background: var(--accent-orange-soft);
+}
+
+.task-pin-btn.pinned svg {
+  fill: currentColor;
+}
+
+.ios-panel-clear-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-today);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-today-soft);
+  flex-shrink: 0;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.ios-panel-clear-btn:hover {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+/* Quick Date Pills & Context Dropdown Toolbar below Quick Input */
+.ios-quick-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px 12px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.ios-quick-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ios-quick-pill {
+  padding: 4.5px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.ios-quick-pill:hover {
+  color: var(--text-primary);
+}
+
+.ios-quick-pill.active {
+  background: var(--accent-today);
+  color: #FFFFFF;
+}
+
+.ios-quick-select {
+  max-width: 170px;
+  padding: 4.5px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+}
+
+.ios-quick-select:focus {
+  border-color: var(--accent-today);
 }
 
 .task-title {
@@ -1322,11 +1549,11 @@
   width: 100%;
   max-width: 560px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   transform: translateY(-6px) scale(0.99);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -1425,11 +1652,11 @@
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
   padding: 20px 22px;
   transform: scale(0.97);
   transition: transform var(--dur-normal) var(--ease-calm);
@@ -1803,15 +2030,15 @@
   align-items: center;
   gap: 14px;
   padding: 10px 14px 10px 16px;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   background: var(--bg-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--border-hairline);
   color: var(--text-primary);
   font-size: 13.5px;
-  font-weight: 450;
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
   animation: toastIn 200ms var(--ease-calm);
   max-width: min(420px, 90vw);
 }
@@ -2153,12 +2380,9 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-column);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-card);
   border-top: 3px solid var(--col-accent-custom);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
   padding: 10px;
   transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm), opacity var(--dur-fast) var(--ease-calm);
 }
@@ -2431,12 +2655,10 @@
   width: 100%;
   max-width: 360px;
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-card);
-  border-radius: 24px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
   padding: 28px 26px;
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  box-shadow: var(--shadow-lg);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -2447,13 +2669,12 @@
 .app-lock-icon {
   width: 56px;
   height: 56px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--accent-today), var(--accent-today-hover));
-  color: var(--accent-today-fg);
+  border-radius: 16px;
+  background: var(--accent-today);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--accent-today-glow);
   margin-bottom: 4px;
 }
 
@@ -2693,21 +2914,18 @@
   transition: none !important;
 }
 
-/* ---------------- Interactive Monthly Calendar (Dashboard — 2 Column Glass) ---------------- */
+/* ---------------- Interactive Monthly Calendar (Apple Calendar / Reminders Clean 2-Col) ---------------- */
 .dashboard-calendar-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
   gap: 20px;
   align-items: start;
 }
 
 .calendar-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
+  padding: 18px 20px;
   border: 1px solid var(--border-card);
 }
 
@@ -2716,7 +2934,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
@@ -2736,11 +2954,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.calendar-subtitle {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
 .calendar-nav {
   display: inline-flex;
   align-items: center;
@@ -2748,47 +2961,43 @@
 }
 
 .calendar-nav-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
+  background: transparent;
+  color: var(--accent-today);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-nav-btn:hover {
   background: var(--bg-hover);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
 }
 
 .calendar-today-btn {
-  height: 34px;
+  height: 32px;
   padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-xs);
   background: var(--accent-today-soft);
   color: var(--accent-today);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  transition: all var(--dur-fast) var(--ease-calm);
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-today-btn:hover {
   background: var(--accent-today);
-  border-color: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: #FFFFFF;
 }
 
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  margin-bottom: 6px;
+  gap: 2px;
+  margin-bottom: 4px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -2796,145 +3005,103 @@
 .calendar-weekday {
   text-align: center;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   padding: 4px 0;
 }
 
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  gap: 2px;
 }
 
-/* Transparent lightweight calendar cells — no heavy solid boxes */
+/* Transparent clean iOS calendar date cells — no solid box backgrounds */
 .calendar-cell {
-  min-height: 74px;
-  padding: 7px 6px 6px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-calendar-cell);
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: none;
   background: transparent;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
-  overflow: hidden;
+  transition: background var(--dur-fast) var(--ease-calm);
 }
 
 .calendar-cell:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border-subtle);
-}
-
-html[data-theme='light'] .calendar-cell:hover {
-  background: rgba(8, 145, 178, 0.05);
+  background: var(--bg-hover);
 }
 
 .calendar-cell.outside {
-  opacity: 0.35;
-  border-color: transparent;
-}
-
-.calendar-cell.is-today:not(.selected) .calendar-day-num {
-  border: 1px solid var(--accent-today);
-  color: var(--accent-today);
-}
-
-.calendar-cell.selected {
-  border-color: var(--accent-today);
-  background: var(--accent-today-soft);
-  box-shadow: 0 0 0 1px var(--accent-today), 0 0 16px rgba(6, 182, 212, 0.16);
-}
-
-.calendar-day-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  opacity: 0.32;
 }
 
 .calendar-day-num {
-  font-size: 12.5px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+}
+
+.calendar-cell.is-today:not(.selected) .calendar-day-num {
+  color: var(--accent-red);
+  font-weight: 700;
 }
 
 .calendar-cell.selected .calendar-day-num {
   background: var(--accent-today);
-  color: var(--accent-today-fg);
+  color: #FFFFFF;
   font-weight: 700;
 }
 
-.calendar-day-badge {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--accent-today);
-  font-variant-numeric: tabular-nums;
+.calendar-cell.is-today.selected .calendar-day-num {
+  background: var(--accent-red);
+  color: #FFFFFF;
 }
 
-.calendar-cell-events {
-  display: flex;
-  flex-direction: column;
+.calendar-ios-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 3px;
-  min-width: 0;
+  height: 5px;
 }
 
-.calendar-mini-pill {
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: var(--accent-today-soft);
-  color: var(--accent-today);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.calendar-ios-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-today);
 }
 
-.calendar-mini-pill.overdue {
-  background: var(--accent-danger-soft);
-  color: var(--accent-danger);
+.calendar-ios-dot.overdue {
+  background: var(--accent-red);
 }
 
-.calendar-mini-pill.done {
-  background: var(--accent-logbook-soft);
-  color: var(--accent-logbook);
-  text-decoration: line-through;
-  opacity: 0.78;
-}
-
-.calendar-more-count {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding-left: 3px;
-  font-variant-numeric: tabular-nums;
+.calendar-ios-dot.done {
+  background: var(--accent-green);
 }
 
 /* Selected Day Agenda Panel (Right Column of Dashboard) */
 .day-agenda-card {
   background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
   border: 1px solid var(--border-card);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .day-agenda-header {
@@ -2942,70 +3109,33 @@ html[data-theme='light'] .calendar-cell:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 10px;
+  padding: 16px 18px 12px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .day-agenda-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .day-agenda-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
 
-.day-agenda-quick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-input);
-  transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
-}
-
-.day-agenda-quick:focus-within {
-  border-color: var(--accent-today);
-  background: var(--bg-card);
-}
-
-.day-agenda-quick input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: 13.5px;
-}
-
-.day-agenda-quick input::placeholder {
-  color: var(--text-muted);
-}
-
 .day-agenda-empty {
-  padding: 24px 12px;
+  padding: 28px 16px;
   text-align: center;
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 13.5px;
+  color: var(--text-secondary);
 }
 
-.calendar-day-dots {
-  display: none;
-}
-
-@media (max-width: 960px) {
-  .bento-metric-strip {
-    flex-wrap: wrap;
-  }
-
+@media (max-width: 920px) {
   .dashboard-calendar-grid {
     grid-template-columns: 1fr;
   }
@@ -3013,66 +3143,57 @@ html[data-theme='light'] .calendar-cell:hover {
 
 /* ---------------- Mobile Refinements ---------------- */
 @media (max-width: 768px) {
+  .ios-sticky-header-inner {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ios-large-title {
+    font-size: 24px;
+  }
+
+  .ios-sticky-header .ios-primary-cta {
+    display: none;
+  }
+
+  .task-pin-btn {
+    opacity: 0.72;
+  }
+
+  .smart-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .smart-tile {
+    padding: 11px 12px;
+  }
+
+  .smart-tile-count {
+    font-size: 22px;
+  }
+
   .calendar-card,
-  .day-agenda-card {
-    padding: 15px 14px;
-    border-radius: 18px;
+  .day-agenda-card,
+  .ios-grouped-card {
+    border-radius: 14px;
+  }
+
+  .calendar-card {
+    padding: 14px 12px;
   }
 
   .calendar-cell {
-    min-height: 54px;
-    padding: 5px 4px;
-    border-radius: 11px;
+    min-height: 44px;
+    padding: 4px 2px;
   }
 
-  .calendar-mini-pill,
-  .calendar-more-count {
-    display: none;
-  }
-
-  .calendar-day-dots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-    padding: 0 2px;
-  }
-
-  .calendar-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: var(--accent-today);
-  }
-
-  .calendar-dot.overdue {
-    background: var(--accent-danger);
-  }
-
-  .calendar-dot.done {
-    background: var(--accent-logbook);
-  }
-  .bento-metric-strip {
-    padding: 12px 13px;
-    gap: 10px;
-    border-radius: var(--radius-md);
-  }
-
-  .bento-metrics-row {
-    gap: 8px 10px;
-  }
-
-  .bento-divider {
-    display: none;
-  }
-
-  .bento-progress-wrap {
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-
-  .bento-strip-actions {
-    width: 100%;
-    justify-content: space-between;
+  .calendar-day-num {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
   }
 
   .surface-card {
@@ -3133,13 +3254,18 @@ html[data-theme='light'] .calendar-cell:hover {
   }
 
   .task-row {
-    padding: 11px 10px;
-    margin: 0 -10px;
+    padding: 11px 12px;
+    margin: 0;
+  }
+
+  .ios-grouped-rows .task-row:not(:last-child)::after {
+    left: 46px;
+    right: 12px;
   }
 
   .task-checkbox {
-    width: 21px;
-    height: 21px;
+    width: 22px;
+    height: 22px;
   }
 
   .task-hover-actions,

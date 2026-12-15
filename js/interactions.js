@@ -199,9 +199,15 @@
     closeModal('search-modal');
 
     if (item.kind === 'task' || item.kind === 'completed-task') {
+      S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
       S.setActiveView('todo');
       S.selectTask(item.id);
-    } else if (item.kind === 'project' || item.kind === 'area') {
+    } else if (item.kind === 'project') {
+      S.setFilter({ due: 'all', projectId: item.id, areaId: null, source: 'nav' });
+      S.setActiveView('todo');
+      S.selectTask(null);
+    } else if (item.kind === 'area') {
+      S.setFilter({ due: 'all', projectId: null, areaId: item.id, source: 'nav' });
       S.setActiveView('todo');
       S.selectTask(null);
     }
@@ -345,8 +351,8 @@
   }
 
   function updateSettingsUI() {
-    var pref = 'dark';
-    try { pref = localStorage.getItem('fanstodo_theme') || 'dark'; } catch (e) {}
+    var pref = 'light';
+    try { pref = localStorage.getItem('fanstodo_theme') || 'light'; } catch (e) {}
     document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === pref);
     });
@@ -1026,9 +1032,38 @@
     if (sidebarNav) {
       sidebarNav.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-nav]');
-        if (!btn) return;
-        S.setActiveView(btn.getAttribute('data-nav'));
-        closeSidebar();
+        if (btn) {
+          var targetNav = btn.getAttribute('data-nav');
+          if (targetNav === 'todo') {
+            S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
+          }
+          S.setActiveView(targetNav);
+          closeSidebar();
+          return;
+        }
+        var smartBtn = e.target.closest('[data-smart-due]');
+        if (smartBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: smartBtn.getAttribute('data-smart-due'), projectId: null, areaId: null, source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+          return;
+        }
+        var projBtn = e.target.closest('[data-filter-project]');
+        if (projBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: 'all', projectId: projBtn.getAttribute('data-filter-project'), areaId: null, source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+          return;
+        }
+        var areaBtn = e.target.closest('[data-filter-area]');
+        if (areaBtn) {
+          S.setDisplayMode('list');
+          S.setFilter({ due: 'all', projectId: null, areaId: areaBtn.getAttribute('data-filter-area'), source: 'nav' });
+          S.setActiveView('todo');
+          closeSidebar();
+        }
       });
     }
 
@@ -1101,10 +1136,47 @@
         var calCell = e.target.closest('[data-cal-select]');
         if (calCell) { S.selectCalendarDate(calCell.getAttribute('data-cal-select')); return; }
 
-        // Hero CTA & Stat Card quick navigation
+        // Smart List Tiles direct filter on Dashboard right panel
+        var dashFilterBtn = e.target.closest('[data-dashboard-filter]');
+        if (dashFilterBtn) {
+          S.setDashboardFilter(dashFilterBtn.getAttribute('data-dashboard-filter'));
+          return;
+        }
+
+        // Quick Date Pills underneath Dashboard quick input (preserves typed draft & context select)
+        var qDatePill = e.target.closest('[data-quick-date-pill]');
+        if (qDatePill) {
+          var presetKey = qDatePill.getAttribute('data-quick-date-pill');
+          var draftInp = document.getElementById('calendar-day-add-input');
+          var draftVal = draftInp ? draftInp.value : '';
+          var ctxSel = document.getElementById('dashboard-quick-context');
+          var ctxVal = ctxSel ? ctxSel.value : '';
+          S.setDashboardQuickPreset(presetKey);
+          var nextInp = document.getElementById('calendar-day-add-input');
+          var nextCtx = document.getElementById('dashboard-quick-context');
+          if (nextInp) {
+            nextInp.value = draftVal;
+            var nextForm = document.getElementById('calendar-day-add-form');
+            if (nextForm) nextForm.classList.toggle('has-value', draftVal.trim().length > 0);
+            nextInp.focus();
+          }
+          if (nextCtx && ctxVal) nextCtx.value = ctxVal;
+          return;
+        }
+
+        // Pin priority task toggle
+        var pinBtn = e.target.closest('[data-toggle-pin]');
+        if (pinBtn) {
+          e.stopPropagation();
+          S.toggleTaskPin(pinBtn.getAttribute('data-toggle-pin'));
+          return;
+        }
+
+        // Smart List Tiles & CTA quick navigation
         var jumpTodo = e.target.closest('[data-jump-todo]');
         if (jumpTodo) {
           var mode = jumpTodo.getAttribute('data-jump-todo');
+          S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
           S.setDisplayMode(mode === 'board' ? 'board' : 'list');
           S.setActiveView('todo');
           return;
@@ -1112,8 +1184,8 @@
         var jumpDue = e.target.closest('[data-jump-todo-due]');
         if (jumpDue) {
           S.setDisplayMode('list');
+          S.setFilter({ due: jumpDue.getAttribute('data-jump-todo-due'), projectId: null, areaId: null, source: 'nav' });
           S.setActiveView('todo');
-          S.setFilter({ due: jumpDue.getAttribute('data-jump-todo-due') });
           return;
         }
         if (e.target.closest('[data-hero-add]')) {
@@ -1264,6 +1336,9 @@
         if (e.target.id === 'inline-quick-add-input') {
           var form = document.getElementById('inline-quick-add-form');
           if (form) form.classList.toggle('has-value', e.target.value.trim().length > 0);
+        } else if (e.target.id === 'calendar-day-add-input') {
+          var cForm = document.getElementById('calendar-day-add-form');
+          if (cForm) cForm.classList.toggle('has-value', e.target.value.trim().length > 0);
         } else if (e.target.id === 'project-title-edit') {
           var pid = e.target.getAttribute('data-project-id');
           if (e.target.value.trim()) S.updateProject(pid, { title: e.target.value });
@@ -1278,16 +1353,22 @@
       });
 
       main.addEventListener('submit', function (e) {
-        // Calendar Selected Day Quick-Add
+        // Calendar Selected Day Quick-Add (with Quick Date Pills & Project/Area Context)
         if (e.target.id === 'calendar-day-add-form') {
           e.preventDefault();
           var targetDate = e.target.getAttribute('data-target-date') || S.getUI().selectedDate;
           var cInput = document.getElementById('calendar-day-add-input');
           if (!cInput || !cInput.value.trim()) return;
+          var ctxEl = document.getElementById('dashboard-quick-context');
+          var ctxVal = ctxEl ? ctxEl.value : '';
+          var projId = ctxVal.indexOf('project:') === 0 ? ctxVal.slice(8) : null;
+          var areaId = ctxVal.indexOf('area:') === 0 ? ctxVal.slice(5) : null;
           S.addTask({
             title: cInput.value.trim(),
             deadline: targetDate,
             whenDate: targetDate,
+            projectId: projId,
+            areaId: areaId,
             bucket: 'scheduled'
           });
           setTimeout(function () {

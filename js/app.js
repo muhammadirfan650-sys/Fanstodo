@@ -15,17 +15,17 @@
   var lastKnownToday = U.todayISO();
 
   function getStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
   }
 
   function getResolvedTheme(pref) {
     var mode = pref || getStoredTheme();
     if (mode === 'system') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
     }
-    return mode === 'light' ? 'light' : 'dark';
+    return mode === 'dark' ? 'dark' : 'light';
   }
 
   function applyTheme() {
@@ -35,7 +35,7 @@
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'dark' ? '#0B0F19' : '#F1F5F9');
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#000000' : '#F2F2F7');
     }
 
     var btn = document.getElementById('theme-toggle-btn');
@@ -97,6 +97,14 @@
   }
 
   function startPeriodicWatchers() {
+    // Live 1-second clock updater (DOM text-only update to avoid layout thrash)
+    setInterval(function () {
+      var clockEl = document.getElementById('live-clock-text');
+      if (clockEl) {
+        clockEl.textContent = U.formatLiveHeaderClock(new Date());
+      }
+    }, 1000);
+
     // Watch for midnight rollover & reminders every 30s
     setInterval(function () {
       var nowToday = U.todayISO();

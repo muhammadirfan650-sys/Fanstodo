@@ -1,113 +1,121 @@
 /* ==========================================================================
-   Fanstodo Design Tokens — Midnight Glass (Default Dark) & Crisp Frost (Light)
+   Fanstodo Design Tokens — Apple Reminders (iOS 18 HIG) Light & OLED Dark
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Apple System Font Stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
 
-  /* Dark Mode — Midnight Glass (DEFAULT) */
-  --bg-canvas: #0B0F19;
-  --bg-canvas-glow:
-    radial-gradient(circle at 20% 0%, rgba(6, 182, 212, 0.08), transparent 45%),
-    radial-gradient(circle at 86% 92%, rgba(56, 189, 248, 0.05), transparent 46%);
-  --bg-surface: rgba(17, 24, 39, 0.72);
-  --bg-panel: rgba(17, 24, 39, 0.72);
-  --bg-sidebar: rgba(17, 24, 39, 0.72);
-  --bg-column: rgba(24, 33, 52, 0.65);
-  --bg-card: rgba(24, 33, 52, 0.65);
-  --bg-card-solid: #151E30;
-  --bg-elevated: rgba(15, 23, 42, 0.90);
-  --bg-hover: rgba(255, 255, 255, 0.05);
-  --bg-active: rgba(6, 182, 212, 0.14);
-  --bg-subtle: rgba(255, 255, 255, 0.045);
-  --bg-input: rgba(11, 15, 25, 0.60);
-  --bg-backdrop: rgba(4, 7, 15, 0.72);
+  /* Light Mode — iOS System Gray & Pure White (DEFAULT) */
+  --bg-canvas: #F2F2F7;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #FFFFFF;
+  --bg-sidebar: rgba(242, 242, 247, 0.72);
+  --bg-column: rgba(120, 120, 128, 0.08);
+  --bg-card: #FFFFFF;
+  --bg-card-solid: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-hover: rgba(120, 120, 128, 0.10);
+  --bg-active: rgba(0, 122, 255, 0.12);
+  --bg-subtle: rgba(118, 118, 128, 0.12);
+  --bg-input: rgba(118, 118, 128, 0.12);
+  --bg-backdrop: rgba(0, 0, 0, 0.28);
 
-  /* Glassmorphism Specs */
-  --glass-blur: blur(16px);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* iOS 18 Translucent Vibrancy Material (Header, Sidebar, Bottom Bar) */
+  --vibrancy-bg: rgba(242, 242, 247, 0.72);
+  --vibrancy-border: rgba(60, 60, 67, 0.15);
+  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --vibrancy-blur: saturate(180%) blur(20px);
+  --sidebar-ambient:
+    radial-gradient(circle at 18% 12%, rgba(0, 122, 255, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 82%, rgba(255, 149, 0, 0.11), transparent 52%),
+    radial-gradient(circle at 30% 55%, rgba(52, 199, 89, 0.09), transparent 50%);
 
-  /* Borders */
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.14);
-  --border-card: rgba(255, 255, 255, 0.08);
-  --border-calendar-cell: rgba(255, 255, 255, 0.055);
-  --border-checkbox: rgba(148, 163, 184, 0.42);
+  /* Borders & Hairline Dividers */
+  --border-hairline: rgba(60, 60, 67, 0.12);
+  --border-subtle: rgba(60, 60, 67, 0.20);
+  --border-card: rgba(60, 60, 67, 0.08);
+  --border-checkbox: #C7C7CC;
 
   /* Text */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --text-inverse: #042F2E;
+  --text-primary: #000000;
+  --text-secondary: #8E8E93;
+  --text-muted: #8E8E93;
+  --text-inverse: #FFFFFF;
 
-  /* Primary Electric Cyan / Teal & Semantic Accents */
-  --accent-today: #06B6D4;
-  --accent-today-hover: #22D3EE;
-  --accent-today-fg: #042F2E;
-  --accent-today-soft: rgba(6, 182, 212, 0.14);
-  --accent-today-glow: 0 0 20px rgba(6, 182, 212, 0.26);
-  --accent-inbox: #38BDF8;
-  --accent-upcoming: #06B6D4;
-  --accent-upcoming-soft: rgba(6, 182, 212, 0.14);
-  --accent-anytime: #2DD4BF;
-  --accent-someday: #A78BFA;
-  --accent-someday-soft: rgba(167, 139, 250, 0.16);
-  --accent-logbook: #10B981;
-  --accent-logbook-soft: rgba(16, 185, 129, 0.16);
-  --accent-evening: #94A3B8;
-  --accent-danger: #F87171;
-  --accent-danger-soft: rgba(248, 113, 113, 0.16);
-  --accent-warn: #FBBF24;
-  --accent-warn-soft: rgba(251, 191, 36, 0.16);
-  --accent-board: #06B6D4;
+  /* iOS System Semantic Accents */
+  --accent-today: #007AFF;
+  --accent-today-hover: #0066D6;
+  --accent-today-fg: #FFFFFF;
+  --accent-today-soft: rgba(0, 122, 255, 0.12);
+  --accent-red: #FF3B30;
+  --accent-red-soft: rgba(255, 59, 48, 0.12);
+  --accent-orange: #FF9500;
+  --accent-orange-soft: rgba(255, 149, 0, 0.13);
+  --accent-green: #34C759;
+  --accent-green-soft: rgba(52, 199, 89, 0.13);
+  --accent-slate: #1C1C1E;
 
-  /* Kanban Column Top Accent Stripes */
-  --col-accent-todo: #94A3B8;
-  --col-accent-prog: #06B6D4;
-  --col-accent-rev: #8B5CF6;
-  --col-accent-done: #10B981;
-  --col-accent-custom: #F59E0B;
+  --accent-inbox: #007AFF;
+  --accent-upcoming: #FF3B30;
+  --accent-upcoming-soft: rgba(255, 59, 48, 0.12);
+  --accent-anytime: #007AFF;
+  --accent-someday: #AF52DE;
+  --accent-someday-soft: rgba(175, 82, 222, 0.12);
+  --accent-logbook: #34C759;
+  --accent-logbook-soft: rgba(52, 199, 89, 0.13);
+  --accent-evening: #5856D6;
+  --accent-danger: #FF3B30;
+  --accent-danger-soft: rgba(255, 59, 48, 0.12);
+  --accent-warn: #FF9500;
+  --accent-warn-soft: rgba(255, 149, 0, 0.13);
+  --accent-board: #007AFF;
 
-  /* High-Contrast Translucent Label Pills (Dark Midnight Glass) */
-  --lbl-high-bg: rgba(248, 113, 113, 0.16); --lbl-high-fg: #FCA5A5;
-  --lbl-amber-bg: rgba(251, 191, 36, 0.16); --lbl-amber-fg: #FDE68A;
-  --lbl-feat-bg: rgba(6, 182, 212, 0.18); --lbl-feat-fg: #67E8F9;
-  --lbl-bug-bg: rgba(251, 146, 60, 0.18); --lbl-bug-fg: #FDBA74;
-  --lbl-design-bg: rgba(167, 139, 250, 0.18); --lbl-design-fg: #C4B5FD;
-  --lbl-personal-bg: rgba(16, 185, 129, 0.16); --lbl-personal-fg: #6EE7B7;
+  /* Kanban Column Accent Stripes */
+  --col-accent-todo: #8E8E93;
+  --col-accent-prog: #007AFF;
+  --col-accent-rev: #FF9500;
+  --col-accent-done: #34C759;
+  --col-accent-custom: #AF52DE;
 
-  /* Swatches */
-  --swatch-sky: #38BDF8;
-  --swatch-sage: #34D399;
-  --swatch-amber: #FBBF24;
-  --swatch-terracotta: #FB923C;
-  --swatch-lavender: #A78BFA;
-  --swatch-rose: #FB7185;
-  --swatch-slate: #94A3B8;
+  /* iOS Soft Label Pills */
+  --lbl-high-bg: rgba(255, 59, 48, 0.13); --lbl-high-fg: #D70015;
+  --lbl-amber-bg: rgba(255, 149, 0, 0.15); --lbl-amber-fg: #B25000;
+  --lbl-feat-bg: rgba(0, 122, 255, 0.12); --lbl-feat-fg: #0066CC;
+  --lbl-bug-bg: rgba(255, 59, 48, 0.12); --lbl-bug-fg: #C93400;
+  --lbl-design-bg: rgba(175, 82, 222, 0.13); --lbl-design-fg: #8944AB;
+  --lbl-personal-bg: rgba(52, 199, 89, 0.14); --lbl-personal-fg: #248A3D;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
-  --shadow-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-card-hover: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0, 0, 0, 0.38);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+  /* iOS Project / Area Swatches */
+  --swatch-sky: #007AFF;
+  --swatch-sage: #34C759;
+  --swatch-amber: #FF9500;
+  --swatch-terracotta: #FF3B30;
+  --swatch-lavender: #AF52DE;
+  --swatch-rose: #FF2D55;
+  --swatch-slate: #8E8E93;
 
-  /* Radii */
+  /* Flat iOS Surface Elevation (no heavy shadows on grouped cards) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-soft: none;
+  --shadow-card: none;
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.16);
+
+  /* Radii — iOS 18 Rounded Geometry */
   --radius-xs: 6px;
-  --radius-sm: 9px;
-  --radius-md: 13px;
-  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 14px;
   --radius-xl: 20px;
   --radius-full: 9999px;
 
   /* Layout Dimensions */
-  --sidebar-width: 236px;
+  --sidebar-width: 248px;
   --detail-width: 376px;
-  --content-max-width: 1220px;
+  --content-max-width: 1200px;
   --mobile-header-height: 54px;
   --mobile-nav-height: 62px;
 
@@ -120,87 +128,95 @@
 }
 
 /* ==========================================================================
-   Light Mode — Crisp Frost (Clean Alternative)
+   Dark Mode — iOS OLED True Black
    ========================================================================== */
-html[data-theme='light'] {
-  --bg-canvas: #F1F5F9;
-  --bg-canvas-glow:
-    radial-gradient(circle at 20% 0%, rgba(8, 145, 178, 0.08), transparent 45%),
-    radial-gradient(circle at 86% 92%, rgba(56, 189, 248, 0.06), transparent 46%);
-  --bg-surface: rgba(255, 255, 255, 0.85);
-  --bg-panel: rgba(255, 255, 255, 0.82);
-  --bg-sidebar: rgba(248, 250, 252, 0.84);
-  --bg-column: rgba(255, 255, 255, 0.72);
-  --bg-card: rgba(255, 255, 255, 0.88);
-  --bg-card-solid: #FFFFFF;
-  --bg-elevated: rgba(255, 255, 255, 0.94);
-  --bg-hover: rgba(15, 23, 42, 0.045);
-  --bg-active: rgba(8, 145, 178, 0.11);
-  --bg-subtle: rgba(15, 23, 42, 0.04);
-  --bg-input: rgba(241, 245, 249, 0.85);
-  --bg-backdrop: rgba(15, 23, 42, 0.36);
+html[data-theme='dark'] {
+  --bg-canvas: #000000;
+  --bg-surface: #1C1C1E;
+  --bg-panel: #1C1C1E;
+  --bg-sidebar: rgba(28, 28, 30, 0.72);
+  --bg-column: rgba(28, 28, 30, 0.56);
+  --bg-card: #1C1C1E;
+  --bg-card-solid: #1C1C1E;
+  --bg-elevated: rgba(28, 28, 30, 0.94);
+  --bg-hover: rgba(255, 255, 255, 0.07);
+  --bg-active: rgba(10, 132, 255, 0.18);
+  --bg-subtle: #2C2C2E;
+  --bg-input: #2C2C2E;
+  --bg-backdrop: rgba(0, 0, 0, 0.65);
 
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --vibrancy-bg: rgba(28, 28, 30, 0.72);
+  --vibrancy-border: rgba(255, 255, 255, 0.12);
+  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sidebar-ambient:
+    radial-gradient(circle at 20% 14%, rgba(10, 132, 255, 0.22), transparent 56%),
+    radial-gradient(circle at 78% 80%, rgba(255, 159, 10, 0.14), transparent 52%),
+    radial-gradient(circle at 30% 56%, rgba(48, 209, 88, 0.12), transparent 50%);
 
-  --border-hairline: #CBD5E1;
-  --border-subtle: #94A3B8;
-  --border-card: rgba(203, 213, 225, 0.92);
-  --border-calendar-cell: rgba(203, 213, 225, 0.6);
-  --border-checkbox: rgba(71, 85, 105, 0.38);
+  --border-hairline: rgba(84, 84, 88, 0.36);
+  --border-subtle: rgba(120, 120, 128, 0.45);
+  --border-card: rgba(84, 84, 88, 0.36);
+  --border-checkbox: #48484A;
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --text-muted: #8E8E93;
   --text-inverse: #FFFFFF;
 
-  --accent-today: #0891B2;
-  --accent-today-hover: #0E7490;
+  --accent-today: #0A84FF;
+  --accent-today-hover: #409CFF;
   --accent-today-fg: #FFFFFF;
-  --accent-today-soft: rgba(8, 145, 178, 0.11);
-  --accent-today-glow: 0 4px 14px rgba(8, 145, 178, 0.24);
-  --accent-inbox: #0284C7;
-  --accent-upcoming: #0891B2;
-  --accent-upcoming-soft: rgba(8, 145, 178, 0.11);
-  --accent-anytime: #0D9488;
-  --accent-someday: #7C3AED;
-  --accent-someday-soft: rgba(124, 58, 237, 0.10);
-  --accent-logbook: #059669;
-  --accent-logbook-soft: rgba(5, 150, 105, 0.12);
-  --accent-evening: #475569;
-  --accent-danger: #DC2626;
-  --accent-danger-soft: rgba(220, 38, 38, 0.10);
-  --accent-warn: #D97706;
-  --accent-warn-soft: rgba(217, 119, 6, 0.11);
-  --accent-board: #0891B2;
+  --accent-today-soft: rgba(10, 132, 255, 0.18);
+  --accent-red: #FF453A;
+  --accent-red-soft: rgba(255, 69, 58, 0.18);
+  --accent-orange: #FF9F0A;
+  --accent-orange-soft: rgba(255, 159, 10, 0.18);
+  --accent-green: #30D158;
+  --accent-green-soft: rgba(48, 209, 88, 0.18);
+  --accent-slate: #636366;
 
-  --col-accent-todo: #64748B;
-  --col-accent-prog: #0891B2;
-  --col-accent-rev: #7C3AED;
-  --col-accent-done: #059669;
-  --col-accent-custom: #D97706;
+  --accent-inbox: #0A84FF;
+  --accent-upcoming: #FF453A;
+  --accent-upcoming-soft: rgba(255, 69, 58, 0.18);
+  --accent-anytime: #0A84FF;
+  --accent-someday: #BF5AF2;
+  --accent-someday-soft: rgba(191, 90, 242, 0.18);
+  --accent-logbook: #30D158;
+  --accent-logbook-soft: rgba(48, 209, 88, 0.18);
+  --accent-evening: #5E5CE6;
+  --accent-danger: #FF453A;
+  --accent-danger-soft: rgba(255, 69, 58, 0.18);
+  --accent-warn: #FF9F0A;
+  --accent-warn-soft: rgba(255, 159, 10, 0.18);
+  --accent-board: #0A84FF;
 
-  --lbl-high-bg: #FEE2E2; --lbl-high-fg: #B91C1C;
-  --lbl-amber-bg: #FEF3C7; --lbl-amber-fg: #B45309;
-  --lbl-feat-bg: #CFFAFE; --lbl-feat-fg: #0E7490;
-  --lbl-bug-bg: #FFEDD5; --lbl-bug-fg: #C2410C;
-  --lbl-design-bg: #EDE9FE; --lbl-design-fg: #6D28D9;
-  --lbl-personal-bg: #D1FAE5; --lbl-personal-fg: #047857;
+  --col-accent-todo: #636366;
+  --col-accent-prog: #0A84FF;
+  --col-accent-rev: #FF9F0A;
+  --col-accent-done: #30D158;
+  --col-accent-custom: #BF5AF2;
 
-  --swatch-sky: #0284C7;
-  --swatch-sage: #059669;
-  --swatch-amber: #D97706;
-  --swatch-terracotta: #EA580C;
-  --swatch-lavender: #7C3AED;
-  --swatch-rose: #E11D48;
-  --swatch-slate: #475569;
+  --lbl-high-bg: rgba(255, 69, 58, 0.20); --lbl-high-fg: #FF6961;
+  --lbl-amber-bg: rgba(255, 159, 10, 0.20); --lbl-amber-fg: #FFB340;
+  --lbl-feat-bg: rgba(10, 132, 255, 0.20); --lbl-feat-fg: #5AC8FA;
+  --lbl-bug-bg: rgba(255, 69, 58, 0.20); --lbl-bug-fg: #FF8A7A;
+  --lbl-design-bg: rgba(191, 90, 242, 0.20); --lbl-design-fg: #DA8FFF;
+  --lbl-personal-bg: rgba(48, 209, 88, 0.20); --lbl-personal-fg: #66E383;
 
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.05);
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(15, 23, 42, 0.045);
-  --shadow-card-hover: 0 8px 22px rgba(15, 23, 42, 0.09);
-  --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.10);
-  --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.15);
+  --swatch-sky: #0A84FF;
+  --swatch-sage: #30D158;
+  --swatch-amber: #FF9F0A;
+  --swatch-terracotta: #FF453A;
+  --swatch-lavender: #BF5AF2;
+  --swatch-rose: #FF375F;
+  --swatch-slate: #8E8E93;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-soft: none;
+  --shadow-card: none;
+  --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.72);
 }
 
 /* Base Reset */
@@ -212,13 +228,11 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background-color: var(--bg-canvas);
-  background-image: var(--bg-canvas-glow);
-  background-attachment: fixed;
+  background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
