@@ -7,41 +7,67 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-ambient);
   position: relative;
 }
 
-/* Subtle ambient gradient behind sidebar so iOS 18 vibrancy shows natural depth */
+/* Luminous Midnight Emerald light orbs behind Liquid Glass panels */
 .app-shell::before {
   content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: var(--sidebar-width);
-  background-image: var(--sidebar-ambient);
+  position: fixed;
+  top: -120px;
+  left: -90px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 190, 151, 0.34) 0%, rgba(46, 125, 91, 0.12) 45%, transparent 72%);
+  filter: blur(28px);
   pointer-events: none;
   z-index: 0;
 }
 
-/* ---------------- iOS 18 Translucent Sidebar ---------------- */
+.app-shell::after {
+  content: '';
+  position: fixed;
+  right: -110px;
+  bottom: -100px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 190, 151, 0.28) 0%, rgba(23, 77, 56, 0.18) 48%, transparent 72%);
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------------- Liquid Glass Slide-Over Drawer (Desktop & Mobile) ---------------- */
 .sidebar {
-  position: relative;
-  width: var(--sidebar-width);
-  flex-shrink: 0;
-  height: 100%;
-  background: var(--vibrancy-bg);
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  bottom: 14px;
+  width: min(286px, 84vw);
+  height: auto;
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  background-image: var(--glass-specular);
   backdrop-filter: var(--vibrancy-blur);
   -webkit-backdrop-filter: var(--vibrancy-blur);
-  border-right: 1px solid var(--vibrancy-border);
-  box-shadow: var(--vibrancy-highlight);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
   user-select: none;
-  z-index: 30;
+  z-index: 45;
   overflow: hidden;
+  transform: translateX(-115%);
   transition: transform var(--dur-slow) var(--ease-calm);
+}
+
+.sidebar.open {
+  transform: translateX(0);
 }
 
 .sidebar-top {
@@ -72,7 +98,7 @@
   height: 28px;
   border-radius: 8px;
   background: var(--accent-today);
-  color: #FFFFFF;
+  color: var(--accent-today-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -210,7 +236,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg-canvas);
+  background: transparent;
 }
 
 .mobile-header {
@@ -417,18 +443,12 @@
   }
 
   .sidebar {
-    position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
+    border-radius: 0 22px 22px 0;
     width: min(292px, 84vw);
-    transform: translateX(-104%);
-    box-shadow: var(--shadow-lg);
     padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
   }
 
   .ios-page-body {

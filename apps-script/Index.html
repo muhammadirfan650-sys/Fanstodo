@@ -1,146 +1,175 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#071D16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Fanstodo — Manajemen Tugas Minimalis</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Fanstodo — Kalender Sobek, Pinboard &amp; Fokus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem('fanstodo_theme') || 'light';
+        var pref = localStorage.getItem('fanstodo_theme') || 'dark';
         var resolved = pref === 'system'
           ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : (pref === 'dark' ? 'dark' : 'light');
+          : (pref === 'light' ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', resolved);
       } catch (e) {}
     })();
   </script>
-      <style>
+  <style>
 /* ==========================================================================
-   Fanstodo Design Tokens — Apple Reminders (iOS 18 HIG) Light & OLED Dark
+   Fanstodo Design Tokens — Midnight Emerald Palette (Dark Default) & Mint Dew
+   Palette Source: "01. Midnight Emerald" (#071D16, #0E3B2E, #174D38, #2E7D5B, #5EBE97, #D6F7E8)
    ========================================================================== */
 
 :root {
-  /* Apple System Font Stack */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
+  /* Typography Stack */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
 
-  /* Light Mode — iOS System Gray & Pure White (DEFAULT) */
-  --bg-canvas: #F2F2F7;
+  /* Core 6 Midnight Emerald Swatches */
+  --emerald-950: #071D16;
+  --emerald-900: #0E3B2E;
+  --emerald-800: #174D38;
+  --emerald-600: #2E7D5B;
+  --emerald-400: #5EBE97;
+  --emerald-100: #D6F7E8;
+
+  /* Tactile Sticky Note Surfaces (High readability dark emerald ink on every note) */
+  --note-mint: #D6F7E8;
+  --note-sage: #A7E8CB;
+  --note-cream: #FEF3C7;
+  --note-sky: #BAE6FD;
+  --note-rose: #FECDD3;
+  --note-ink: #071D16;
+  --note-ink-muted: #174D38;
+
+  /* Light Mode — Mint Dew (Cohesive Light Alternative) */
+  --bg-canvas: #EBF9F2;
   --bg-surface: #FFFFFF;
   --bg-panel: #FFFFFF;
-  --bg-sidebar: rgba(242, 242, 247, 0.72);
-  --bg-column: rgba(120, 120, 128, 0.08);
+  --bg-sidebar: rgba(214, 247, 232, 0.78);
+  --bg-column: rgba(23, 77, 56, 0.06);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-hover: rgba(120, 120, 128, 0.10);
-  --bg-active: rgba(0, 122, 255, 0.12);
-  --bg-subtle: rgba(118, 118, 128, 0.12);
-  --bg-input: rgba(118, 118, 128, 0.12);
-  --bg-backdrop: rgba(0, 0, 0, 0.40);
+  --bg-hover: rgba(46, 125, 91, 0.09);
+  --bg-active: rgba(94, 190, 151, 0.22);
+  --bg-subtle: rgba(23, 77, 56, 0.08);
+  --bg-input: rgba(23, 77, 56, 0.07);
+  --bg-backdrop: rgba(7, 29, 22, 0.45);
+  --bg-deskpad: #FFFFFF;
+  --bg-deskpad-alt: #F4FCF8;
+  --bg-pinboard: #DCF2E7;
 
-  /* iOS 18 Translucent Vibrancy Material (Header, Sidebar, Bottom Bar) */
-  --vibrancy-bg: rgba(242, 242, 247, 0.72);
-  --vibrancy-border: rgba(60, 60, 67, 0.15);
-  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  --vibrancy-blur: saturate(180%) blur(20px);
+  /* Liquid Glass Multi-Layer Material (Midnight Emerald Light / Mint Dew) */
+  --vibrancy-bg: rgba(255, 255, 255, 0.54);
+  --vibrancy-border: rgba(255, 255, 255, 0.72);
+  --vibrancy-highlight: inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(23, 77, 56, 0.08);
+  --vibrancy-blur: saturate(190%) blur(26px);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-specular: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(214, 247, 232, 0.14) 48%, rgba(46, 125, 91, 0.06) 100%);
+  --glass-shadow: 0 16px 40px rgba(7, 29, 22, 0.10), inset 0 1px 0.5px rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(23, 77, 56, 0.08);
   --sidebar-ambient:
-    radial-gradient(circle at 18% 12%, rgba(0, 122, 255, 0.14), transparent 55%),
-    radial-gradient(circle at 80% 82%, rgba(255, 149, 0, 0.11), transparent 52%),
-    radial-gradient(circle at 30% 55%, rgba(52, 199, 89, 0.09), transparent 50%);
+    radial-gradient(circle at 18% 12%, rgba(94, 190, 151, 0.30), transparent 55%),
+    radial-gradient(circle at 82% 82%, rgba(46, 125, 91, 0.22), transparent 52%);
+  --canvas-ambient:
+    radial-gradient(circle at 6% 32%, rgba(94, 190, 151, 0.32), transparent 36%),
+    radial-gradient(circle at 94% 28%, rgba(46, 125, 91, 0.26), transparent 38%),
+    radial-gradient(circle at 52% 88%, rgba(94, 190, 151, 0.22), transparent 44%);
 
   /* Borders & Hairline Dividers */
-  --border-hairline: rgba(60, 60, 67, 0.12);
-  --border-subtle: rgba(60, 60, 67, 0.20);
-  --border-card: rgba(60, 60, 67, 0.08);
-  --border-checkbox: #C7C7CC;
+  --border-hairline: rgba(23, 77, 56, 0.12);
+  --border-subtle: rgba(23, 77, 56, 0.20);
+  --border-card: rgba(23, 77, 56, 0.11);
+  --border-checkbox: #2E7D5B;
 
   /* Text */
-  --text-primary: #000000;
-  --text-secondary: #8E8E93;
-  --text-muted: #8E8E93;
+  --text-primary: #071D16;
+  --text-secondary: #174D38;
+  --text-muted: #2E7D5B;
   --text-inverse: #FFFFFF;
 
-  /* iOS System Semantic Accents */
-  --accent-today: #007AFF;
-  --accent-today-hover: #0066D6;
+  /* Semantic Accents anchored in Midnight Emerald */
+  --accent-today: #2E7D5B;
+  --accent-today-hover: #174D38;
   --accent-today-fg: #FFFFFF;
-  --accent-today-soft: rgba(0, 122, 255, 0.12);
-  --accent-red: #FF3B30;
-  --accent-red-soft: rgba(255, 59, 48, 0.12);
-  --accent-orange: #FF9500;
-  --accent-orange-soft: rgba(255, 149, 0, 0.13);
-  --accent-green: #34C759;
-  --accent-green-soft: rgba(52, 199, 89, 0.13);
-  --accent-slate: #1C1C1E;
+  --accent-today-soft: rgba(46, 125, 91, 0.14);
+  --accent-red: #E11D48;
+  --accent-red-soft: rgba(225, 29, 72, 0.12);
+  --accent-orange: #D97706;
+  --accent-orange-soft: rgba(217, 119, 6, 0.13);
+  --accent-green: #2E7D5B;
+  --accent-green-soft: rgba(94, 190, 151, 0.24);
+  --accent-slate: #174D38;
 
-  --accent-inbox: #007AFF;
-  --accent-upcoming: #FF3B30;
-  --accent-upcoming-soft: rgba(255, 59, 48, 0.12);
-  --accent-anytime: #007AFF;
-  --accent-someday: #AF52DE;
-  --accent-someday-soft: rgba(175, 82, 222, 0.12);
-  --accent-logbook: #34C759;
-  --accent-logbook-soft: rgba(52, 199, 89, 0.13);
-  --accent-evening: #5856D6;
-  --accent-danger: #FF3B30;
-  --accent-danger-soft: rgba(255, 59, 48, 0.12);
-  --accent-warn: #FF9500;
-  --accent-warn-soft: rgba(255, 149, 0, 0.13);
-  --accent-board: #007AFF;
+  --accent-inbox: #2E7D5B;
+  --accent-upcoming: #D97706;
+  --accent-upcoming-soft: rgba(217, 119, 6, 0.13);
+  --accent-anytime: #2E7D5B;
+  --accent-someday: #0E3B2E;
+  --accent-someday-soft: rgba(14, 59, 46, 0.12);
+  --accent-logbook: #2E7D5B;
+  --accent-logbook-soft: rgba(94, 190, 151, 0.22);
+  --accent-evening: #174D38;
+  --accent-danger: #E11D48;
+  --accent-danger-soft: rgba(225, 29, 72, 0.12);
+  --accent-warn: #D97706;
+  --accent-warn-soft: rgba(217, 119, 6, 0.13);
+  --accent-board: #2E7D5B;
 
   /* Kanban Column Accent Stripes */
-  --col-accent-todo: #8E8E93;
-  --col-accent-prog: #007AFF;
-  --col-accent-rev: #FF9500;
-  --col-accent-done: #34C759;
-  --col-accent-custom: #AF52DE;
+  --col-accent-todo: #5EBE97;
+  --col-accent-prog: #2E7D5B;
+  --col-accent-rev: #F59E0B;
+  --col-accent-done: #10B981;
+  --col-accent-custom: #174D38;
 
-  /* iOS Soft Label Pills */
-  --lbl-high-bg: rgba(255, 59, 48, 0.13); --lbl-high-fg: #D70015;
-  --lbl-amber-bg: rgba(255, 149, 0, 0.15); --lbl-amber-fg: #B25000;
-  --lbl-feat-bg: rgba(0, 122, 255, 0.12); --lbl-feat-fg: #0066CC;
-  --lbl-bug-bg: rgba(255, 59, 48, 0.12); --lbl-bug-fg: #C93400;
-  --lbl-design-bg: rgba(175, 82, 222, 0.13); --lbl-design-fg: #8944AB;
-  --lbl-personal-bg: rgba(52, 199, 89, 0.14); --lbl-personal-fg: #248A3D;
+  /* Soft Label Pills */
+  --lbl-high-bg: rgba(225, 29, 72, 0.12); --lbl-high-fg: #BE123C;
+  --lbl-amber-bg: rgba(217, 119, 6, 0.14); --lbl-amber-fg: #B45309;
+  --lbl-feat-bg: rgba(46, 125, 91, 0.14); --lbl-feat-fg: #174D38;
+  --lbl-bug-bg: rgba(225, 29, 72, 0.11); --lbl-bug-fg: #9F1239;
+  --lbl-design-bg: rgba(14, 116, 144, 0.13); --lbl-design-fg: #0E7490;
+  --lbl-personal-bg: rgba(94, 190, 151, 0.24); --lbl-personal-fg: #0E3B2E;
 
-  /* iOS Project / Area Swatches */
-  --swatch-sky: #007AFF;
-  --swatch-sage: #34C759;
-  --swatch-amber: #FF9500;
-  --swatch-terracotta: #FF3B30;
-  --swatch-lavender: #AF52DE;
-  --swatch-rose: #FF2D55;
-  --swatch-slate: #8E8E93;
+  /* Project / Area Swatches */
+  --swatch-sky: #38BDF8;
+  --swatch-sage: #5EBE97;
+  --swatch-amber: #F59E0B;
+  --swatch-terracotta: #F43F5E;
+  --swatch-lavender: #A78BFA;
+  --swatch-rose: #FB7185;
+  --swatch-slate: #2E7D5B;
 
-  /* Flat iOS Surface Elevation (no heavy shadows on grouped cards) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-soft: none;
-  --shadow-card: none;
-  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
-  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.16);
+  /* Tactile Paper & Desk Elevation */
+  --shadow-sm: 0 2px 6px rgba(7, 29, 22, 0.06);
+  --shadow-soft: 0 6px 18px rgba(7, 29, 22, 0.06);
+  --shadow-card: 0 8px 24px rgba(7, 29, 22, 0.07);
+  --shadow-card-hover: 0 12px 28px rgba(7, 29, 22, 0.11);
+  --shadow-md: 0 12px 32px rgba(7, 29, 22, 0.14);
+  --shadow-lg: 0 24px 56px rgba(7, 29, 22, 0.22);
 
-  /* Radii — iOS 18 Rounded Geometry */
+  /* Radii */
   --radius-xs: 6px;
   --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Layout Dimensions */
   --sidebar-width: 248px;
   --detail-width: 376px;
-  --content-max-width: 1200px;
+  --content-max-width: 1240px;
   --mobile-header-height: 54px;
   --mobile-nav-height: 62px;
 
@@ -153,95 +182,108 @@
 }
 
 /* ==========================================================================
-   Dark Mode — iOS OLED True Black
+   Dark Mode (DEFAULT) — "01. Midnight Emerald"
+   #071D16 · #0E3B2E · #174D38 · #2E7D5B · #5EBE97 · #D6F7E8
    ========================================================================== */
 html[data-theme='dark'] {
-  --bg-canvas: #000000;
-  --bg-surface: #1C1C1E;
-  --bg-panel: #1C1C1E;
-  --bg-sidebar: rgba(28, 28, 30, 0.72);
-  --bg-column: rgba(28, 28, 30, 0.56);
-  --bg-card: #1C1C1E;
-  --bg-card-solid: #1C1C1E;
-  --bg-elevated: #1C1C1E;
-  --bg-hover: rgba(255, 255, 255, 0.07);
-  --bg-active: rgba(10, 132, 255, 0.18);
-  --bg-subtle: #2C2C2E;
-  --bg-input: #2C2C2E;
-  --bg-backdrop: rgba(0, 0, 0, 0.70);
+  --bg-canvas: #071D16;
+  --bg-surface: rgba(14, 59, 46, 0.44);
+  --bg-panel: rgba(14, 59, 46, 0.56);
+  --bg-sidebar: rgba(14, 59, 46, 0.58);
+  --bg-column: rgba(14, 59, 46, 0.48);
+  --bg-card: rgba(23, 77, 56, 0.48);
+  --bg-card-solid: #174D38;
+  --bg-elevated: #0E3B2E;
+  --bg-hover: rgba(94, 190, 151, 0.16);
+  --bg-active: rgba(94, 190, 151, 0.24);
+  --bg-subtle: rgba(23, 77, 56, 0.52);
+  --bg-input: rgba(7, 29, 22, 0.48);
+  --bg-backdrop: rgba(3, 14, 10, 0.64);
+  --bg-deskpad: rgba(14, 59, 46, 0.50);
+  --bg-deskpad-alt: rgba(23, 77, 56, 0.42);
+  --bg-pinboard: rgba(14, 59, 46, 0.42);
 
-  --vibrancy-bg: rgba(28, 28, 30, 0.72);
-  --vibrancy-border: rgba(255, 255, 255, 0.12);
-  --vibrancy-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --vibrancy-bg: rgba(14, 59, 46, 0.48);
+  --vibrancy-border: rgba(214, 247, 232, 0.20);
+  --vibrancy-highlight: inset 0 1px 0.5px rgba(214, 247, 232, 0.28), inset 0 -1px 1px rgba(7, 29, 22, 0.45);
+  --glass-bg: rgba(14, 59, 46, 0.46);
+  --glass-bg-strong: rgba(23, 77, 56, 0.58);
+  --glass-border: rgba(214, 247, 232, 0.20);
+  --glass-specular: linear-gradient(135deg, rgba(214, 247, 232, 0.16) 0%, rgba(94, 190, 151, 0.05) 45%, rgba(7, 29, 22, 0.20) 100%);
+  --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.44), inset 0 1px 0.5px rgba(214, 247, 232, 0.26), inset 0 -1px 0 rgba(7, 29, 22, 0.42);
   --sidebar-ambient:
-    radial-gradient(circle at 20% 14%, rgba(10, 132, 255, 0.22), transparent 56%),
-    radial-gradient(circle at 78% 80%, rgba(255, 159, 10, 0.14), transparent 52%),
-    radial-gradient(circle at 30% 56%, rgba(48, 209, 88, 0.12), transparent 50%);
+    radial-gradient(circle at 20% 15%, rgba(94, 190, 151, 0.26), transparent 58%),
+    radial-gradient(circle at 75% 84%, rgba(46, 125, 91, 0.28), transparent 55%);
+  --canvas-ambient:
+    radial-gradient(circle at 10% 24%, rgba(94, 190, 151, 0.34), transparent 34%),
+    radial-gradient(circle at 92% 28%, rgba(94, 190, 151, 0.28), transparent 36%),
+    radial-gradient(circle at 48% 92%, rgba(46, 125, 91, 0.34), transparent 44%),
+    radial-gradient(circle at 50% 4%, rgba(214, 247, 232, 0.08), transparent 46%);
 
-  --border-hairline: rgba(84, 84, 88, 0.36);
-  --border-subtle: rgba(120, 120, 128, 0.45);
-  --border-card: rgba(84, 84, 88, 0.36);
-  --border-checkbox: #48484A;
+  --border-hairline: rgba(94, 190, 151, 0.16);
+  --border-subtle: rgba(94, 190, 151, 0.28);
+  --border-card: rgba(94, 190, 151, 0.18);
+  --border-checkbox: #5EBE97;
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #8E8E93;
-  --text-muted: #8E8E93;
-  --text-inverse: #FFFFFF;
+  --text-primary: #D6F7E8;
+  --text-secondary: #9ADBC0;
+  --text-muted: #5EBE97;
+  --text-inverse: #071D16;
 
-  --accent-today: #0A84FF;
-  --accent-today-hover: #409CFF;
-  --accent-today-fg: #FFFFFF;
-  --accent-today-soft: rgba(10, 132, 255, 0.18);
-  --accent-red: #FF453A;
-  --accent-red-soft: rgba(255, 69, 58, 0.18);
-  --accent-orange: #FF9F0A;
-  --accent-orange-soft: rgba(255, 159, 10, 0.18);
-  --accent-green: #30D158;
-  --accent-green-soft: rgba(48, 209, 88, 0.18);
-  --accent-slate: #636366;
+  --accent-today: #5EBE97;
+  --accent-today-hover: #7BD4AE;
+  --accent-today-fg: #071D16;
+  --accent-today-soft: rgba(94, 190, 151, 0.20);
+  --accent-red: #FB7185;
+  --accent-red-soft: rgba(251, 113, 133, 0.18);
+  --accent-orange: #FBBF24;
+  --accent-orange-soft: rgba(251, 191, 36, 0.18);
+  --accent-green: #5EBE97;
+  --accent-green-soft: rgba(94, 190, 151, 0.22);
+  --accent-slate: #2E7D5B;
 
-  --accent-inbox: #0A84FF;
-  --accent-upcoming: #FF453A;
-  --accent-upcoming-soft: rgba(255, 69, 58, 0.18);
-  --accent-anytime: #0A84FF;
-  --accent-someday: #BF5AF2;
-  --accent-someday-soft: rgba(191, 90, 242, 0.18);
-  --accent-logbook: #30D158;
-  --accent-logbook-soft: rgba(48, 209, 88, 0.18);
-  --accent-evening: #5E5CE6;
-  --accent-danger: #FF453A;
-  --accent-danger-soft: rgba(255, 69, 58, 0.18);
-  --accent-warn: #FF9F0A;
-  --accent-warn-soft: rgba(255, 159, 10, 0.18);
-  --accent-board: #0A84FF;
+  --accent-inbox: #5EBE97;
+  --accent-upcoming: #FBBF24;
+  --accent-upcoming-soft: rgba(251, 191, 36, 0.18);
+  --accent-anytime: #5EBE97;
+  --accent-someday: #A7F3D0;
+  --accent-someday-soft: rgba(167, 243, 208, 0.16);
+  --accent-logbook: #5EBE97;
+  --accent-logbook-soft: rgba(94, 190, 151, 0.22);
+  --accent-evening: #2E7D5B;
+  --accent-danger: #FB7185;
+  --accent-danger-soft: rgba(251, 113, 133, 0.18);
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.18);
+  --accent-board: #5EBE97;
 
-  --col-accent-todo: #636366;
-  --col-accent-prog: #0A84FF;
-  --col-accent-rev: #FF9F0A;
-  --col-accent-done: #30D158;
-  --col-accent-custom: #BF5AF2;
+  --col-accent-todo: #D6F7E8;
+  --col-accent-prog: #5EBE97;
+  --col-accent-rev: #FBBF24;
+  --col-accent-done: #34D399;
+  --col-accent-custom: #2E7D5B;
 
-  --lbl-high-bg: rgba(255, 69, 58, 0.20); --lbl-high-fg: #FF6961;
-  --lbl-amber-bg: rgba(255, 159, 10, 0.20); --lbl-amber-fg: #FFB340;
-  --lbl-feat-bg: rgba(10, 132, 255, 0.20); --lbl-feat-fg: #5AC8FA;
-  --lbl-bug-bg: rgba(255, 69, 58, 0.20); --lbl-bug-fg: #FF8A7A;
-  --lbl-design-bg: rgba(191, 90, 242, 0.20); --lbl-design-fg: #DA8FFF;
-  --lbl-personal-bg: rgba(48, 209, 88, 0.20); --lbl-personal-fg: #66E383;
+  --lbl-high-bg: rgba(251, 113, 133, 0.22); --lbl-high-fg: #FECDD3;
+  --lbl-amber-bg: rgba(251, 191, 36, 0.20); --lbl-amber-fg: #FEF3C7;
+  --lbl-feat-bg: rgba(94, 190, 151, 0.22); --lbl-feat-fg: #D6F7E8;
+  --lbl-bug-bg: rgba(251, 113, 133, 0.20); --lbl-bug-fg: #FDA4AF;
+  --lbl-design-bg: rgba(56, 189, 248, 0.20); --lbl-design-fg: #BAE6FD;
+  --lbl-personal-bg: rgba(46, 125, 91, 0.38); --lbl-personal-fg: #D6F7E8;
 
-  --swatch-sky: #0A84FF;
-  --swatch-sage: #30D158;
-  --swatch-amber: #FF9F0A;
-  --swatch-terracotta: #FF453A;
-  --swatch-lavender: #BF5AF2;
-  --swatch-rose: #FF375F;
-  --swatch-slate: #8E8E93;
+  --swatch-sky: #38BDF8;
+  --swatch-sage: #5EBE97;
+  --swatch-amber: #FBBF24;
+  --swatch-terracotta: #FB7185;
+  --swatch-lavender: #C4B5FD;
+  --swatch-rose: #FDA4AF;
+  --swatch-slate: #D6F7E8;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-soft: none;
-  --shadow-card: none;
-  --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.72);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(214, 247, 232, 0.08);
+  --shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(214, 247, 232, 0.14);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.65);
 }
 
 /* Base Reset */
@@ -253,7 +295,9 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-ambient);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -279,51 +323,37 @@ button {
   padding: 0;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-today);
-  outline-offset: 2px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+input, textarea, select {
+  outline: none;
 }
 
 .hidden {
   display: none !important;
 }
 
-.hairline {
-  height: 1px;
-  background: var(--border-hairline);
-  margin: 14px 0;
-}
-
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: transparent;
+  background: var(--border-subtle);
   border-radius: var(--radius-full);
 }
-
-*:hover::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
+/* Accessibility focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-today);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -342,41 +372,67 @@ button {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-ambient);
   position: relative;
 }
 
-/* Subtle ambient gradient behind sidebar so iOS 18 vibrancy shows natural depth */
+/* Luminous Midnight Emerald light orbs behind Liquid Glass panels */
 .app-shell::before {
   content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: var(--sidebar-width);
-  background-image: var(--sidebar-ambient);
+  position: fixed;
+  top: -120px;
+  left: -90px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 190, 151, 0.34) 0%, rgba(46, 125, 91, 0.12) 45%, transparent 72%);
+  filter: blur(28px);
   pointer-events: none;
   z-index: 0;
 }
 
-/* ---------------- iOS 18 Translucent Sidebar ---------------- */
+.app-shell::after {
+  content: '';
+  position: fixed;
+  right: -110px;
+  bottom: -100px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 190, 151, 0.28) 0%, rgba(23, 77, 56, 0.18) 48%, transparent 72%);
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------------- Liquid Glass Slide-Over Drawer (Desktop & Mobile) ---------------- */
 .sidebar {
-  position: relative;
-  width: var(--sidebar-width);
-  flex-shrink: 0;
-  height: 100%;
-  background: var(--vibrancy-bg);
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  bottom: 14px;
+  width: min(286px, 84vw);
+  height: auto;
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  background-image: var(--glass-specular);
   backdrop-filter: var(--vibrancy-blur);
   -webkit-backdrop-filter: var(--vibrancy-blur);
-  border-right: 1px solid var(--vibrancy-border);
-  box-shadow: var(--vibrancy-highlight);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
   user-select: none;
-  z-index: 30;
+  z-index: 45;
   overflow: hidden;
+  transform: translateX(-115%);
   transition: transform var(--dur-slow) var(--ease-calm);
+}
+
+.sidebar.open {
+  transform: translateX(0);
 }
 
 .sidebar-top {
@@ -407,7 +463,7 @@ button {
   height: 28px;
   border-radius: 8px;
   background: var(--accent-today);
-  color: #FFFFFF;
+  color: var(--accent-today-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -545,7 +601,7 @@ button {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg-canvas);
+  background: transparent;
 }
 
 .mobile-header {
@@ -752,18 +808,12 @@ button {
   }
 
   .sidebar {
-    position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
+    border-radius: 0 22px 22px 0;
     width: min(292px, 84vw);
-    transform: translateX(-104%);
-    box-shadow: var(--shadow-lg);
     padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
   }
 
   .ios-page-body {
@@ -3843,7 +3893,7 @@ button {
 
 .calendar-today-btn:hover {
   background: var(--accent-today);
-  color: #FFFFFF;
+  color: var(--accent-today-fg);
 }
 
 .calendar-weekdays {
@@ -3915,7 +3965,7 @@ button {
 
 .calendar-cell.selected .calendar-day-num {
   background: var(--accent-today);
-  color: #FFFFFF;
+  color: var(--accent-today-fg);
   font-weight: 700;
 }
 
@@ -4214,18 +4264,23 @@ button {
 
 #sidebar-nav .motion-pill-mask-inner .nav-item,
 #sidebar-nav .motion-pill-mask-inner .nav-item.active {
-  color: #FFFFFF !important;
+  color: var(--accent-today-fg) !important;
   font-weight: 600 !important;
   background: transparent !important;
 }
 
 #sidebar-nav .motion-pill-mask-inner .ios-circle-badge {
+  background: rgba(7, 29, 22, 0.16) !important;
+  color: var(--accent-today-fg) !important;
+}
+
+html[data-theme='light'] #sidebar-nav .motion-pill-mask-inner .ios-circle-badge {
   background: rgba(255, 255, 255, 0.24) !important;
-  color: #FFFFFF !important;
 }
 
 #sidebar-nav .motion-pill-mask-inner .nav-item-count {
-  color: rgba(255, 255, 255, 0.92) !important;
+  color: var(--accent-today-fg) !important;
+  opacity: 0.86;
 }
 
 .mode-switcher[data-motion-host] > .mode-btn,
@@ -4259,7 +4314,7 @@ button {
 }
 
 .ios-quick-pills .motion-pill-mask-inner .ios-quick-pill {
-  color: #FFFFFF !important;
+  color: var(--accent-today-fg) !important;
   background: transparent !important;
 }
 
@@ -4306,6 +4361,19 @@ html[data-theme='dark'] .meniscus-dock {
   filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.65));
 }
 
+.meniscus-glass-backing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--glass-bg-strong);
+  background-image: var(--glass-specular);
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  clip-path: url(#meniscus-bar-clip);
+  -webkit-clip-path: url(#meniscus-bar-clip);
+}
+
 .meniscus-bar-svg {
   position: absolute;
   inset: 0;
@@ -4317,21 +4385,21 @@ html[data-theme='dark'] .meniscus-dock {
 }
 
 .meniscus-bar-fill {
-  fill: #1C1C1E;
+  fill: rgba(214, 247, 232, 0.04);
 }
 
 .meniscus-bar-stroke {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 1;
+  stroke: url(#meniscus-rim-grad);
+  stroke-width: 1.25;
 }
 
 html[data-theme='light'] .meniscus-bar-fill {
-  fill: #FFFFFF;
+  fill: rgba(255, 255, 255, 0.14);
 }
 
 html[data-theme='light'] .meniscus-bar-stroke {
-  stroke: rgba(60, 60, 67, 0.14);
+  stroke: rgba(255, 255, 255, 0.85);
 }
 
 .meniscus-goo-svg {
@@ -4347,13 +4415,13 @@ html[data-theme='light'] .meniscus-bar-stroke {
 }
 
 .meniscus-goo-neck {
-  fill: #1C1C1E;
+  fill: rgba(14, 59, 46, 0.52);
   opacity: 0;
   transition: opacity 90ms linear;
 }
 
 html[data-theme='light'] .meniscus-goo-neck {
-  fill: #FFFFFF;
+  fill: rgba(255, 255, 255, 0.68);
 }
 
 .meniscus-bead {
@@ -4404,20 +4472,20 @@ html[data-theme='light'] .meniscus-goo-neck {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(214, 247, 232, 0.56);
   transition: color 160ms var(--ease-calm);
 }
 
 html[data-theme='light'] .meniscus-tab {
-  color: #8E8E93;
+  color: #2E7D5B;
 }
 
 .meniscus-tab:hover {
-  color: rgba(255, 255, 255, 0.88);
+  color: #D6F7E8;
 }
 
 html[data-theme='light'] .meniscus-tab:hover {
-  color: #000000;
+  color: #071D16;
 }
 
 .meniscus-tab-icon {
@@ -4450,14 +4518,14 @@ html[data-theme='light'] .meniscus-tab:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: rgba(255, 255, 255, 0.92);
+  color: #D6F7E8;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 160ms var(--ease-calm), transform 180ms var(--ease-calm);
 }
 
 html[data-theme='light'] .meniscus-tab-label {
-  color: #000000;
+  color: #071D16;
 }
 
 .meniscus-tab.is-active .meniscus-tab-label {
@@ -4480,6 +4548,1222 @@ html[data-theme='light'] .meniscus-tab-label {
   }
 }
 
+/* ==========================================================================
+   Pinvale × Midnight Emerald — Floating Liquid Glass Header & Surfaces
+   ========================================================================== */
+
+.pinvale-floating-header {
+  position: sticky;
+  top: 12px;
+  z-index: 22;
+  width: min(var(--content-max-width), calc(100% - 40px));
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: var(--glass-bg) !important;
+  background-image: var(--glass-specular) !important;
+  backdrop-filter: var(--vibrancy-blur) !important;
+  -webkit-backdrop-filter: var(--vibrancy-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.pinvale-floating-header .ios-sticky-header-inner {
+  padding: 8px 14px;
+  gap: 12px;
+}
+
+.pinvale-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pinvale-brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--accent-today);
+  color: var(--accent-today-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(94, 190, 151, 0.34);
+}
+
+.brand-logo-dot svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pinvale-floating-header .ios-large-title {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.pinvale-floating-header .ios-header-sub {
+  font-size: 11.5px;
+  opacity: 0.84;
+}
+
+.glass-util-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.glass-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 150ms var(--ease-spring), background 140ms var(--ease-calm), border-color 140ms;
+}
+
+.glass-icon-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-today);
+  transform: translateY(-1px);
+}
+
+.glass-icon-btn.has-sync-dot .sheets-status-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 1.5px var(--bg-canvas);
+}
+
+.pinvale-stage-body {
+  padding-top: 20px !important;
+}
+
+/* Compact Smart Filter Pills inside Agenda Card */
+.agenda-smart-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 14px 4px;
+}
+
+.agenda-smart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 140ms var(--ease-calm);
+}
+
+.agenda-smart-pill span {
+  opacity: 0.78;
+}
+
+.agenda-smart-pill:hover {
+  border-color: var(--accent-today);
+  color: var(--text-primary);
+}
+
+.agenda-smart-pill.active {
+  background: var(--accent-today);
+  border-color: var(--accent-today);
+  color: var(--accent-today-fg);
+}
+
+.agenda-smart-pill.warn.active {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #FFFFFF;
+}
+
+/* Top Navigation Pill Strip inside Sticky Header */
+.pinvale-top-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(214, 247, 232, 0.10);
+}
+
+.pinvale-top-tabs[data-motion-host] > .motion-pill {
+  background: var(--accent-today);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(94, 190, 151, 0.32);
+}
+
+.pinvale-top-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 150ms var(--ease-calm);
+}
+
+.pinvale-top-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pinvale-top-tab:hover {
+  color: var(--text-primary);
+}
+
+.pinvale-top-tabs[data-motion-mask='true'] > .pinvale-top-tab.active {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.pinvale-top-tabs .motion-pill-mask-inner .pinvale-top-tab {
+  color: var(--accent-today-fg) !important;
+  background: transparent !important;
+}
+
+@media (max-width: 1080px) {
+  .pinvale-top-tabs {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pinvale-floating-header {
+    width: calc(100% - 20px);
+    margin-top: 8px;
+    border-radius: 18px;
+  }
+
+  .desktop-drawer-btn,
+  .pinvale-floating-header .glass-util-group {
+    display: none;
+  }
+
+  .pinvale-floating-header .pinvale-brand-title-row {
+    display: none;
+  }
+}
+
+/* Liquid Glass Refraction on Desk Pad, Torn Sheet, Agenda, Mini Focus, Week, Pinboard & Dial */
+.desk-pad-card,
+.tear-sheet-card,
+.day-agenda-card,
+.mini-focus-card,
+.week-notebook,
+.pinboard-surface,
+.focus-dial-card,
+.focus-control-card,
+.kanban-col,
+.ios-grouped-card {
+  background: var(--glass-bg) !important;
+  background-image: var(--glass-specular) !important;
+  backdrop-filter: var(--vibrancy-blur);
+  -webkit-backdrop-filter: var(--vibrancy-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+/* Tactile Pinvale Desk Pad Angle & Subtle Paper Stack Depth */
+.desk-pad-card,
+.tear-sheet-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 26px 22px 22px;
+  overflow: hidden;
+  transition: transform 240ms var(--ease-calm), box-shadow 240ms var(--ease-calm);
+}
+
+@media (min-width: 960px) {
+  .desk-pad-card {
+    transform: rotate(-0.55deg);
+  }
+  .desk-pad-card:hover {
+    transform: rotate(0deg);
+  }
+}
+
+.pad-spiral-rings {
+  position: absolute;
+  top: 7px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.pad-ring {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  border: 2px solid var(--emerald-600);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.desk-pad-card .calendar-title-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pad-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--dur-fast) var(--ease-calm);
+}
+
+.pad-mode-btn:hover {
+  border-color: var(--accent-today);
+  color: var(--text-primary);
+}
+
+.desk-pad-card .calendar-cell {
+  min-height: 62px;
+  justify-content: flex-start;
+  padding: 6px 4px;
+  border-radius: 11px;
+}
+
+.cal-mini-note {
+  display: block;
+  width: 100%;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--note-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Torn Day Sheet Card */
+.tear-sheet-card {
+  padding-bottom: 28px;
+}
+
+.tear-sheet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tear-sheet-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tear-sheet-body {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tear-sheet-date-col {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: var(--bg-deskpad-alt);
+  border: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.tear-sheet-month {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tear-sheet-daynum {
+  font-family: var(--font-display);
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin: 6px 0 4px;
+}
+
+.tear-sheet-weekday {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-today);
+}
+
+.tear-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.tear-sheet-empty {
+  padding: 28px 16px;
+  border: 1.5px dashed var(--border-hairline);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.tear-edge-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Dashboard Right Column Stack (Today Card + Mini Focus Card) */
+.dashboard-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.day-agenda-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.day-agenda-num-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent-today);
+  color: var(--accent-today-fg);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mini-focus-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--bg-deskpad);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.mini-focus-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-focus-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mini-focus-time {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.mini-focus-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-focus-open-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--dur-fast) var(--ease-calm);
+}
+
+.mini-focus-open-btn:hover {
+  border-color: var(--accent-today);
+  color: var(--text-primary);
+}
+
+.mini-focus-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-today);
+  color: var(--accent-today-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(94, 190, 151, 0.30);
+  transition: transform var(--dur-fast) var(--ease-spring), background var(--dur-fast) var(--ease-calm);
+}
+
+.mini-focus-play-btn:hover {
+  transform: scale(1.06);
+  background: var(--accent-today-hover);
+}
+
+/* ==========================================================================
+   2. Week Planner View — 2-Page Open Spiral Notebook
+   ========================================================================== */
+.week-notebook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
+  background: var(--bg-deskpad);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.week-page {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.week-spine {
+  background: var(--bg-deskpad-alt);
+  border-left: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.week-spine-coil {
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--emerald-400);
+  background: var(--bg-canvas);
+}
+
+.week-day-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  transition: background var(--dur-fast) var(--ease-calm);
+}
+
+.week-day-row.is-today {
+  background: var(--accent-today-soft);
+}
+
+.week-day-row.drop-target-active {
+  outline: 2px dashed var(--accent-today);
+}
+
+.week-day-margin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.week-day-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.week-day-row.is-today .week-day-num {
+  color: var(--accent-today);
+}
+
+.week-day-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.week-day-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--border-hairline) 27px,
+    var(--border-hairline) 28px
+  );
+  padding-bottom: 4px;
+}
+
+.week-task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+
+.week-task-item:hover {
+  background: var(--bg-hover);
+}
+
+.week-check {
+  width: 17px !important;
+  height: 17px !important;
+  flex-shrink: 0;
+}
+
+.week-task-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.week-task-item.is-done .week-task-title {
+  text-decoration: line-through;
+  opacity: 0.52;
+}
+
+.week-pin-dot {
+  color: var(--accent-orange);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.week-empty-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.65;
+  padding: 2px 4px;
+}
+
+.week-inline-add {
+  margin-top: 2px;
+}
+
+.week-inline-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  padding: 3px 4px;
+}
+
+.week-inline-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.week-progress-footer {
+  margin-top: auto;
+  padding: 14px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.week-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.week-progress-meta strong {
+  color: var(--accent-today);
+}
+
+.week-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.week-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald-600), var(--emerald-400));
+  transition: width 260ms var(--ease-calm);
+}
+
+/* ==========================================================================
+   3. Pinboard View — Emerald Textured Corkboard + Sticky Notes
+   ========================================================================== */
+.pinboard-surface {
+  background-color: var(--bg-pinboard);
+  background-image: radial-gradient(rgba(94, 190, 151, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.pinboard-quick-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: var(--bg-deskpad);
+  border: 1px solid var(--border-hairline);
+}
+
+.pinboard-quick-icon {
+  color: var(--accent-today);
+  display: inline-flex;
+}
+
+.pinboard-quick-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.pinboard-quick-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.pinboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.sticky-note {
+  position: relative;
+  padding: 20px 15px 14px;
+  border-radius: 8px 14px 12px 10px;
+  color: var(--note-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-calm), opacity 180ms var(--ease-calm);
+}
+
+.note-mint  { background: var(--note-mint); }
+.note-sage  { background: var(--note-sage); }
+.note-cream { background: var(--note-cream); }
+.note-sky   { background: var(--note-sky); }
+.note-rose  { background: var(--note-rose); }
+
+.sticky-note:nth-child(4n+1) { transform: rotate(-1.1deg); }
+.sticky-note:nth-child(4n+2) { transform: rotate(0.9deg); }
+.sticky-note:nth-child(4n+3) { transform: rotate(-0.6deg); }
+.sticky-note:nth-child(4n+4) { transform: rotate(1.2deg); }
+
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.34);
+  z-index: 2;
+}
+
+.sticky-note.selected {
+  outline: 2.5px solid var(--emerald-400);
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.sticky-note.completed-note {
+  opacity: 0.7;
+  filter: saturate(0.7);
+}
+
+.sticky-pushpin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pushpin-head {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D6F7E8, #2E7D5B 70%, #071D16 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.42);
+}
+
+.sticky-pushpin.is-pinned .pushpin-head {
+  background: radial-gradient(circle at 35% 30%, #FEF3C7, #F59E0B 68%, #92400E 100%);
+}
+
+.pushpin-needle {
+  width: 2px;
+  height: 4px;
+  background: rgba(7, 29, 22, 0.55);
+}
+
+.sticky-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sticky-check {
+  width: 19px !important;
+  height: 19px !important;
+  border-color: rgba(7, 29, 22, 0.45) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.sticky-check.checked {
+  background: #174D38 !important;
+  border-color: #174D38 !important;
+  color: #D6F7E8 !important;
+}
+
+.sticky-pin-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(7, 29, 22, 0.45);
+  transition: background 140ms, color 140ms;
+}
+
+.sticky-pin-btn:hover,
+.sticky-pin-btn.pinned {
+  background: rgba(7, 29, 22, 0.12);
+  color: #071D16;
+}
+
+.sticky-note-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--note-ink);
+  word-break: break-word;
+}
+
+.sticky-note.completed-note .sticky-note-title {
+  text-decoration: line-through;
+}
+
+.sticky-note-excerpt {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--note-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sticky-note-prog {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(7, 29, 22, 0.14);
+  overflow: hidden;
+}
+
+.sticky-note-prog > span {
+  display: block;
+  height: 100%;
+  background: #174D38;
+  border-radius: 999px;
+}
+
+.sticky-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.sticky-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(7, 29, 22, 0.08);
+  color: var(--note-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sticky-meta-chip.urgent {
+  background: rgba(225, 29, 72, 0.16);
+  color: #9F1239;
+}
+
+.pinboard-completed-drawer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.pinboard-completed-drawer summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   4. Focus Timer View — Mechanical Rotary Dial & Session Log
+   ========================================================================== */
+.focus-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.05fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.focus-dial-card,
+.focus-control-card {
+  background: var(--bg-deskpad);
+  border: 1px solid var(--border-card);
+  border-radius: 22px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-dial-card {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.focus-dial {
+  position: relative;
+  width: min(290px, 74vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-deskpad-alt);
+  border: 8px solid var(--emerald-800);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  user-select: none;
+}
+
+html[data-theme='light'] .focus-dial {
+  border-color: var(--emerald-600);
+}
+
+.focus-dial-wedge {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.focus-dial-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dial-tick {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 1.5px;
+  height: 7px;
+  margin-left: -0.75px;
+  background: var(--text-muted);
+  opacity: 0.45;
+  transform-origin: 50% calc(min(290px, 74vw) / 2 - 15px);
+}
+
+.dial-tick.major {
+  width: 2.5px;
+  height: 12px;
+  opacity: 0.9;
+  background: var(--text-primary);
+}
+
+.focus-dial-nums {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dial-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.focus-dial-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--emerald-400), var(--emerald-600) 70%, var(--emerald-900) 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  pointer-events: none;
+  transition: transform 180ms var(--ease-calm);
+}
+
+.focus-knob-bar {
+  width: 4px;
+  height: 22px;
+  border-radius: 999px;
+  background: #D6F7E8;
+  box-shadow: 0 0 8px rgba(214, 247, 232, 0.7);
+}
+
+.focus-dial-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.focus-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.focus-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.focus-status-badge.running {
+  background: var(--accent-today-soft);
+  border-color: var(--accent-today);
+  color: var(--accent-today);
+}
+
+.focus-presets {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.focus-preset-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) var(--ease-calm);
+}
+
+.focus-preset-btn.active,
+.focus-preset-btn:hover {
+  background: var(--accent-today);
+  border-color: var(--accent-today);
+  color: var(--accent-today-fg);
+}
+
+.focus-readout {
+  font-family: var(--font-display);
+  font-size: clamp(50px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin: 18px 0 16px;
+}
+
+.focus-working-on {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.focus-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.focus-main-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 11px 18px;
+}
+
+.focus-recent-box {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.focus-recent-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.focus-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.focus-session-title {
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.focus-session-mins {
+  color: var(--accent-today);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.focus-sessions-empty {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 920px) {
+  .week-notebook,
+  .focus-stage,
+  .tear-sheet-body {
+    grid-template-columns: 1fr;
+  }
+
+  .week-spine {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .desk-pad-card .calendar-cell {
+    min-height: 46px;
+  }
+
+  .cal-mini-note {
+    display: none;
+  }
+
+  .pinboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 12px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4497,7 +5781,7 @@ html[data-theme='light'] .meniscus-tab-label {
             </div>
             <span class="brand-name">Fanstodo</span>
           </div>
-          <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Tutup navigasi">
+          <button id="sidebar-close-btn" class="icon-btn" type="button" aria-label="Tutup navigasi">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -4851,7 +6135,7 @@ html[data-theme='light'] .meniscus-tab-label {
           <div class="shortcut-item"><span>Buka detail tugas</span><kbd>Enter</kbd></div>
           <div class="shortcut-item"><span>Selesaikan tugas</span><kbd>Space</kbd></div>
           <div class="shortcut-item"><span>Batalkan aksi (Undo)</span><kbd>Ctrl Z</kbd></div>
-          <div class="shortcut-item"><span>Dashboard / To Do</span><kbd>1 – 2</kbd></div>
+          <div class="shortcut-item"><span>Kalender / Minggu / Pinboard / Fokus</span><kbd>1 – 4</kbd></div>
           <div class="shortcut-item"><span>Tutup panel / modal</span><kbd>Esc</kbd></div>
         </div>
       </div>
@@ -5011,6 +6295,27 @@ html[data-theme='light'] .meniscus-tab-label {
     var delta = (8 - day) % 7;
     if (delta === 0) delta = 7;
     return addDaysISO(todayISO(), delta);
+  }
+
+  function getWeekRangeDates(weekOffset) {
+    var off = typeof weekOffset === 'number' ? weekOffset : 0;
+    var now = new Date();
+    var mondayOffset = (now.getDay() + 6) % 7;
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + off * 7);
+    var days = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      days.push({
+        iso: toISODate(d),
+        dayShort: DAY_SHORT_ID[d.getDay()],
+        dayFull: DAY_FULL_ID[d.getDay()],
+        dateNum: d.getDate(),
+        monthShort: MONTH_SHORT_ID[d.getMonth()],
+        monthFull: MONTH_FULL_ID[d.getMonth()],
+        year: d.getFullYear()
+      });
+    }
+    return days;
   }
 
   function formatLiveHeaderClock(d) {
@@ -5180,6 +6485,15 @@ html[data-theme='light'] .meniscus-tab-label {
     repeat: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
     lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+    week: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h6a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H2z"/><path d="M22 6h-6a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h7z"/></svg>',
+    pinboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M8 14h8"/></svg>',
+    focus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>',
+    play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    pause: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+    reset: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+    tearSheet: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v17l-2.5-1.5L15 20l-3-1.5L9 20l-2.5-1.5L4 20Z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg>',
+    menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>',
+    settings: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     arrowRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
   };
 
@@ -5204,6 +6518,7 @@ html[data-theme='light'] .meniscus-tab-label {
     diffDays: diffDays,
     getWeekendISO: getWeekendISO,
     getNextMondayISO: getNextMondayISO,
+    getWeekRangeDates: getWeekRangeDates,
     formatTodayHeader: formatTodayHeader,
     formatLiveHeaderClock: formatLiveHeaderClock,
     formatShortDate: formatShortDate,
@@ -5655,8 +6970,10 @@ html[data-theme='light'] .meniscus-tab-label {
 
   var nowInit = new Date();
   var ui = {
-    activeView: 'dashboard', // 'dashboard' | 'todo'
-    displayMode: 'list',     // 'list' | 'board' (only changes when user clicks Daftar | Papan in To Do)
+    activeView: 'dashboard', // 'dashboard' (Calendar) | 'week' | 'todo' (Pinboard/Board/List) | 'focus'
+    displayMode: 'pinboard', // 'pinboard' | 'board' | 'list'
+    calendarSubMode: 'month', // 'month' | 'sheet'
+    weekOffset: 0,
     calendarYear: nowInit.getFullYear(),
     calendarMonth: nowInit.getMonth(), // 0..11
     selectedDate: U.todayISO(),
@@ -6574,9 +7891,19 @@ html[data-theme='light'] .meniscus-tab-label {
   }
 
   /* ---------------- Navigation, Calendar, & Filter UI Setters ---------------- */
+  var VALID_VIEWS = ['dashboard', 'week', 'todo', 'focus'];
+  function sanitizeViewKey(viewKey) {
+    return VALID_VIEWS.indexOf(viewKey) !== -1 ? viewKey : 'dashboard';
+  }
+
+  function sanitizeDisplayMode(mode) {
+    if (mode === 'board') return 'board';
+    if (mode === 'list') return 'list';
+    return 'pinboard';
+  }
+
   function setActiveView(viewKey) {
-    var target = viewKey === 'todo' ? 'todo' : 'dashboard';
-    ui.activeView = target;
+    ui.activeView = sanitizeViewKey(viewKey);
     ui.focusedTaskId = null;
     ui.addingKanbanCol = false;
     notify({ source: 'nav' });
@@ -6585,14 +7912,17 @@ html[data-theme='light'] .meniscus-tab-label {
   function navigate(opts) {
     var o = opts || {};
     if (o.displayMode !== undefined) {
-      ui.displayMode = o.displayMode === 'board' ? 'board' : 'list';
+      ui.displayMode = sanitizeDisplayMode(o.displayMode);
     }
     if (o.due !== undefined) ui.filterDue = o.due;
     if (o.projectId !== undefined) ui.filterProjectId = o.projectId;
     if (o.areaId !== undefined) ui.filterAreaId = o.areaId;
     if (o.label !== undefined) ui.filterLabel = o.label;
+    if (o.calendarSubMode !== undefined) {
+      ui.calendarSubMode = o.calendarSubMode === 'sheet' ? 'sheet' : 'month';
+    }
     if (o.activeView !== undefined) {
-      ui.activeView = o.activeView === 'todo' ? 'todo' : 'dashboard';
+      ui.activeView = sanitizeViewKey(o.activeView);
     }
     ui.focusedTaskId = null;
     ui.addingKanbanCol = false;
@@ -6600,9 +7930,24 @@ html[data-theme='light'] .meniscus-tab-label {
   }
 
   function setDisplayMode(mode) {
-    ui.displayMode = mode === 'board' ? 'board' : 'list';
+    ui.displayMode = sanitizeDisplayMode(mode);
     ui.addingKanbanCol = false;
     notify({ source: 'mode' });
+  }
+
+  function setCalendarSubMode(subMode) {
+    ui.calendarSubMode = subMode === 'sheet' ? 'sheet' : 'month';
+    notify({ source: 'calendar' });
+  }
+
+  function shiftWeek(delta) {
+    ui.weekOffset += (parseInt(delta, 10) || 0);
+    notify({ source: 'week' });
+  }
+
+  function jumpWeekCurrent() {
+    ui.weekOffset = 0;
+    notify({ source: 'week' });
   }
 
   function setCalendarMonth(year, month) {
@@ -7365,6 +8710,9 @@ html[data-theme='light'] .meniscus-tab-label {
     setActiveView: setActiveView,
     navigate: navigate,
     setDisplayMode: setDisplayMode,
+    setCalendarSubMode: setCalendarSubMode,
+    shiftWeek: shiftWeek,
+    jumpWeekCurrent: jumpWeekCurrent,
     setCalendarMonth: setCalendarMonth,
     shiftCalendarMonth: shiftCalendarMonth,
     jumpCalendarToday: jumpCalendarToday,
@@ -7837,6 +9185,228 @@ html[data-theme='light'] .meniscus-tab-label {
 })(window);
 
 /* ==========================================================================
+   Fanstodo Focus Timer — Mechanical Dial & Session History (Pinvale-inspired)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Fanstodo = (global.Fanstodo = global.Fanstodo || {});
+  var SESSIONS_KEY = 'fanstodo_focus_sessions_v1';
+  var MAX_SESSIONS = 12;
+
+  var state = {
+    durationSec: 25 * 60,
+    remainingSec: 25 * 60,
+    running: false,
+    linkedTaskId: '',
+    sessions: []
+  };
+
+  var timerId = null;
+  var listeners = [];
+
+  function loadSessions() {
+    try {
+      var raw = localStorage.getItem(SESSIONS_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) state.sessions = parsed.slice(0, MAX_SESSIONS);
+    } catch (e) {}
+  }
+
+  function saveSessions() {
+    try {
+      localStorage.setItem(SESSIONS_KEY, JSON.stringify(state.sessions.slice(0, MAX_SESSIONS)));
+    } catch (e) {}
+  }
+
+  function notify() {
+    listeners.forEach(function (fn) {
+      try { fn(getState()); } catch (e) {}
+    });
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function formatClock(sec) {
+    var safe = Math.max(0, Math.round(sec));
+    var m = Math.floor(safe / 60);
+    var s = safe % 60;
+    return pad2(m) + ':' + pad2(s);
+  }
+
+  function playChime() {
+    try {
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.7);
+    } catch (e) {}
+  }
+
+  function syncLiveElements() {
+    var clockStr = formatClock(state.remainingSec);
+    var deg = Math.max(0, Math.min(360, (state.remainingSec / 3600) * 360));
+
+    var readout = document.getElementById('focus-readout');
+    if (readout) readout.textContent = clockStr;
+
+    var dialWedge = document.getElementById('focus-dial-wedge');
+    if (dialWedge) {
+      dialWedge.style.background =
+        'conic-gradient(var(--accent-today) 0deg ' + deg.toFixed(1) + 'deg, transparent ' + deg.toFixed(1) + 'deg 360deg)';
+    }
+
+    var dialKnob = document.getElementById('focus-dial-knob');
+    if (dialKnob) {
+      dialKnob.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+    }
+
+    var miniTime = document.getElementById('mini-focus-time');
+    if (miniTime) miniTime.textContent = clockStr;
+
+    var miniStatus = document.getElementById('mini-focus-status');
+    if (miniStatus) {
+      miniStatus.textContent = state.running
+        ? 'Sesi berjalan'
+        : (state.remainingSec < state.durationSec ? 'Dijeda' : 'Sesi fokus');
+    }
+  }
+
+  function completeSession() {
+    stopInterval();
+    state.running = false;
+    state.remainingSec = 0;
+
+    var mins = Math.max(1, Math.round(state.durationSec / 60));
+    var taskTitle = 'Sesi Bebas';
+    if (state.linkedTaskId && Fanstodo.Store) {
+      var task = Fanstodo.Store.getTask(state.linkedTaskId);
+      if (task) taskTitle = task.title;
+    }
+
+    state.sessions.unshift({
+      id: 'fs_' + Date.now(),
+      minutes: mins,
+      taskTitle: taskTitle,
+      completedAt: new Date().toISOString()
+    });
+    state.sessions = state.sessions.slice(0, MAX_SESSIONS);
+    saveSessions();
+    playChime();
+
+    if (Fanstodo.Interactions && Fanstodo.Interactions.showToast) {
+      Fanstodo.Interactions.showToast('Sesi fokus ' + mins + ' menit selesai!');
+    }
+    state.remainingSec = state.durationSec;
+    syncLiveElements();
+    notify();
+  }
+
+  function stopInterval() {
+    if (timerId) {
+      global.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function start() {
+    if (state.running) return;
+    if (state.remainingSec <= 0) state.remainingSec = state.durationSec;
+    state.running = true;
+    stopInterval();
+    timerId = global.setInterval(function () {
+      if (!state.running) return;
+      state.remainingSec = Math.max(0, state.remainingSec - 1);
+      if (state.remainingSec <= 0) {
+        completeSession();
+      } else {
+        syncLiveElements();
+      }
+    }, 1000);
+    syncLiveElements();
+    notify();
+  }
+
+  function pause() {
+    if (!state.running) return;
+    state.running = false;
+    stopInterval();
+    syncLiveElements();
+    notify();
+  }
+
+  function toggle() {
+    if (state.running) pause();
+    else start();
+  }
+
+  function reset() {
+    stopInterval();
+    state.running = false;
+    state.remainingSec = state.durationSec;
+    syncLiveElements();
+    notify();
+  }
+
+  function setMinutes(mins) {
+    var safeMins = Math.max(1, Math.min(60, Math.round(Number(mins) || 25)));
+    stopInterval();
+    state.running = false;
+    state.durationSec = safeMins * 60;
+    state.remainingSec = safeMins * 60;
+    syncLiveElements();
+    notify();
+  }
+
+  function setLinkedTask(taskId) {
+    state.linkedTaskId = taskId || '';
+    notify();
+  }
+
+  function getState() {
+    return {
+      durationSec: state.durationSec,
+      remainingSec: state.remainingSec,
+      running: state.running,
+      linkedTaskId: state.linkedTaskId,
+      sessions: state.sessions.slice()
+    };
+  }
+
+  function subscribe(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  }
+
+  loadSessions();
+
+  Fanstodo.Focus = {
+    start: start,
+    pause: pause,
+    toggle: toggle,
+    reset: reset,
+    setMinutes: setMinutes,
+    setLinkedTask: setLinkedTask,
+    getState: getState,
+    subscribe: subscribe,
+    formatClock: formatClock,
+    syncLiveElements: syncLiveElements
+  };
+})(window);
+
+/* ==========================================================================
    Fanstodo Elastic Pill Motion — Leading-Edge-First ClipPath Engine
    "the leading edge goes first, the trailing edge catches up"
    Includes atomic clipped text-mask mirror for zero-flicker high-contrast text.
@@ -8107,11 +9677,11 @@ html[data-theme='light'] .meniscus-tab-label {
   var S = Fanstodo.Store;
 
   var TABS = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'dashboard', rgb: [132, 204, 22], fg: '#052E16' },
-    { id: 'list',      label: 'Daftar',    icon: 'listMode',  rgb: [250, 204, 21], fg: '#422006' },
-    { id: 'today',     label: 'Hari Ini',  icon: 'today',     rgb: [251, 146, 60], fg: '#431407' },
-    { id: 'board',     label: 'Papan',     icon: 'boardMode', rgb: [56, 189, 248], fg: '#082F49' },
-    { id: 'upcoming',  label: 'Terjadwal', icon: 'upcoming',  rgb: [244, 63, 94],  fg: '#FFFFFF' }
+    { id: 'dashboard', label: 'Kalender', icon: 'dashboard', rgb: [94, 190, 151],  fg: '#071D16' },
+    { id: 'week',      label: 'Minggu',   icon: 'week',      rgb: [46, 204, 143],  fg: '#052E16' },
+    { id: 'pinboard',  label: 'Pinboard', icon: 'pinboard',  rgb: [250, 204, 21],  fg: '#422006' },
+    { id: 'board',     label: 'Papan',    icon: 'boardMode', rgb: [110, 231, 183], fg: '#064E3B' },
+    { id: 'focus',     label: 'Fokus',    icon: 'focus',     rgb: [214, 247, 232], fg: '#071D16' }
   ];
 
   var BAR_HEIGHT = 60;
@@ -8235,25 +9805,27 @@ html[data-theme='light'] .meniscus-tab-label {
 
   function resolveTabIdxFromStore() {
     var ui = S.getUI();
-    if (ui.activeView !== 'todo') return 0; // Dashboard
-    if (ui.displayMode === 'board') return 3; // Papan
-    if (ui.filterDue === 'today') return 2; // Hari Ini
-    if (ui.filterDue === 'upcoming') return 4; // Terjadwal
-    return 1; // Daftar
+    if (ui.activeView === 'week') return 1;
+    if (ui.activeView === 'focus') return 4;
+    if (ui.activeView === 'todo') {
+      if (ui.displayMode === 'board') return 3;
+      return 2; // Pinboard / Daftar
+    }
+    return 0; // Kalender (Dashboard)
   }
 
   function applyTabAction(idx) {
     var tab = TABS[idx] || TABS[0];
     if (tab.id === 'dashboard') {
       S.navigate({ activeView: 'dashboard' });
-    } else if (tab.id === 'list') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'all', projectId: null, areaId: null });
-    } else if (tab.id === 'today') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'today', projectId: null, areaId: null });
+    } else if (tab.id === 'week') {
+      S.navigate({ activeView: 'week' });
+    } else if (tab.id === 'pinboard') {
+      S.navigate({ activeView: 'todo', displayMode: 'pinboard', due: 'all', projectId: null, areaId: null });
     } else if (tab.id === 'board') {
       S.navigate({ activeView: 'todo', displayMode: 'board', due: 'all', projectId: null, areaId: null });
-    } else if (tab.id === 'upcoming') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'upcoming', projectId: null, areaId: null });
+    } else if (tab.id === 'focus') {
+      S.navigate({ activeView: 'focus' });
     }
   }
 
@@ -8289,6 +9861,7 @@ html[data-theme='light'] .meniscus-tab-label {
 
     var d = buildBarPath(state.width, BAR_HEIGHT, bx, state.meltDepth);
     dom.barPath.setAttribute('d', d);
+    if (dom.clipPath) dom.clipPath.setAttribute('d', d);
     if (dom.barStroke) dom.barStroke.setAttribute('d', d);
 
     if (dom.gooNeck) {
@@ -8308,10 +9881,12 @@ html[data-theme='light'] .meniscus-tab-label {
     dom.bead.style.transform =
       'translate3d(' + (bx - BEAD_R).toFixed(2) + 'px, ' + beadY.toFixed(2) + 'px, 0) ' +
       'scale(' + scaleX.toFixed(3) + ', ' + scaleY.toFixed(3) + ')';
-    dom.bead.style.background = rgbString(rgb);
+    dom.bead.style.background =
+      'radial-gradient(circle at 32% 24%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.08) 44%, rgba(7,29,22,0.16) 100%), ' +
+      rgbString(rgb);
     dom.bead.style.color = tab.fg;
     dom.bead.style.boxShadow =
-      '0 8px 22px ' + rgbString(rgb, 0.42) + ', inset 0 1px 1px rgba(255,255,255,0.45)';
+      '0 10px 26px ' + rgbString(rgb, 0.48) + ', inset 0 1.5px 1.5px rgba(255,255,255,0.72), inset 0 -2px 4px rgba(7,29,22,0.22)';
 
     if (state.hoverIdx !== hoverIdx || !dom.beadIcon.innerHTML) {
       state.hoverIdx = hoverIdx;
@@ -8420,7 +9995,18 @@ html[data-theme='light'] .meniscus-tab-label {
       '<path class="meniscus-goo-neck"></path>' +
       '</g>' +
       '</svg>' +
+      '<div class="meniscus-glass-backing" aria-hidden="true"></div>' +
       '<svg class="meniscus-bar-svg" aria-hidden="true">' +
+      '<defs>' +
+      '<clipPath id="meniscus-bar-clip" clipPathUnits="userSpaceOnUse">' +
+      '<path class="meniscus-clip-path"></path>' +
+      '</clipPath>' +
+      '<linearGradient id="meniscus-rim-grad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="rgba(214,247,232,0.52)" />' +
+      '<stop offset="48%" stop-color="rgba(94,190,151,0.14)" />' +
+      '<stop offset="100%" stop-color="rgba(214,247,232,0.22)" />' +
+      '</linearGradient>' +
+      '</defs>' +
       '<path class="meniscus-bar-fill"></path>' +
       '<path class="meniscus-bar-stroke"></path>' +
       '</svg>' +
@@ -8438,6 +10024,7 @@ html[data-theme='light'] .meniscus-tab-label {
       gooSvg: root.querySelector('.meniscus-goo-svg'),
       gooNeck: root.querySelector('.meniscus-goo-neck'),
       barPath: root.querySelector('.meniscus-bar-fill'),
+      clipPath: root.querySelector('.meniscus-clip-path'),
       barStroke: root.querySelector('.meniscus-bar-stroke'),
       bead: root.querySelector('#meniscus-bead'),
       beadIcon: root.querySelector('.meniscus-bead-icon'),
@@ -8550,7 +10137,7 @@ html[data-theme='light'] .meniscus-tab-label {
 })(window);
 
 /* ==========================================================================
-   Fanstodo Renderer — Apple Reminders (iOS 18 HIG) Dashboard, Calendar & Kanban
+   Fanstodo Renderer — Pinvale × Midnight Emerald (Calendar, Week, Pinboard, Kanban, Focus)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -8561,22 +10148,102 @@ html[data-theme='light'] .meniscus-tab-label {
 
   function getActiveViewTitle() {
     var ui = S.getUI();
-    if (ui.activeView !== 'todo') return 'Dashboard';
-    if (ui.filterProjectId) {
-      var proj = S.getProject(ui.filterProjectId);
-      if (proj) return proj.title;
+    if (ui.activeView === 'week') return 'Minggu Ini';
+    if (ui.activeView === 'focus') return 'Timer Fokus';
+    if (ui.activeView === 'todo') {
+      if (ui.filterProjectId) {
+        var proj = S.getProject(ui.filterProjectId);
+        if (proj) return proj.title;
+      }
+      if (ui.filterAreaId) {
+        var area = S.getArea(ui.filterAreaId);
+        if (area) return area.name;
+      }
+      if (ui.filterDue === 'today') return 'Hari Ini';
+      if (ui.filterDue === 'upcoming') return 'Terjadwal';
+      if (ui.filterDue === 'overdue') return 'Lewat Tenggat';
+      if (ui.displayMode === 'board') return 'Papan Kanban';
+      if (ui.displayMode === 'list') return 'Daftar Tugas';
+      return 'Pinboard';
     }
-    if (ui.filterAreaId) {
-      var area = S.getArea(ui.filterAreaId);
-      if (area) return area.name;
-    }
-    if (ui.filterDue === 'today') return 'Hari Ini';
-    if (ui.filterDue === 'upcoming') return 'Terjadwal';
-    if (ui.filterDue === 'overdue') return 'Lewat Tenggat';
-    return 'To Do';
+    return 'Kalender';
   }
 
-  /* ---------------- iOS Translucent Sidebar (Smart Lists + Daftar Saya) ---------------- */
+  /* Sticky note pastel tint mapper (harmonized with Midnight Emerald) */
+  function getNoteVariant(task) {
+    var labels = task && task.labels ? task.labels : [];
+    if (labels.indexOf('high') !== -1 || labels.indexOf('bug') !== -1) return 'rose';
+    if (labels.indexOf('waiting') !== -1) return 'cream';
+    if (labels.indexOf('feat') !== -1 || labels.indexOf('design') !== -1) return 'sky';
+    if (labels.indexOf('ready') !== -1 || labels.indexOf('personal') !== -1) return 'sage';
+    if (task && task.pinned) return 'mint';
+    var sum = 0;
+    var id = String((task && task.id) || 'a');
+    for (var i = 0; i < id.length; i++) sum += id.charCodeAt(i);
+    var variants = ['mint', 'cream', 'sky', 'sage', 'rose'];
+    return variants[sum % variants.length];
+  }
+
+  /* ---------------- Shared Pinvale Liquid Glass Top Bar ---------------- */
+  function renderPinvaleTopNav() {
+    var ui = S.getUI();
+    var items = [
+      { key: 'dashboard', label: 'Kalender', icon: U.ICONS.upcoming },
+      { key: 'week',      label: 'Minggu',   icon: U.ICONS.week },
+      { key: 'todo',      label: 'Pinboard', icon: U.ICONS.pinboard },
+      { key: 'focus',     label: 'Fokus',    icon: U.ICONS.focus }
+    ];
+    return (
+      '<nav class="pinvale-top-tabs" data-motion-host="pinvale-top" data-motion-mask="true" aria-label="Navigasi Pinvale">' +
+      items.map(function (it) {
+        var act = ui.activeView === it.key;
+        return (
+          '<button type="button" class="pinvale-top-tab' + (act ? ' active' : '') + '" data-nav="' + it.key + '"' +
+          ' aria-current="' + (act ? 'page' : 'false') + '">' +
+          it.icon + '<span>' + it.label + '</span></button>'
+        );
+      }).join('') +
+      '</nav>'
+    );
+  }
+
+  function renderPinvaleHeader(titleText, subtitleHTML, rightActionsHTML, isTodo) {
+    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    var sheetsSt = Fanstodo.Sheets ? Fanstodo.Sheets.getStatus() : null;
+    var dotClass = sheetsSt && sheetsSt.connected ? (sheetsSt.state || 'synced') : 'disconnected';
+    return (
+      '<header class="ios-sticky-header pinvale-floating-header' + (isTodo ? ' is-todo-header' : '') + '">' +
+      '<div class="ios-sticky-header-inner">' +
+      '<div class="pinvale-header-left">' +
+      '<button type="button" class="glass-icon-btn desktop-drawer-btn" data-open-drawer="true" title="Menu, Proyek &amp; Daftar Pintar" aria-label="Buka drawer navigasi">' +
+      U.ICONS.menu +
+      '</button>' +
+      '<div class="ios-title-block">' +
+      '<div class="pinvale-brand-title-row">' +
+      '<span class="brand-logo-dot" aria-hidden="true">' + U.ICONS.check + '</span>' +
+      '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
+      '</div>' +
+      subtitleHTML +
+      '</div>' +
+      '</div>' +
+      renderPinvaleTopNav() +
+      '<div class="ios-header-actions">' +
+      (rightActionsHTML || '') +
+      '<div class="glass-util-group">' +
+      '<button type="button" class="glass-icon-btn" data-open-search="true" title="Pencarian cepat (Ctrl K)" aria-label="Pencarian cepat">' + U.ICONS.search + '</button>' +
+      '<button type="button" class="glass-icon-btn" data-toggle-theme="true" title="Ganti tema Terang / Gelap" aria-label="Ganti tema">' + (isDark ? U.ICONS.sun : U.ICONS.moon) + '</button>' +
+      '<button type="button" class="glass-icon-btn has-sync-dot" data-open-settings="true" title="Pengaturan, Google Sheets &amp; Backup" aria-label="Pengaturan">' +
+      U.ICONS.settings +
+      '<span class="sheets-status-dot ' + dotClass + '" id="topbar-sync-dot"></span>' +
+      '</button>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</header>'
+    );
+  }
+
+  /* ---------------- Translucent Sidebar (Smart Lists + Daftar Saya) ---------------- */
   function renderSidebar() {
     var navEl = document.getElementById('sidebar-nav');
     var mobileTitleEl = document.getElementById('mobile-header-title');
@@ -8585,7 +10252,11 @@ html[data-theme='light'] .meniscus-tab-label {
     var ui = S.getUI();
     var counts = S.getCounts();
     var isDash = ui.activeView === 'dashboard';
-    var isTodoAll = ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
+    var isWeek = ui.activeView === 'week';
+    var isFocus = ui.activeView === 'focus';
+    var isPinboard = ui.activeView === 'todo' && ui.displayMode === 'pinboard' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
+    var isKanban = ui.activeView === 'todo' && ui.displayMode === 'board' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
+    var isListAll = ui.activeView === 'todo' && ui.displayMode === 'list' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'all';
 
     if (mobileTitleEl) {
       mobileTitleEl.textContent = getActiveViewTitle();
@@ -8597,21 +10268,29 @@ html[data-theme='light'] .meniscus-tab-label {
         ' aria-current="' + (active ? 'page' : 'false') + '">' +
         '<span class="ios-circle-badge" style="background:' + badgeBg + '">' + iconHTML + '</span>' +
         '<span class="nav-item-label">' + U.escapeHTML(label) + '</span>' +
-        '<span class="nav-item-count">' + count + '</span>' +
+        (count !== null && count !== undefined ? '<span class="nav-item-count">' + count + '</span>' : '') +
         '</button>'
       );
     };
 
-    var html = '<div class="nav-section-label">Pintar</div>';
+    var html = '<div class="nav-section-label">Ruang Kerja</div>';
     html += '<div class="nav-group">';
-    html += smartRow('data-nav="dashboard"', 'Dashboard', U.ICONS.dashboard, 'var(--accent-today)', counts.today, isDash);
-    html += smartRow('data-nav="todo"', 'Semua Aktif', U.ICONS.listMode, 'var(--accent-slate)', counts.totalActive, isTodoAll);
-    html += smartRow('data-smart-due="today"', 'Hari Ini', U.ICONS.today, 'var(--accent-today)', counts.today, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'today');
-    html += smartRow('data-smart-due="upcoming"', 'Terjadwal', U.ICONS.upcoming, 'var(--accent-red)', counts.upcoming, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'upcoming');
-    html += smartRow('data-smart-due="overdue"', 'Lewat Tenggat', U.ICONS.flag, 'var(--accent-orange)', counts.overdue, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'overdue');
+    html += smartRow('data-nav="dashboard"', 'Kalender', U.ICONS.upcoming, 'var(--emerald-600)', counts.today, isDash);
+    html += smartRow('data-nav="week"', 'Minggu Ini', U.ICONS.week, '#0D9488', null, isWeek);
+    html += smartRow('data-jump-todo="pinboard"', 'Pinboard', U.ICONS.pinboard, '#D97706', counts.totalActive, isPinboard);
+    html += smartRow('data-jump-todo="board"', 'Papan Kanban', U.ICONS.boardMode, '#2E7D5B', counts.board, isKanban);
+    html += smartRow('data-jump-todo="list"', 'Daftar Semua', U.ICONS.listMode, '#174D38', counts.totalActive, isListAll);
+    html += smartRow('data-nav="focus"', 'Timer Fokus', U.ICONS.focus, '#0F766E', null, isFocus);
     html += '</div>';
 
-    // Daftar Saya (Projects & Areas)
+    html += '<div class="nav-divider"></div>';
+    html += '<div class="nav-section-label">Pintar</div>';
+    html += '<div class="nav-group">';
+    html += smartRow('data-smart-due="today"', 'Hari Ini', U.ICONS.today, 'var(--emerald-600)', counts.today, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'today');
+    html += smartRow('data-smart-due="upcoming"', 'Terjadwal', U.ICONS.upcoming, '#D97706', counts.upcoming, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'upcoming');
+    html += smartRow('data-smart-due="overdue"', 'Lewat Tenggat', U.ICONS.flag, '#E11D48', counts.overdue, ui.activeView === 'todo' && !ui.filterProjectId && !ui.filterAreaId && ui.filterDue === 'overdue');
+    html += '</div>';
+
     var projects = S.getState().projects.filter(function (p) { return p.status === 'active'; })
       .sort(function (a, b) { return a.order - b.order; });
     var areas = S.getState().areas.slice().sort(function (a, b) { return a.order - b.order; });
@@ -8651,31 +10330,25 @@ html[data-theme='light'] .meniscus-tab-label {
 
     navEl.innerHTML = html;
 
-    // Sync Mobile Bottom Navigation active state
-    document.querySelectorAll('#mobile-bottom-nav [data-bottom-nav]').forEach(function (btn) {
-      var target = btn.getAttribute('data-bottom-nav');
-      var isAct = ui.activeView === target;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
-    });
-
     if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
   }
 
-  /* ---------------- Shared Toolbar: Daftar | Papan + Filter ---------------- */
+  /* ---------------- Shared Toolbar: Pinboard | Papan | Daftar + Filter ---------------- */
   function renderViewToolbar(showModeSwitcher) {
     var ui = S.getUI();
-    var isBoard = S.isBoardModeActive();
+    var mode = ui.displayMode || 'pinboard';
     var filterActive = ui.filterOpen || S.hasActiveFilters();
 
     var html = '<div class="view-toolbar">';
     if (showModeSwitcher) {
       html +=
-        '<div class="mode-switcher" data-motion-host="todo-mode" role="tablist" aria-label="Mode tampilan To Do">' +
-        '<button type="button" class="mode-btn' + (!isBoard ? ' active' : '') + '" data-set-mode="list" role="tab" aria-selected="' + (!isBoard) + '">' +
-        U.ICONS.listMode + '<span>Daftar</span></button>' +
-        '<button type="button" class="mode-btn' + (isBoard ? ' active' : '') + '" data-set-mode="board" role="tab" aria-selected="' + isBoard + '">' +
+        '<div class="mode-switcher" data-motion-host="todo-mode" role="tablist" aria-label="Mode tampilan Pinboard dan To Do">' +
+        '<button type="button" class="mode-btn' + (mode === 'pinboard' ? ' active' : '') + '" data-set-mode="pinboard" role="tab" aria-selected="' + (mode === 'pinboard') + '">' +
+        U.ICONS.pinboard + '<span>Pinboard</span></button>' +
+        '<button type="button" class="mode-btn' + (mode === 'board' ? ' active' : '') + '" data-set-mode="board" role="tab" aria-selected="' + (mode === 'board') + '">' +
         U.ICONS.boardMode + '<span>Papan</span></button>' +
+        '<button type="button" class="mode-btn' + (mode === 'list' ? ' active' : '') + '" data-set-mode="list" role="tab" aria-selected="' + (mode === 'list') + '">' +
+        U.ICONS.listMode + '<span>Daftar</span></button>' +
         '</div>';
     }
     html +=
@@ -8746,7 +10419,7 @@ html[data-theme='light'] .meniscus-tab-label {
     return html;
   }
 
-  /* ---------------- Reusable Apple Reminders Task Row ---------------- */
+  /* ---------------- Reusable Task Row ---------------- */
   function renderTaskRow(task, options) {
     var opts = options || {};
     var ui = S.getUI();
@@ -8856,7 +10529,70 @@ html[data-theme='light'] .meniscus-tab-label {
     );
   }
 
-  /* ---------------- Kanban Card & Board Renderer (iOS Column View) ---------------- */
+  /* ---------------- Sticky Note Card (Pinvale Pinboard & Tear Sheet) ---------------- */
+  function renderStickyNote(task, options) {
+    var opts = options || {};
+    var ui = S.getUI();
+    var isCompleting = Boolean(ui.completingIds[task.id]);
+    var isCompleted = task.status === 'completed';
+    var isSelected = ui.selectedTaskId === task.id;
+    var variant = getNoteVariant(task);
+    var safeId = U.escapeHTML(task.id);
+
+    var project = task.projectId ? S.getProject(task.projectId) : null;
+    var area = !project && task.areaId ? S.getArea(task.areaId) : null;
+    var due = !isCompleted ? U.formatDeadlineBadge(task.deadline) : null;
+    var chkTotal = task.checklist.length;
+    var chkDone = task.checklist.filter(function (c) { return c.done; }).length;
+    var pct = chkTotal > 0 ? Math.round((chkDone / chkTotal) * 100) : 0;
+
+    var tags = [];
+    if (due) {
+      tags.push('<span class="sticky-meta-chip' + (due.urgent ? ' urgent' : '') + '">' + U.ICONS.flag + ' ' + U.escapeHTML(due.label) + '</span>');
+    } else if (task.whenDate) {
+      tags.push('<span class="sticky-meta-chip">' + U.escapeHTML(U.formatShortDate(task.whenDate)) + '</span>');
+    }
+    if (project) {
+      tags.push('<span class="sticky-meta-chip"><span class="meta-dot" style="background:' + U.swatchCSS(project.color) + '"></span>' + U.escapeHTML(project.title) + '</span>');
+    } else if (area) {
+      tags.push('<span class="sticky-meta-chip"><span class="meta-dot" style="background:' + U.swatchCSS(area.color) + '"></span>' + U.escapeHTML(area.name) + '</span>');
+    }
+    if (chkTotal > 0) {
+      tags.push('<span class="sticky-meta-chip">' + U.ICONS.checklist + ' ' + chkDone + '/' + chkTotal + '</span>');
+    }
+
+    return (
+      '<article class="sticky-note note-' + variant +
+      (isSelected ? ' selected' : '') +
+      (isCompleting ? ' completing' : '') +
+      (isCompleted ? ' completed-note' : '') +
+      (task.pinned ? ' is-pinned' : '') +
+      '" data-task-id="' + safeId + '"' + (opts.draggable ? ' draggable="true"' : '') + '>' +
+      '<span class="sticky-pushpin' + (task.pinned ? ' is-pinned' : '') + '" aria-hidden="true">' +
+      '<span class="pushpin-head"></span><span class="pushpin-needle"></span>' +
+      '</span>' +
+      '<div class="sticky-note-head">' +
+      '<button type="button" class="task-checkbox sticky-check' +
+      (isCompleting || isCompleted ? ' checked' : '') +
+      '" data-toggle-task="' + safeId + '" aria-label="Selesaikan ' + U.escapeHTML(task.title) + '">' +
+      U.ICONS.check +
+      '</button>' +
+      '<button type="button" class="sticky-pin-btn' + (task.pinned ? ' pinned' : '') + '" data-toggle-pin="' + safeId + '" title="' +
+      (task.pinned ? 'Lepas semat' : 'Sematkan catatan') + '" aria-label="Sematkan">' + U.ICONS.pin + '</button>' +
+      '</div>' +
+      '<div class="sticky-note-title">' + U.escapeHTML(task.title) + '</div>' +
+      (task.notes && task.notes.trim()
+        ? '<p class="sticky-note-excerpt">' + U.escapeHTML(task.notes.trim().slice(0, 110)) + '</p>'
+        : '') +
+      (chkTotal > 0
+        ? '<div class="sticky-note-prog"><span style="width:' + pct + '%"></span></div>'
+        : '') +
+      (tags.length ? '<div class="sticky-note-meta">' + tags.join('') + '</div>' : '') +
+      '</article>'
+    );
+  }
+
+  /* ---------------- Kanban Card & Board Renderer ---------------- */
   function getColumnAccentKey(col) {
     if (!col) return 'custom';
     if (col.isDone || col.id === 'col_done') return 'done';
@@ -9067,12 +10803,35 @@ html[data-theme='light'] .meniscus-tab-label {
     );
   }
 
-  /* ---------------- 1. DASHBOARD VIEW (Personal Header + Live Clock + Progress Ring + Interactive Smart Tiles + 2-Col Calendar/Agenda) ---------------- */
+  /* ---------------- 1. CALENDAR / DASHBOARD VIEW (Pinvale Desk Pad + Tear-Off Sheet + Right Today + Mini Focus) ---------------- */
   function resolveQuickTargetDate(ui, today) {
     if (ui.dashboardQuickPreset === 'today') return today;
     if (ui.dashboardQuickPreset === 'tomorrow') return U.addDaysISO(today, 1);
     if (ui.dashboardQuickPreset === 'nextweek') return U.addDaysISO(today, 7);
     return ui.selectedDate || today;
+  }
+
+  function renderSpiralRingsHTML(count) {
+    var html = '<div class="pad-spiral-rings" aria-hidden="true">';
+    for (var r = 0; r < (count || 9); r++) {
+      html += '<span class="pad-ring"></span>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderTornEdgeSVG() {
+    var pts = [];
+    for (var x = 0; x <= 600; x += 15) {
+      var y = (x / 15) % 2 === 0 ? 14 : 2;
+      pts.push(x + ',' + y);
+    }
+    pts.push('600,18', '0,18');
+    return (
+      '<svg class="tear-edge-svg" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">' +
+      '<polygon points="' + pts.join(' ') + '" fill="var(--bg-canvas)" />' +
+      '</svg>'
+    );
   }
 
   function renderDashboardView() {
@@ -9082,108 +10841,137 @@ html[data-theme='light'] .meniscus-tab-label {
     var todayStats = S.getTodayCompletionStats();
     var liveClockStr = U.formatLiveHeaderClock(new Date());
     var activeTile = ui.dashboardFilter;
+    var selectedDate = ui.selectedDate || today;
+    var subMode = ui.calendarSubMode || 'month';
 
-    var html =
-      '<header class="ios-sticky-header">' +
-      '<div class="ios-sticky-header-inner">' +
-      '<div class="ios-title-block">' +
-      '<h1 class="ios-large-title">Selamat datang, Irfan</h1>' +
-      '<div id="live-clock-text" class="ios-header-sub tabular-nums">' + U.escapeHTML(liveClockStr) + '</div>' +
-      '</div>' +
-      '<div class="ios-header-actions">' +
+    var dashRightHTML =
       '<div class="ios-progress-pill" title="Persentase tugas harian tuntas (' + todayStats.done + '/' + todayStats.total + ')">' +
-      U.progressRingSVG(todayStats.done, todayStats.total, 'var(--accent-logbook)', 20) +
-      '<span class="tabular-nums">' + todayStats.pct + '% tuntas</span>' +
+      U.progressRingSVG(todayStats.done, todayStats.total, 'var(--accent-logbook)', 18) +
+      '<span class="tabular-nums">' + todayStats.pct + '%</span>' +
       '</div>' +
       '<button type="button" class="ios-primary-cta" data-hero-add="true">' +
       '<span class="ios-cta-plus" aria-hidden="true">' + U.ICONS.plus + '</span>' +
-      '<span>Pengingat Baru</span>' +
-      '</button>' +
-      '</div>' +
-      '</div>' +
-      '</header>';
+      '<span>Catatan</span>' +
+      '</button>';
 
-    html += '<div class="ios-page-body">';
+    var html = renderPinvaleHeader(
+      'Fanstodo',
+      '<div id="live-clock-text" class="ios-header-sub tabular-nums">' + U.escapeHTML(liveClockStr) + '</div>',
+      dashRightHTML,
+      false
+    );
 
-    // 4 Interactive iPhone Reminders Smart List Tiles (filter right panel directly)
-    html +=
-      '<section class="smart-tiles-grid" aria-label="Daftar Pintar">' +
-      '<button type="button" class="smart-tile tile-blue' + (activeTile === 'today' ? ' active' : '') + '" data-dashboard-filter="today" aria-pressed="' + (activeTile === 'today') + '">' +
-      '<div class="smart-tile-top">' +
-      '<span class="smart-tile-icon" style="background:var(--accent-today)">' + U.ICONS.today + '</span>' +
-      '<span class="smart-tile-count">' + counts.today + '</span>' +
-      '</div>' +
-      '<span class="smart-tile-label">Hari Ini</span>' +
-      '</button>' +
-      '<button type="button" class="smart-tile tile-red' + (activeTile === 'upcoming' ? ' active' : '') + '" data-dashboard-filter="upcoming" aria-pressed="' + (activeTile === 'upcoming') + '">' +
-      '<div class="smart-tile-top">' +
-      '<span class="smart-tile-icon" style="background:var(--accent-red)">' + U.ICONS.upcoming + '</span>' +
-      '<span class="smart-tile-count">' + counts.upcoming + '</span>' +
-      '</div>' +
-      '<span class="smart-tile-label">Terjadwal</span>' +
-      '</button>' +
-      '<button type="button" class="smart-tile tile-slate' + (activeTile === 'all' ? ' active' : '') + '" data-dashboard-filter="all" aria-pressed="' + (activeTile === 'all') + '">' +
-      '<div class="smart-tile-top">' +
-      '<span class="smart-tile-icon" style="background:var(--accent-slate)">' + U.ICONS.listMode + '</span>' +
-      '<span class="smart-tile-count">' + counts.totalActive + '</span>' +
-      '</div>' +
-      '<span class="smart-tile-label">Semua Aktif</span>' +
-      '</button>' +
-      '<button type="button" class="smart-tile tile-orange' + (activeTile === 'overdue' ? ' active' : '') + '" data-dashboard-filter="overdue" aria-pressed="' + (activeTile === 'overdue') + '">' +
-      '<div class="smart-tile-top">' +
-      '<span class="smart-tile-icon" style="background:var(--accent-orange)">' + U.ICONS.flag + '</span>' +
-      '<span class="smart-tile-count">' + counts.overdue + '</span>' +
-      '</div>' +
-      '<span class="smart-tile-label">Lewat Tenggat</span>' +
-      '</button>' +
-      '</section>';
+    html += '<div class="ios-page-body pinvale-stage-body">';
 
-    // Interactive Monthly Calendar (Clean iOS Transparent Cells + 4px Dots) & Right Agenda Panel (2 Columns)
-    var year = ui.calendarYear;
-    var month = ui.calendarMonth;
-    var selectedDate = ui.selectedDate || today;
-    var monthMap = S.getTasksMapForMonth(year, month);
+    // Left Column: Pinvale Desk Calendar Pad (Month Grid OR Day Tear-Off Sheet)
+    var leftDeskHTML = '';
+    if (subMode === 'sheet') {
+      var parsedSel = U.parseISODate(selectedDate) || new Date();
+      var dayTasks = S.getTasksForCalendarDate(selectedDate);
+      var dayNameFull = U.DAY_FULL_ID[parsedSel.getDay()];
+      var monthYearFull = U.MONTH_FULL_ID[parsedSel.getMonth()] + ' ' + parsedSel.getFullYear();
 
-    var firstOfMonth = new Date(year, month, 1);
-    var startOffset = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
-    var gridStart = new Date(year, month, 1 - startOffset);
+      leftDeskHTML =
+        '<section class="tear-sheet-card" aria-label="Lembar Kalender Sobek">' +
+        renderSpiralRingsHTML(10) +
+        '<div class="tear-sheet-toolbar">' +
+        '<button type="button" class="pad-mode-btn" data-cal-submode="month">' + U.ICONS.chevronLeft + ' <span>Bulan</span></button>' +
+        '<div class="tear-sheet-nav">' +
+        '<button type="button" class="calendar-nav-btn" data-tear-step="-1" aria-label="Hari sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+        '<button type="button" class="calendar-today-btn" data-cal-today="true">Hari Ini</button>' +
+        '<button type="button" class="calendar-nav-btn" data-tear-step="1" aria-label="Sobek ke hari berikutnya">' + U.ICONS.chevronRight + '</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="tear-sheet-body">' +
+        '<div class="tear-sheet-date-col">' +
+        '<div class="tear-sheet-month">' + U.escapeHTML(monthYearFull) + '</div>' +
+        '<div class="tear-sheet-daynum tabular-nums">' + parsedSel.getDate() + '</div>' +
+        '<div class="tear-sheet-weekday">' + U.escapeHTML(dayNameFull) + '</div>' +
+        '</div>' +
+        '<div class="tear-sheet-notes-col">' +
+        (dayTasks.length
+          ? '<div class="tear-notes-grid">' +
+            dayTasks.slice(0, 4).map(function (t) {
+              return renderStickyNote(t, { draggable: false });
+            }).join('') +
+            '</div>'
+          : '<div class="tear-sheet-empty">Belum ada sticky note ditempel untuk tanggal ini.<br/>Tambahkan tugas di panel sebelah kanan.</div>') +
+        '</div>' +
+        '</div>' +
+        renderTornEdgeSVG() +
+        '</section>';
+    } else {
+      var year = ui.calendarYear;
+      var month = ui.calendarMonth;
+      var monthMap = S.getTasksMapForMonth(year, month);
+      var firstOfMonth = new Date(year, month, 1);
+      var startOffset = (firstOfMonth.getDay() + 6) % 7;
+      var gridStart = new Date(year, month, 1 - startOffset);
+      var monthTitle = U.MONTH_FULL_ID[month] + ' ' + year;
+      var weekdayLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 
-    var monthTitle = U.MONTH_FULL_ID[month] + ' ' + year;
-    var weekdayLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+      var cellsHTML = '';
+      for (var i = 0; i < 42; i++) {
+        var cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+        var iso = U.toISODate(cellDate);
+        var isOutside = cellDate.getMonth() !== month;
+        var isToday = iso === today;
+        var isSelected = !activeTile && iso === selectedDate;
+        var cellTasks = isOutside ? S.getTasksForCalendarDate(iso) : (monthMap[iso] || []);
 
-    var cellsHTML = '';
-    for (var i = 0; i < 42; i++) {
-      var cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
-      var iso = U.toISODate(cellDate);
-      var isOutside = cellDate.getMonth() !== month;
-      var isToday = iso === today;
-      var isSelected = !activeTile && iso === selectedDate;
-      var dayTasks = isOutside ? S.getTasksForCalendarDate(iso) : (monthMap[iso] || []);
+        var dotsHTML = '';
+        var miniNoteHTML = '';
+        if (cellTasks.length) {
+          cellTasks.slice(0, 4).forEach(function (t) {
+            var isDone = t.status === 'completed';
+            var isOverdue = !isDone && t.deadline && t.deadline < today;
+            var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
+            dotsHTML += '<span class="calendar-ios-dot' + cls + '"></span>';
+          });
+          var firstActive = cellTasks.find(function (t) { return t.status === 'active'; }) || cellTasks[0];
+          if (firstActive) {
+            miniNoteHTML = '<span class="cal-mini-note note-' + getNoteVariant(firstActive) + '">' + U.escapeHTML(firstActive.title) + '</span>';
+          }
+        }
 
-      var dotsHTML = '';
-      if (dayTasks.length) {
-        dayTasks.slice(0, 4).forEach(function (t) {
-          var isDone = t.status === 'completed';
-          var isOverdue = !isDone && t.deadline && t.deadline < today;
-          var cls = isDone ? ' done' : (isOverdue ? ' overdue' : '');
-          dotsHTML += '<span class="calendar-ios-dot' + cls + '"></span>';
-        });
+        cellsHTML +=
+          '<button type="button" class="calendar-cell' +
+          (isOutside ? ' outside' : '') +
+          (isToday ? ' is-today' : '') +
+          (isSelected ? ' selected' : '') +
+          '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + cellTasks.length + ' tugas)">' +
+          '<span class="calendar-day-num">' + cellDate.getDate() + '</span>' +
+          miniNoteHTML +
+          '<span class="calendar-ios-dots" aria-hidden="true">' + dotsHTML + '</span>' +
+          '</button>';
       }
 
-      cellsHTML +=
-        '<button type="button" class="calendar-cell' +
-        (isOutside ? ' outside' : '') +
-        (isToday ? ' is-today' : '') +
-        (isSelected ? ' selected' : '') +
-        '" data-cal-select="' + iso + '" aria-label="Pilih tanggal ' + iso + ' (' + dayTasks.length + ' pengingat)">' +
-        '<span class="calendar-day-num">' + cellDate.getDate() + '</span>' +
-        '<span class="calendar-ios-dots" aria-hidden="true">' + dotsHTML + '</span>' +
-        '</button>';
+      leftDeskHTML =
+        '<section class="calendar-card desk-pad-card" aria-label="Kalender Bulanan Desk Pad">' +
+        renderSpiralRingsHTML(11) +
+        '<div class="calendar-header">' +
+        '<div class="calendar-title-group">' +
+        '<h2 class="calendar-month-title">' + U.escapeHTML(monthTitle) + '</h2>' +
+        '<button type="button" class="pad-mode-btn" data-cal-submode="sheet" title="Tampilan lembar sobek harian">' +
+        U.ICONS.tearSheet + '<span>Lembar Sobek</span></button>' +
+        '</div>' +
+        '<div class="calendar-nav">' +
+        '<button type="button" class="calendar-nav-btn" data-cal-nav="-1" aria-label="Bulan sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+        '<button type="button" class="calendar-today-btn" data-cal-today="true">Hari Ini</button>' +
+        '<button type="button" class="calendar-nav-btn" data-cal-nav="1" aria-label="Bulan berikutnya">' + U.ICONS.chevronRight + '</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="calendar-weekdays">' +
+        weekdayLabels.map(function (w) { return '<div class="calendar-weekday">' + w + '</div>'; }).join('') +
+        '</div>' +
+        '<div class="calendar-days">' + cellsHTML + '</div>' +
+        '</section>';
     }
 
-    // Right Panel (shows either Smart Filter results or Selected Calendar Date agenda)
+    // Right Column: Today/Agenda Card + Mini Focus Card
     var panelTasks = S.getTasksForDashboardPanel();
     var panelTitle = U.formatTodayHeader(selectedDate);
+    var parsedDayNum = (U.parseISODate(selectedDate) || new Date()).getDate();
     var panelSub = ((U.parseISODate(selectedDate) || new Date()).getFullYear()) + ' · ' + panelTasks.length + ' pengingat';
     var panelActionHTML = '';
 
@@ -9211,13 +10999,22 @@ html[data-theme='light'] .meniscus-tab-label {
       : '<option value="">Tanpa Proyek / Area</option>';
 
     var agendaHTML =
+      '<div class="dashboard-right-stack">' +
       '<aside class="day-agenda-card" aria-label="Agenda dan filter tugas">' +
       '<div class="day-agenda-header">' +
+      '<div class="day-agenda-title-wrap">' +
+      (!activeTile ? '<span class="day-agenda-num-badge tabular-nums">' + parsedDayNum + '</span>' : '') +
       '<div>' +
       '<h2 class="day-agenda-title">' + U.escapeHTML(panelTitle) + '</h2>' +
       '<div class="day-agenda-sub">' + U.escapeHTML(panelSub) + '</div>' +
-      '</div>' +
+      '</div></div>' +
       panelActionHTML +
+      '</div>' +
+      '<div class="agenda-smart-strip" aria-label="Filter Pintar">' +
+      '<button type="button" class="agenda-smart-pill' + (activeTile === 'today' ? ' active' : '') + '" data-dashboard-filter="today">Hari Ini <span class="tabular-nums">' + counts.today + '</span></button>' +
+      '<button type="button" class="agenda-smart-pill' + (activeTile === 'upcoming' ? ' active' : '') + '" data-dashboard-filter="upcoming">Terjadwal <span class="tabular-nums">' + counts.upcoming + '</span></button>' +
+      '<button type="button" class="agenda-smart-pill' + (activeTile === 'all' ? ' active' : '') + '" data-dashboard-filter="all">Semua <span class="tabular-nums">' + counts.totalActive + '</span></button>' +
+      '<button type="button" class="agenda-smart-pill warn' + (activeTile === 'overdue' ? ' active' : '') + '" data-dashboard-filter="overdue">Lewat <span class="tabular-nums">' + counts.overdue + '</span></button>' +
       '</div>';
 
     if (panelTasks.length === 0) {
@@ -9251,34 +11048,170 @@ html[data-theme='light'] .meniscus-tab-label {
 
     agendaHTML += '</aside>';
 
-    html +=
-      '<div class="dashboard-calendar-grid">' +
-      '<section class="calendar-card" aria-label="Kalender Bulanan">' +
-      '<div class="calendar-header">' +
-      '<div class="calendar-title-group">' +
-      '<h2 class="calendar-month-title">' + U.escapeHTML(monthTitle) + '</h2>' +
+    // Mini Focus Card matching bottom-right Pinvale layout
+    var focusSt = Fanstodo.Focus ? Fanstodo.Focus.getState() : { remainingSec: 1500, durationSec: 1500, running: false };
+    var focusClock = Fanstodo.Focus ? Fanstodo.Focus.formatClock(focusSt.remainingSec) : '25:00';
+    agendaHTML +=
+      '<section class="mini-focus-card" aria-label="Ringkasan Sesi Fokus">' +
+      '<div class="mini-focus-info">' +
+      '<span class="mini-focus-label" id="mini-focus-status">' + (focusSt.running ? 'Sesi berjalan' : 'Sesi fokus') + '</span>' +
+      '<strong class="mini-focus-time tabular-nums" id="mini-focus-time">' + focusClock + '</strong>' +
       '</div>' +
-      '<div class="calendar-nav">' +
-      '<button type="button" class="calendar-nav-btn" data-cal-nav="-1" aria-label="Bulan sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
-      '<button type="button" class="calendar-today-btn" data-cal-today="true">Hari Ini</button>' +
-      '<button type="button" class="calendar-nav-btn" data-cal-nav="1" aria-label="Bulan berikutnya">' + U.ICONS.chevronRight + '</button>' +
+      '<div class="mini-focus-actions">' +
+      '<button type="button" class="mini-focus-open-btn" data-nav="focus">Buka Timer</button>' +
+      '<button type="button" class="mini-focus-play-btn' + (focusSt.running ? ' running' : '') + '" data-focus-toggle="true" aria-label="' + (focusSt.running ? 'Jeda timer' : 'Mulai timer') + '">' +
+      (focusSt.running ? U.ICONS.pause : U.ICONS.play) +
+      '</button>' +
       '</div>' +
-      '</div>' +
-      '<div class="calendar-weekdays">' +
-      weekdayLabels.map(function (w) { return '<div class="calendar-weekday">' + w + '</div>'; }).join('') +
-      '</div>' +
-      '<div class="calendar-days">' + cellsHTML + '</div>' +
-      '</section>' +
-      agendaHTML +
-      '</div>';
+      '</section>';
 
+    agendaHTML += '</div>'; // close .dashboard-right-stack
+
+    html += '<div class="dashboard-calendar-grid">' + leftDeskHTML + agendaHTML + '</div>';
     html += '</div>'; // close .ios-page-body
     return html;
   }
 
-  /* ---------------- 2. TO DO VIEW (Sticky Vibrancy Header + Daftar | Papan Toggle) ---------------- */
+  /* ---------------- 2. WEEK PLANNER VIEW (Pinvale 2-Page Spiral Notebook) ---------------- */
+  function renderWeekDayRow(dayObj, tasks, today) {
+    var isToday = dayObj.iso === today;
+    var itemsHTML = tasks.length
+      ? tasks.map(function (t) {
+          var isDone = t.status === 'completed';
+          var safeId = U.escapeHTML(t.id);
+          return (
+            '<div class="week-task-item' + (isDone ? ' is-done' : '') + '" data-task-id="' + safeId + '">' +
+            '<button type="button" class="task-checkbox week-check' + (isDone ? ' checked' : '') +
+            '" data-toggle-task="' + safeId + '" aria-label="Selesaikan ' + U.escapeHTML(t.title) + '">' + U.ICONS.check + '</button>' +
+            '<span class="week-task-title">' + U.escapeHTML(t.title) + '</span>' +
+            (t.pinned ? '<span class="week-pin-dot" title="Diprioritaskan">' + U.ICONS.pin + '</span>' : '') +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="week-empty-line">Tidak ada jadwal</div>';
+
+    return (
+      '<div class="week-day-row' + (isToday ? ' is-today' : '') + '" data-drop-date="' + dayObj.iso + '">' +
+      '<div class="week-day-margin">' +
+      '<span class="week-day-num tabular-nums">' + dayObj.dateNum + '</span>' +
+      '<span class="week-day-name">' + U.escapeHTML(dayObj.dayShort) + '</span>' +
+      '</div>' +
+      '<div class="week-day-lines">' +
+      itemsHTML +
+      '<form class="week-inline-add" data-week-add-form="' + dayObj.iso + '">' +
+      '<input type="text" class="week-inline-input" placeholder="+ Tambah di ' + U.escapeHTML(dayObj.dayShort) + '..." autocomplete="off" />' +
+      '</form>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderWeekView() {
+    var ui = S.getUI();
+    var today = U.todayISO();
+    var days = U.getWeekRangeDates(ui.weekOffset || 0);
+    var first = days[0];
+    var last = days[6];
+    var rangeLabel = first.monthFull === last.monthFull
+      ? first.dateNum + ' – ' + last.dateNum + ' ' + first.monthFull + ' ' + first.year
+      : first.dateNum + ' ' + first.monthShort + ' – ' + last.dateNum + ' ' + last.monthShort + ' ' + last.year;
+
+    var weekTotal = 0;
+    var weekDone = 0;
+    var dayBuckets = days.map(function (d) {
+      var list = S.getTasksForCalendarDate(d.iso);
+      weekTotal += list.length;
+      weekDone += list.filter(function (t) { return t.status === 'completed'; }).length;
+      return { day: d, tasks: list };
+    });
+    var weekPct = weekTotal > 0 ? Math.round((weekDone / weekTotal) * 100) : 0;
+
+    var weekNavHTML =
+      '<div class="calendar-nav">' +
+      '<button type="button" class="calendar-nav-btn" data-week-nav="-1" aria-label="Minggu sebelumnya">' + U.ICONS.chevronLeft + '</button>' +
+      '<button type="button" class="calendar-today-btn" data-week-nav="0">Minggu Ini</button>' +
+      '<button type="button" class="calendar-nav-btn" data-week-nav="1" aria-label="Minggu berikutnya">' + U.ICONS.chevronRight + '</button>' +
+      '</div>';
+
+    var html = renderPinvaleHeader(
+      'Perencana Mingguan',
+      '<div class="ios-header-sub tabular-nums">' + U.escapeHTML(rangeLabel) + '</div>',
+      weekNavHTML,
+      false
+    );
+
+    html += '<div class="ios-page-body pinvale-stage-body">';
+    html += '<div class="week-notebook">';
+
+    // Left page (Mon, Tue, Wed)
+    html += '<section class="week-page week-page-left" aria-label="Senin sampai Rabu">';
+    for (var i = 0; i < 3; i++) {
+      html += renderWeekDayRow(dayBuckets[i].day, dayBuckets[i].tasks, today);
+    }
+    html += '</section>';
+
+    // Center spiral rings
+    html += '<div class="week-spine" aria-hidden="true">';
+    for (var s = 0; s < 14; s++) html += '<span class="week-spine-coil"></span>';
+    html += '</div>';
+
+    // Right page (Thu, Fri, Sat, Sun + Weekly progress)
+    html += '<section class="week-page week-page-right" aria-label="Kamis sampai Minggu">';
+    for (var j = 3; j < 7; j++) {
+      html += renderWeekDayRow(dayBuckets[j].day, dayBuckets[j].tasks, today);
+    }
+    html +=
+      '<div class="week-progress-footer">' +
+      '<div class="week-progress-meta">' +
+      '<span>Progres Mingguan</span>' +
+      '<strong class="tabular-nums">' + weekDone + '/' + weekTotal + ' tuntas (' + weekPct + '%)</strong>' +
+      '</div>' +
+      '<div class="week-progress-track"><span style="width:' + weekPct + '%"></span></div>' +
+      '</div>';
+    html += '</section>';
+
+    html += '</div></div>';
+    return html;
+  }
+
+  /* ---------------- 3. PINBOARD & TO DO VIEW (Sticky Notes | Papan Kanban | Daftar) ---------------- */
+  function renderPinboardGrid(activeTasks, completedTasks) {
+    var html =
+      '<section class="pinboard-surface" aria-label="Papan Tempel Catatan">' +
+      '<form id="pinboard-quick-form" class="pinboard-quick-form">' +
+      '<span class="pinboard-quick-icon" aria-hidden="true">' + U.ICONS.plus + '</span>' +
+      '<input id="pinboard-quick-input" type="text" class="pinboard-quick-input" placeholder="Tempel sticky note baru... (Tekan Enter)" autocomplete="off" />' +
+      '<button type="submit" class="btn-primary">Tempel</button>' +
+      '</form>';
+
+    if (activeTasks.length === 0) {
+      html += renderEmptyState(U.ICONS.pinboard, 'Pinboard masih bersih. Tempel catatan atau tugas di atas.');
+    } else {
+      html += '<div class="pinboard-grid" id="pinboard-grid">';
+      activeTasks.forEach(function (t) {
+        html += renderStickyNote(t, { draggable: true });
+      });
+      html += '</div>';
+    }
+
+    if (completedTasks.length > 0) {
+      html +=
+        '<details class="pinboard-completed-drawer">' +
+        '<summary>Arsip Selesai (' + completedTasks.length + ')</summary>' +
+        '<div class="pinboard-grid is-completed">' +
+        completedTasks.slice(0, 12).map(function (t) {
+          return renderStickyNote(t, { draggable: false });
+        }).join('') +
+        '</div></details>';
+    }
+
+    html += '</section>';
+    return html;
+  }
+
   function renderTodoView() {
     var ui = S.getUI();
+    var mode = ui.displayMode || 'pinboard';
     var isBoard = S.isBoardModeActive();
     var rawAll = S.getRawTasksForView('todo');
     var filteredAll = S.getTasksForTodo(true);
@@ -9287,21 +11220,19 @@ html[data-theme='light'] .meniscus-tab-label {
     var titleText = getActiveViewTitle();
 
     var subtitle = isBoard
-      ? activeTasks.length + ' kartu aktif · seret antar kolom atau ke Done'
-      : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai';
+      ? activeTasks.length + ' kartu aktif · seret antar kolom'
+      : (mode === 'pinboard'
+          ? activeTasks.length + ' catatan ditempel · seret atau klik detail'
+          : activeTasks.length + ' pengingat aktif · ' + completedTasks.length + ' selesai');
 
-    var html =
-      '<header class="ios-sticky-header is-todo-header">' +
-      '<div class="ios-sticky-header-inner">' +
-      '<div class="ios-title-block">' +
-      '<h1 class="ios-large-title">' + U.escapeHTML(titleText) + '</h1>' +
-      '<div class="ios-header-sub">' + U.escapeHTML(subtitle) + '</div>' +
-      '</div>' +
-      renderViewToolbar(true) +
-      '</div>' +
-      '</header>';
+    var html = renderPinvaleHeader(
+      titleText,
+      '<div class="ios-header-sub">' + U.escapeHTML(subtitle) + '</div>',
+      renderViewToolbar(true),
+      true
+    );
 
-    html += '<div class="ios-page-body">';
+    html += '<div class="ios-page-body pinvale-stage-body">';
     html += renderFilterBar(rawAll);
 
     if (isBoard) {
@@ -9310,7 +11241,13 @@ html[data-theme='light'] .meniscus-tab-label {
       return html;
     }
 
-    // List Mode (Apple Reminders Grouped White/Dark Surface with Indented Hairlines & Bottom + Pengingat Baru)
+    if (mode === 'pinboard') {
+      html += renderPinboardGrid(activeTasks, completedTasks);
+      html += '</div>';
+      return html;
+    }
+
+    // List Mode
     var ctxAttrs = 'data-default-bucket="' + (ui.filterDue === 'today' ? 'scheduled' : 'anytime') + '"' +
       (ui.filterDue === 'today' ? ' data-default-when="' + U.todayISO() + '"' : '') +
       (ui.filterProjectId ? ' data-default-project="' + U.escapeHTML(ui.filterProjectId) + '"' : '') +
@@ -9355,6 +11292,104 @@ html[data-theme='light'] .meniscus-tab-label {
     return html;
   }
 
+  /* ---------------- 4. FOCUS TIMER VIEW (Pinvale Mechanical Dial) ---------------- */
+  function renderFocusView() {
+    var st = Fanstodo.Focus
+      ? Fanstodo.Focus.getState()
+      : { durationSec: 1500, remainingSec: 1500, running: false, linkedTaskId: '', sessions: [] };
+    var clockStr = Fanstodo.Focus ? Fanstodo.Focus.formatClock(st.remainingSec) : '25:00';
+    var deg = Math.max(0, Math.min(360, (st.remainingSec / 3600) * 360));
+    var currentMins = Math.round(st.durationSec / 60);
+
+    var activeTasks = S.getState().tasks.filter(function (t) { return t.status === 'active'; });
+    var taskOpts = '<option value="">Sesi Fokus Bebas (tanpa tugas)</option>' +
+      activeTasks.map(function (t) {
+        return '<option value="' + U.escapeHTML(t.id) + '"' + (st.linkedTaskId === t.id ? ' selected' : '') + '>' + U.escapeHTML(t.title) + '</option>';
+      }).join('');
+
+    var ticksHTML = '';
+    for (var i = 0; i < 60; i++) {
+      var isMajor = i % 5 === 0;
+      var angle = i * 6;
+      ticksHTML += '<span class="dial-tick' + (isMajor ? ' major' : '') + '" style="transform:rotate(' + angle + 'deg)"></span>';
+    }
+    var numsHTML = '';
+    for (var n = 0; n < 12; n++) {
+      var val = n * 5;
+      var rad = (n * 30 - 90) * (Math.PI / 180);
+      var rx = 50 + Math.cos(rad) * 39;
+      var ry = 50 + Math.sin(rad) * 39;
+      numsHTML += '<span class="dial-num tabular-nums" style="left:' + rx.toFixed(1) + '%;top:' + ry.toFixed(1) + '%">' + val + '</span>';
+    }
+
+    var sessionsHTML = st.sessions.length
+      ? st.sessions.slice(0, 5).map(function (ses) {
+          return (
+            '<div class="focus-session-row">' +
+            '<span class="focus-session-title">' + U.escapeHTML(ses.taskTitle) + '</span>' +
+            '<span class="focus-session-mins tabular-nums">' + ses.minutes + ' mnt</span>' +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="focus-sessions-empty">Belum ada sesi fokus terekam.</div>';
+
+    var html = renderPinvaleHeader(
+      'Timer Fokus',
+      '<div class="ios-header-sub">Putar atau pilih durasi untuk sesi fokus mendalam</div>',
+      '',
+      false
+    );
+
+    html += '<div class="ios-page-body pinvale-stage-body">';
+    html += '<div class="focus-stage">';
+
+    // Left Mechanical Dial
+    html +=
+      '<section class="focus-dial-card" aria-label="Dial Timer Mekanis">' +
+      '<div class="focus-dial" id="focus-dial-ring" role="slider" aria-label="Atur durasi fokus (menit)" aria-valuemin="1" aria-valuemax="60" aria-valuenow="' + currentMins + '">' +
+      '<div class="focus-dial-wedge" id="focus-dial-wedge" style="background:conic-gradient(var(--accent-today) 0deg ' + deg.toFixed(1) + 'deg, transparent ' + deg.toFixed(1) + 'deg 360deg)"></div>' +
+      '<div class="focus-dial-ticks">' + ticksHTML + '</div>' +
+      '<div class="focus-dial-nums">' + numsHTML + '</div>' +
+      '<div class="focus-dial-knob" id="focus-dial-knob" style="transform:rotate(' + deg.toFixed(1) + 'deg)">' +
+      '<span class="focus-knob-bar"></span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="focus-dial-hint">Klik tepi dial untuk memilih 1–60 menit</div>' +
+      '</section>';
+
+    // Right Focus Control Panel
+    html +=
+      '<section class="focus-control-card" aria-label="Kontrol Sesi Fokus">' +
+      '<div class="focus-card-top">' +
+      '<span class="focus-status-badge' + (st.running ? ' running' : '') + '">' + (st.running ? 'Sedang Fokus' : 'Siap Fokus') + '</span>' +
+      '<div class="focus-presets" data-motion-host="focus-presets">' +
+      [15, 25, 45, 60].map(function (m) {
+        return '<button type="button" class="focus-preset-btn' + (currentMins === m ? ' active' : '') + '" data-focus-mins="' + m + '">' + m + 'm</button>';
+      }).join('') +
+      '</div>' +
+      '</div>' +
+      '<div class="focus-readout tabular-nums" id="focus-readout">' + clockStr + '</div>' +
+      '<div class="focus-working-on">' +
+      '<label for="focus-task-select" class="form-label">Sedang mengerjakan</label>' +
+      '<select id="focus-task-select" class="text-input">' + taskOpts + '</select>' +
+      '</div>' +
+      '<div class="focus-btn-row">' +
+      '<button type="button" class="btn-primary focus-main-btn" data-focus-toggle="true">' +
+      (st.running ? U.ICONS.pause + '<span>Jeda</span>' : U.ICONS.play + '<span>Mulai Fokus</span>') +
+      '</button>' +
+      '<button type="button" class="btn-secondary" data-focus-reset="true">' + U.ICONS.reset + '<span>Reset</span></button>' +
+      (st.linkedTaskId ? '<button type="button" class="btn-secondary" data-focus-complete-task="true">' + U.ICONS.logbook + '<span>Selesai</span></button>' : '') +
+      '</div>' +
+      '<div class="focus-recent-box">' +
+      '<div class="focus-recent-title">Sesi Terbaru</div>' +
+      sessionsHTML +
+      '</div>' +
+      '</section>';
+
+    html += '</div></div>';
+    return html;
+  }
+
   function renderMainView() {
     var canvas = document.getElementById('main-canvas');
     var container = document.getElementById('main-container');
@@ -9369,7 +11404,11 @@ html[data-theme='light'] .meniscus-tab-label {
     }
 
     var view = S.getUI().activeView;
-    var html = view === 'todo' ? renderTodoView() : renderDashboardView();
+    var html;
+    if (view === 'week') html = renderWeekView();
+    else if (view === 'focus') html = renderFocusView();
+    else if (view === 'todo') html = renderTodoView();
+    else html = renderDashboardView();
 
     container.innerHTML = html;
 
@@ -9382,6 +11421,7 @@ html[data-theme='light'] .meniscus-tab-label {
       if (colInp) colInp.focus();
     }
     if (Fanstodo.Motion) Fanstodo.Motion.syncAll();
+    if (Fanstodo.Focus) Fanstodo.Focus.syncLiveElements();
   }
 
   Fanstodo.Render = {
@@ -10288,6 +12328,10 @@ html[data-theme='light'] .meniscus-tab-label {
     if (sidebarDot) {
       sidebarDot.className = 'sheets-status-dot ' + (st.connected ? (st.state || 'synced') : 'disconnected');
     }
+    var topbarDot = document.getElementById('topbar-sync-dot');
+    if (topbarDot) {
+      topbarDot.className = 'sheets-status-dot ' + (st.connected ? (st.state || 'synced') : 'disconnected');
+    }
     if (sidebarStatus) {
       if (!st.connected) {
         sidebarStatus.textContent = 'Mode Lokal · Pengaturan';
@@ -10478,7 +12522,7 @@ html[data-theme='light'] .meniscus-tab-label {
         return;
       }
 
-      var item = e.target.closest('.task-row[draggable="true"], .kanban-card[draggable="true"]');
+      var item = e.target.closest('.task-row[draggable="true"], .kanban-card[draggable="true"], .sticky-note[draggable="true"]');
       if (!item) return;
       drag = { kind: 'task', id: item.getAttribute('data-task-id') };
       item.classList.add('dragging');
@@ -10524,6 +12568,14 @@ html[data-theme='light'] .meniscus-tab-label {
         return;
       }
 
+      // Sticky Note Drop Target (Pinboard)
+      var overNote = e.target.closest('.sticky-note[data-task-id]');
+      if (overNote && overNote.getAttribute('data-task-id') !== drag.id) {
+        var nRect = overNote.getBoundingClientRect();
+        overNote.classList.add(e.clientX > nRect.left + nRect.width / 2 ? 'drag-over-bottom' : 'drag-over-top');
+        return;
+      }
+
       // List Row Drop Target
       var row = e.target.closest('.task-row[data-task-id]');
       if (row && row.getAttribute('data-task-id') !== drag.id) {
@@ -10559,6 +12611,7 @@ html[data-theme='light'] .meniscus-tab-label {
             S.reorderTask(drag.id, null, 'after', { kanbanListId: colId });
           }
         } else {
+          var overNote = e.target.closest('.sticky-note[data-task-id]');
           var row = e.target.closest('.task-row[data-task-id]');
           var section = e.target.closest('[data-drop-section], [data-drop-date]');
           var overrides = {};
@@ -10569,7 +12622,11 @@ html[data-theme='light'] .meniscus-tab-label {
             else if (secType === 'daytime') { overrides.isEvening = false; }
             if (dropDate) overrides.whenDate = dropDate;
           }
-          if (row && row.getAttribute('data-task-id') !== drag.id) {
+          if (overNote && overNote.getAttribute('data-task-id') !== drag.id) {
+            var nRect = overNote.getBoundingClientRect();
+            var nPos = e.clientX > nRect.left + nRect.width / 2 ? 'after' : 'before';
+            S.reorderTask(drag.id, overNote.getAttribute('data-task-id'), nPos, overrides);
+          } else if (row && row.getAttribute('data-task-id') !== drag.id) {
             var rect = row.getBoundingClientRect();
             var position = (e.clientY - rect.top) > rect.height / 2 ? 'after' : 'before';
             S.reorderTask(drag.id, row.getAttribute('data-task-id'), position, overrides);
@@ -10831,6 +12888,7 @@ html[data-theme='light'] .meniscus-tab-label {
           openMobileQuickAdd();
         } else {
           var qa = document.getElementById('calendar-day-add-input') ||
+            document.getElementById('pinboard-quick-input') ||
             document.getElementById('inline-quick-add-input') ||
             document.querySelector('.kanban-quick-input');
           if (qa) qa.focus();
@@ -10840,7 +12898,9 @@ html[data-theme='light'] .meniscus-tab-label {
 
       var viewKeys = {
         '1': 'dashboard',
-        '2': 'todo'
+        '2': 'week',
+        '3': 'todo',
+        '4': 'focus'
       };
       if (viewKeys[e.key]) {
         e.preventDefault();
@@ -10895,6 +12955,18 @@ html[data-theme='light'] .meniscus-tab-label {
           } else {
             S.navigate({ activeView: targetNav });
           }
+          closeSidebar();
+          return;
+        }
+        var jumpTodoSb = e.target.closest('[data-jump-todo]');
+        if (jumpTodoSb) {
+          S.navigate({
+            activeView: 'todo',
+            displayMode: jumpTodoSb.getAttribute('data-jump-todo'),
+            due: 'all',
+            projectId: null,
+            areaId: null
+          });
           closeSidebar();
           return;
         }
@@ -10984,7 +13056,73 @@ html[data-theme='light'] .meniscus-tab-label {
     var main = document.getElementById('main-container');
     if (main) {
       main.addEventListener('click', function (e) {
-        // Calendar Navigation & Date Selection
+        // Floating Liquid Glass Top Bar Actions
+        if (e.target.closest('[data-open-drawer]')) { openSidebar(); return; }
+        if (e.target.closest('[data-open-search]')) { openQuickFind(); return; }
+        if (e.target.closest('[data-open-settings]')) { openSettingsModal(); return; }
+        if (e.target.closest('[data-toggle-theme]') && Fanstodo.App) { Fanstodo.App.toggleQuickTheme(); return; }
+
+        // Top Pinvale Nav Pills & Direct View Links inside main-container
+        var topNavBtn = e.target.closest('[data-nav]');
+        if (topNavBtn) {
+          var tNav = topNavBtn.getAttribute('data-nav');
+          if (tNav === 'todo') {
+            S.navigate({ activeView: 'todo', due: 'all', projectId: null, areaId: null });
+          } else {
+            S.navigate({ activeView: tNav });
+          }
+          return;
+        }
+
+        // Calendar Navigation, Sub-Mode (Month / Tear Sheet), & Date Selection
+        var calSubBtn = e.target.closest('[data-cal-submode]');
+        if (calSubBtn) { S.setCalendarSubMode(calSubBtn.getAttribute('data-cal-submode')); return; }
+        var tearStepBtn = e.target.closest('[data-tear-step]');
+        if (tearStepBtn) {
+          var deltaDay = parseInt(tearStepBtn.getAttribute('data-tear-step'), 10) || 0;
+          var curSel = S.getUI().selectedDate || U.todayISO();
+          S.selectCalendarDate(U.addDaysISO(curSel, deltaDay));
+          return;
+        }
+        var weekNavBtn = e.target.closest('[data-week-nav]');
+        if (weekNavBtn) {
+          var wStep = parseInt(weekNavBtn.getAttribute('data-week-nav'), 10);
+          if (wStep === 0) S.jumpWeekCurrent();
+          else S.shiftWeek(wStep);
+          return;
+        }
+
+        // Focus Timer Actions & Dial Interaction
+        var focusPreset = e.target.closest('[data-focus-mins]');
+        if (focusPreset && Fanstodo.Focus) {
+          Fanstodo.Focus.setMinutes(parseInt(focusPreset.getAttribute('data-focus-mins'), 10));
+          return;
+        }
+        if (e.target.closest('[data-focus-toggle]') && Fanstodo.Focus) {
+          Fanstodo.Focus.toggle();
+          return;
+        }
+        if (e.target.closest('[data-focus-reset]') && Fanstodo.Focus) {
+          Fanstodo.Focus.reset();
+          return;
+        }
+        if (e.target.closest('[data-focus-complete-task]') && Fanstodo.Focus) {
+          var fTaskId = Fanstodo.Focus.getState().linkedTaskId;
+          if (fTaskId) S.toggleTaskCompletion(fTaskId);
+          return;
+        }
+        var dialRing = e.target.closest('#focus-dial-ring');
+        if (dialRing && Fanstodo.Focus) {
+          var dRect = dialRing.getBoundingClientRect();
+          var cx = dRect.left + dRect.width / 2;
+          var cy = dRect.top + dRect.height / 2;
+          var angle = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * (180 / Math.PI);
+          if (angle < 0) angle += 360;
+          var mins = Math.max(1, Math.min(60, Math.round((angle / 360) * 60)));
+          Fanstodo.Focus.setMinutes(mins);
+          return;
+        }
+
         var calNav = e.target.closest('[data-cal-nav]');
         if (calNav) { S.shiftCalendarMonth(parseInt(calNav.getAttribute('data-cal-nav'), 10)); return; }
         if (e.target.closest('[data-cal-today]')) { S.jumpCalendarToday(); return; }
@@ -11031,9 +13169,7 @@ html[data-theme='light'] .meniscus-tab-label {
         var jumpTodo = e.target.closest('[data-jump-todo]');
         if (jumpTodo) {
           var mode = jumpTodo.getAttribute('data-jump-todo');
-          S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
-          S.setDisplayMode(mode === 'board' ? 'board' : 'list');
-          S.setActiveView('todo');
+          S.navigate({ activeView: 'todo', displayMode: mode, due: 'all', projectId: null, areaId: null });
           return;
         }
         var jumpDue = e.target.closest('[data-jump-todo-due]');
@@ -11048,6 +13184,7 @@ html[data-theme='light'] .meniscus-tab-label {
             openMobileQuickAdd();
           } else {
             var qaInput = document.getElementById('calendar-day-add-input') ||
+              document.getElementById('pinboard-quick-input') ||
               document.getElementById('inline-quick-add-input') ||
               document.querySelector('.kanban-quick-input');
             if (qaInput) { qaInput.focus(); qaInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -11168,14 +13305,18 @@ html[data-theme='light'] .meniscus-tab-label {
         var deleteArea = e.target.closest('[data-delete-area]');
         if (deleteArea) { S.deleteArea(deleteArea.getAttribute('data-delete-area')); return; }
 
-        // 8. Select task row OR Kanban card -> Open unified Detail panel
-        var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id]');
+        // 8. Select task row, Kanban card, Sticky Note, or Week item -> Open Detail panel
+        var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id], .sticky-note[data-task-id], .week-task-item[data-task-id]');
         if (cardOrRow) {
           S.selectTask(cardOrRow.getAttribute('data-task-id'));
         }
       });
 
       main.addEventListener('change', function (e) {
+        if (e.target.id === 'focus-task-select' && Fanstodo.Focus) {
+          Fanstodo.Focus.setLinkedTask(e.target.value);
+          return;
+        }
         var moveSel = e.target.closest('[data-quick-move-col]');
         if (moveSel) {
           e.stopPropagation();
@@ -11229,6 +13370,43 @@ html[data-theme='light'] .meniscus-tab-label {
           setTimeout(function () {
             var nextC = document.getElementById('calendar-day-add-input');
             if (nextC) nextC.focus();
+          }, 15);
+          return;
+        }
+
+        // Pinboard Sticky Note Quick-Add
+        if (e.target.id === 'pinboard-quick-form') {
+          e.preventDefault();
+          var pInp = document.getElementById('pinboard-quick-input');
+          if (!pInp || !pInp.value.trim()) return;
+          S.addTask({
+            title: pInp.value.trim(),
+            bucket: 'anytime',
+            pinned: false
+          });
+          setTimeout(function () {
+            var nextP = document.getElementById('pinboard-quick-input');
+            if (nextP) nextP.focus();
+          }, 15);
+          return;
+        }
+
+        // Week Day Row Inline Quick-Add
+        var weekForm = e.target.closest('[data-week-add-form]');
+        if (weekForm) {
+          e.preventDefault();
+          var wDate = weekForm.getAttribute('data-week-add-form');
+          var wInp = weekForm.querySelector('.week-inline-input');
+          if (!wInp || !wInp.value.trim()) return;
+          S.addTask({
+            title: wInp.value.trim(),
+            whenDate: wDate,
+            deadline: wDate,
+            bucket: 'scheduled'
+          });
+          setTimeout(function () {
+            var nextW = document.querySelector('[data-week-add-form="' + wDate + '"] .week-inline-input');
+            if (nextW) nextW.focus();
           }, 15);
           return;
         }
@@ -11641,7 +13819,7 @@ html[data-theme='light'] .meniscus-tab-label {
   var lastKnownToday = U.todayISO();
 
   function getStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
+    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
   }
 
   function getResolvedTheme(pref) {
@@ -11661,7 +13839,7 @@ html[data-theme='light'] .meniscus-tab-label {
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'dark' ? '#000000' : '#F2F2F7');
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#071D16' : '#EBF9F2');
     }
 
     var btn = document.getElementById('theme-toggle-btn');
@@ -11669,6 +13847,10 @@ html[data-theme='light'] .meniscus-tab-label {
       btn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;
       btn.setAttribute('title', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
       btn.setAttribute('aria-label', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
+    }
+    var topThemeBtn = document.querySelector('[data-toggle-theme]');
+    if (topThemeBtn) {
+      topThemeBtn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;
     }
   }
 
@@ -11784,7 +13966,7 @@ html[data-theme='light'] .meniscus-tab-label {
     applyTheme();
 
     var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-    var validHashes = ['dashboard', 'todo'];
+    var validHashes = ['dashboard', 'week', 'todo', 'focus'];
     if (validHashes.indexOf(hash) !== -1) {
       S.setActiveView(hash);
     }
@@ -11793,6 +13975,14 @@ html[data-theme='light'] .meniscus-tab-label {
     if (themeBtn) themeBtn.addEventListener('click', toggleQuickTheme);
 
     S.subscribe(renderAll);
+    if (Fanstodo.Focus) {
+      Fanstodo.Focus.subscribe(function () {
+        var curView = S.getUI().activeView;
+        if (curView === 'focus' || curView === 'dashboard') {
+          R.renderMainView();
+        }
+      });
+    }
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
     if (Fanstodo.Meniscus) Fanstodo.Meniscus.init();

@@ -434,6 +434,10 @@
     if (sidebarDot) {
       sidebarDot.className = 'sheets-status-dot ' + (st.connected ? (st.state || 'synced') : 'disconnected');
     }
+    var topbarDot = document.getElementById('topbar-sync-dot');
+    if (topbarDot) {
+      topbarDot.className = 'sheets-status-dot ' + (st.connected ? (st.state || 'synced') : 'disconnected');
+    }
     if (sidebarStatus) {
       if (!st.connected) {
         sidebarStatus.textContent = 'Mode Lokal · Pengaturan';
@@ -624,7 +628,7 @@
         return;
       }
 
-      var item = e.target.closest('.task-row[draggable="true"], .kanban-card[draggable="true"]');
+      var item = e.target.closest('.task-row[draggable="true"], .kanban-card[draggable="true"], .sticky-note[draggable="true"]');
       if (!item) return;
       drag = { kind: 'task', id: item.getAttribute('data-task-id') };
       item.classList.add('dragging');
@@ -670,6 +674,14 @@
         return;
       }
 
+      // Sticky Note Drop Target (Pinboard)
+      var overNote = e.target.closest('.sticky-note[data-task-id]');
+      if (overNote && overNote.getAttribute('data-task-id') !== drag.id) {
+        var nRect = overNote.getBoundingClientRect();
+        overNote.classList.add(e.clientX > nRect.left + nRect.width / 2 ? 'drag-over-bottom' : 'drag-over-top');
+        return;
+      }
+
       // List Row Drop Target
       var row = e.target.closest('.task-row[data-task-id]');
       if (row && row.getAttribute('data-task-id') !== drag.id) {
@@ -705,6 +717,7 @@
             S.reorderTask(drag.id, null, 'after', { kanbanListId: colId });
           }
         } else {
+          var overNote = e.target.closest('.sticky-note[data-task-id]');
           var row = e.target.closest('.task-row[data-task-id]');
           var section = e.target.closest('[data-drop-section], [data-drop-date]');
           var overrides = {};
@@ -715,7 +728,11 @@
             else if (secType === 'daytime') { overrides.isEvening = false; }
             if (dropDate) overrides.whenDate = dropDate;
           }
-          if (row && row.getAttribute('data-task-id') !== drag.id) {
+          if (overNote && overNote.getAttribute('data-task-id') !== drag.id) {
+            var nRect = overNote.getBoundingClientRect();
+            var nPos = e.clientX > nRect.left + nRect.width / 2 ? 'after' : 'before';
+            S.reorderTask(drag.id, overNote.getAttribute('data-task-id'), nPos, overrides);
+          } else if (row && row.getAttribute('data-task-id') !== drag.id) {
             var rect = row.getBoundingClientRect();
             var position = (e.clientY - rect.top) > rect.height / 2 ? 'after' : 'before';
             S.reorderTask(drag.id, row.getAttribute('data-task-id'), position, overrides);
@@ -977,6 +994,7 @@
           openMobileQuickAdd();
         } else {
           var qa = document.getElementById('calendar-day-add-input') ||
+            document.getElementById('pinboard-quick-input') ||
             document.getElementById('inline-quick-add-input') ||
             document.querySelector('.kanban-quick-input');
           if (qa) qa.focus();
@@ -986,7 +1004,9 @@
 
       var viewKeys = {
         '1': 'dashboard',
-        '2': 'todo'
+        '2': 'week',
+        '3': 'todo',
+        '4': 'focus'
       };
       if (viewKeys[e.key]) {
         e.preventDefault();
@@ -1041,6 +1061,18 @@
           } else {
             S.navigate({ activeView: targetNav });
           }
+          closeSidebar();
+          return;
+        }
+        var jumpTodoSb = e.target.closest('[data-jump-todo]');
+        if (jumpTodoSb) {
+          S.navigate({
+            activeView: 'todo',
+            displayMode: jumpTodoSb.getAttribute('data-jump-todo'),
+            due: 'all',
+            projectId: null,
+            areaId: null
+          });
           closeSidebar();
           return;
         }
@@ -1130,7 +1162,73 @@
     var main = document.getElementById('main-container');
     if (main) {
       main.addEventListener('click', function (e) {
-        // Calendar Navigation & Date Selection
+        // Floating Liquid Glass Top Bar Actions
+        if (e.target.closest('[data-open-drawer]')) { openSidebar(); return; }
+        if (e.target.closest('[data-open-search]')) { openQuickFind(); return; }
+        if (e.target.closest('[data-open-settings]')) { openSettingsModal(); return; }
+        if (e.target.closest('[data-toggle-theme]') && Fanstodo.App) { Fanstodo.App.toggleQuickTheme(); return; }
+
+        // Top Pinvale Nav Pills & Direct View Links inside main-container
+        var topNavBtn = e.target.closest('[data-nav]');
+        if (topNavBtn) {
+          var tNav = topNavBtn.getAttribute('data-nav');
+          if (tNav === 'todo') {
+            S.navigate({ activeView: 'todo', due: 'all', projectId: null, areaId: null });
+          } else {
+            S.navigate({ activeView: tNav });
+          }
+          return;
+        }
+
+        // Calendar Navigation, Sub-Mode (Month / Tear Sheet), & Date Selection
+        var calSubBtn = e.target.closest('[data-cal-submode]');
+        if (calSubBtn) { S.setCalendarSubMode(calSubBtn.getAttribute('data-cal-submode')); return; }
+        var tearStepBtn = e.target.closest('[data-tear-step]');
+        if (tearStepBtn) {
+          var deltaDay = parseInt(tearStepBtn.getAttribute('data-tear-step'), 10) || 0;
+          var curSel = S.getUI().selectedDate || U.todayISO();
+          S.selectCalendarDate(U.addDaysISO(curSel, deltaDay));
+          return;
+        }
+        var weekNavBtn = e.target.closest('[data-week-nav]');
+        if (weekNavBtn) {
+          var wStep = parseInt(weekNavBtn.getAttribute('data-week-nav'), 10);
+          if (wStep === 0) S.jumpWeekCurrent();
+          else S.shiftWeek(wStep);
+          return;
+        }
+
+        // Focus Timer Actions & Dial Interaction
+        var focusPreset = e.target.closest('[data-focus-mins]');
+        if (focusPreset && Fanstodo.Focus) {
+          Fanstodo.Focus.setMinutes(parseInt(focusPreset.getAttribute('data-focus-mins'), 10));
+          return;
+        }
+        if (e.target.closest('[data-focus-toggle]') && Fanstodo.Focus) {
+          Fanstodo.Focus.toggle();
+          return;
+        }
+        if (e.target.closest('[data-focus-reset]') && Fanstodo.Focus) {
+          Fanstodo.Focus.reset();
+          return;
+        }
+        if (e.target.closest('[data-focus-complete-task]') && Fanstodo.Focus) {
+          var fTaskId = Fanstodo.Focus.getState().linkedTaskId;
+          if (fTaskId) S.toggleTaskCompletion(fTaskId);
+          return;
+        }
+        var dialRing = e.target.closest('#focus-dial-ring');
+        if (dialRing && Fanstodo.Focus) {
+          var dRect = dialRing.getBoundingClientRect();
+          var cx = dRect.left + dRect.width / 2;
+          var cy = dRect.top + dRect.height / 2;
+          var angle = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * (180 / Math.PI);
+          if (angle < 0) angle += 360;
+          var mins = Math.max(1, Math.min(60, Math.round((angle / 360) * 60)));
+          Fanstodo.Focus.setMinutes(mins);
+          return;
+        }
+
         var calNav = e.target.closest('[data-cal-nav]');
         if (calNav) { S.shiftCalendarMonth(parseInt(calNav.getAttribute('data-cal-nav'), 10)); return; }
         if (e.target.closest('[data-cal-today]')) { S.jumpCalendarToday(); return; }
@@ -1177,9 +1275,7 @@
         var jumpTodo = e.target.closest('[data-jump-todo]');
         if (jumpTodo) {
           var mode = jumpTodo.getAttribute('data-jump-todo');
-          S.setFilter({ due: 'all', projectId: null, areaId: null, source: 'nav' });
-          S.setDisplayMode(mode === 'board' ? 'board' : 'list');
-          S.setActiveView('todo');
+          S.navigate({ activeView: 'todo', displayMode: mode, due: 'all', projectId: null, areaId: null });
           return;
         }
         var jumpDue = e.target.closest('[data-jump-todo-due]');
@@ -1194,6 +1290,7 @@
             openMobileQuickAdd();
           } else {
             var qaInput = document.getElementById('calendar-day-add-input') ||
+              document.getElementById('pinboard-quick-input') ||
               document.getElementById('inline-quick-add-input') ||
               document.querySelector('.kanban-quick-input');
             if (qaInput) { qaInput.focus(); qaInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -1314,14 +1411,18 @@
         var deleteArea = e.target.closest('[data-delete-area]');
         if (deleteArea) { S.deleteArea(deleteArea.getAttribute('data-delete-area')); return; }
 
-        // 8. Select task row OR Kanban card -> Open unified Detail panel
-        var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id]');
+        // 8. Select task row, Kanban card, Sticky Note, or Week item -> Open Detail panel
+        var cardOrRow = e.target.closest('.task-row[data-task-id], .kanban-card[data-task-id], .sticky-note[data-task-id], .week-task-item[data-task-id]');
         if (cardOrRow) {
           S.selectTask(cardOrRow.getAttribute('data-task-id'));
         }
       });
 
       main.addEventListener('change', function (e) {
+        if (e.target.id === 'focus-task-select' && Fanstodo.Focus) {
+          Fanstodo.Focus.setLinkedTask(e.target.value);
+          return;
+        }
         var moveSel = e.target.closest('[data-quick-move-col]');
         if (moveSel) {
           e.stopPropagation();
@@ -1375,6 +1476,43 @@
           setTimeout(function () {
             var nextC = document.getElementById('calendar-day-add-input');
             if (nextC) nextC.focus();
+          }, 15);
+          return;
+        }
+
+        // Pinboard Sticky Note Quick-Add
+        if (e.target.id === 'pinboard-quick-form') {
+          e.preventDefault();
+          var pInp = document.getElementById('pinboard-quick-input');
+          if (!pInp || !pInp.value.trim()) return;
+          S.addTask({
+            title: pInp.value.trim(),
+            bucket: 'anytime',
+            pinned: false
+          });
+          setTimeout(function () {
+            var nextP = document.getElementById('pinboard-quick-input');
+            if (nextP) nextP.focus();
+          }, 15);
+          return;
+        }
+
+        // Week Day Row Inline Quick-Add
+        var weekForm = e.target.closest('[data-week-add-form]');
+        if (weekForm) {
+          e.preventDefault();
+          var wDate = weekForm.getAttribute('data-week-add-form');
+          var wInp = weekForm.querySelector('.week-inline-input');
+          if (!wInp || !wInp.value.trim()) return;
+          S.addTask({
+            title: wInp.value.trim(),
+            whenDate: wDate,
+            deadline: wDate,
+            bucket: 'scheduled'
+          });
+          setTimeout(function () {
+            var nextW = document.querySelector('[data-week-add-form="' + wDate + '"] .week-inline-input');
+            if (nextW) nextW.focus();
           }, 15);
           return;
         }

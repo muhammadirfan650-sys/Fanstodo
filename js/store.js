@@ -27,8 +27,10 @@
 
   var nowInit = new Date();
   var ui = {
-    activeView: 'dashboard', // 'dashboard' | 'todo'
-    displayMode: 'list',     // 'list' | 'board' (only changes when user clicks Daftar | Papan in To Do)
+    activeView: 'dashboard', // 'dashboard' (Calendar) | 'week' | 'todo' (Pinboard/Board/List) | 'focus'
+    displayMode: 'pinboard', // 'pinboard' | 'board' | 'list'
+    calendarSubMode: 'month', // 'month' | 'sheet'
+    weekOffset: 0,
     calendarYear: nowInit.getFullYear(),
     calendarMonth: nowInit.getMonth(), // 0..11
     selectedDate: U.todayISO(),
@@ -946,9 +948,19 @@
   }
 
   /* ---------------- Navigation, Calendar, & Filter UI Setters ---------------- */
+  var VALID_VIEWS = ['dashboard', 'week', 'todo', 'focus'];
+  function sanitizeViewKey(viewKey) {
+    return VALID_VIEWS.indexOf(viewKey) !== -1 ? viewKey : 'dashboard';
+  }
+
+  function sanitizeDisplayMode(mode) {
+    if (mode === 'board') return 'board';
+    if (mode === 'list') return 'list';
+    return 'pinboard';
+  }
+
   function setActiveView(viewKey) {
-    var target = viewKey === 'todo' ? 'todo' : 'dashboard';
-    ui.activeView = target;
+    ui.activeView = sanitizeViewKey(viewKey);
     ui.focusedTaskId = null;
     ui.addingKanbanCol = false;
     notify({ source: 'nav' });
@@ -957,14 +969,17 @@
   function navigate(opts) {
     var o = opts || {};
     if (o.displayMode !== undefined) {
-      ui.displayMode = o.displayMode === 'board' ? 'board' : 'list';
+      ui.displayMode = sanitizeDisplayMode(o.displayMode);
     }
     if (o.due !== undefined) ui.filterDue = o.due;
     if (o.projectId !== undefined) ui.filterProjectId = o.projectId;
     if (o.areaId !== undefined) ui.filterAreaId = o.areaId;
     if (o.label !== undefined) ui.filterLabel = o.label;
+    if (o.calendarSubMode !== undefined) {
+      ui.calendarSubMode = o.calendarSubMode === 'sheet' ? 'sheet' : 'month';
+    }
     if (o.activeView !== undefined) {
-      ui.activeView = o.activeView === 'todo' ? 'todo' : 'dashboard';
+      ui.activeView = sanitizeViewKey(o.activeView);
     }
     ui.focusedTaskId = null;
     ui.addingKanbanCol = false;
@@ -972,9 +987,24 @@
   }
 
   function setDisplayMode(mode) {
-    ui.displayMode = mode === 'board' ? 'board' : 'list';
+    ui.displayMode = sanitizeDisplayMode(mode);
     ui.addingKanbanCol = false;
     notify({ source: 'mode' });
+  }
+
+  function setCalendarSubMode(subMode) {
+    ui.calendarSubMode = subMode === 'sheet' ? 'sheet' : 'month';
+    notify({ source: 'calendar' });
+  }
+
+  function shiftWeek(delta) {
+    ui.weekOffset += (parseInt(delta, 10) || 0);
+    notify({ source: 'week' });
+  }
+
+  function jumpWeekCurrent() {
+    ui.weekOffset = 0;
+    notify({ source: 'week' });
   }
 
   function setCalendarMonth(year, month) {
@@ -1737,6 +1767,9 @@
     setActiveView: setActiveView,
     navigate: navigate,
     setDisplayMode: setDisplayMode,
+    setCalendarSubMode: setCalendarSubMode,
+    shiftWeek: shiftWeek,
+    jumpWeekCurrent: jumpWeekCurrent,
     setCalendarMonth: setCalendarMonth,
     shiftCalendarMonth: shiftCalendarMonth,
     jumpCalendarToday: jumpCalendarToday,

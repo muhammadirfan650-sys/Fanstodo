@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#071D16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Fanstodo — Manajemen Tugas Minimalis</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Fanstodo — Kalender Sobek, Pinboard &amp; Fokus</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem('fanstodo_theme') || 'light';
+        var pref = localStorage.getItem('fanstodo_theme') || 'dark';
         var resolved = pref === 'system'
           ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : (pref === 'dark' ? 'dark' : 'light');
+          : (pref === 'light' ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', resolved);
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./css/tokens.css?v=10" />
-  <link rel="stylesheet" href="./css/layout.css?v=10" />
-  <link rel="stylesheet" href="./css/components.css?v=10" />
+  <link rel="stylesheet" href="./css/tokens.css?v=11" />
+  <link rel="stylesheet" href="./css/layout.css?v=11" />
+  <link rel="stylesheet" href="./css/components.css?v=11" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -44,7 +44,7 @@
             </div>
             <span class="brand-name">Fanstodo</span>
           </div>
-          <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Tutup navigasi">
+          <button id="sidebar-close-btn" class="icon-btn" type="button" aria-label="Tutup navigasi">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -398,7 +398,7 @@
           <div class="shortcut-item"><span>Buka detail tugas</span><kbd>Enter</kbd></div>
           <div class="shortcut-item"><span>Selesaikan tugas</span><kbd>Space</kbd></div>
           <div class="shortcut-item"><span>Batalkan aksi (Undo)</span><kbd>Ctrl Z</kbd></div>
-          <div class="shortcut-item"><span>Dashboard / To Do</span><kbd>1 – 2</kbd></div>
+          <div class="shortcut-item"><span>Kalender / Minggu / Pinboard / Fokus</span><kbd>1 – 4</kbd></div>
           <div class="shortcut-item"><span>Tutup panel / modal</span><kbd>Esc</kbd></div>
         </div>
       </div>
@@ -425,15 +425,16 @@
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts in clean dependency order (works on file:// and http://) -->
-  <script defer src="./js/utils.js?v=10"></script>
-  <script defer src="./js/security.js?v=10"></script>
-  <script defer src="./js/store.js?v=10"></script>
-  <script defer src="./js/sheets.js?v=10"></script>
-  <script defer src="./js/motion.js?v=10"></script>
-  <script defer src="./js/meniscus.js?v=10"></script>
-  <script defer src="./js/render.js?v=10"></script>
-  <script defer src="./js/detail.js?v=10"></script>
-  <script defer src="./js/interactions.js?v=10"></script>
-  <script defer src="./js/app.js?v=10"></script>
+  <script defer src="./js/utils.js?v=11"></script>
+  <script defer src="./js/security.js?v=11"></script>
+  <script defer src="./js/store.js?v=11"></script>
+  <script defer src="./js/sheets.js?v=11"></script>
+  <script defer src="./js/focus.js?v=11"></script>
+  <script defer src="./js/motion.js?v=11"></script>
+  <script defer src="./js/meniscus.js?v=11"></script>
+  <script defer src="./js/render.js?v=11"></script>
+  <script defer src="./js/detail.js?v=11"></script>
+  <script defer src="./js/interactions.js?v=11"></script>
+  <script defer src="./js/app.js?v=11"></script>
 </body>
 </html>

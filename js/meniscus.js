@@ -10,11 +10,11 @@
   var S = Fanstodo.Store;
 
   var TABS = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'dashboard', rgb: [132, 204, 22], fg: '#052E16' },
-    { id: 'list',      label: 'Daftar',    icon: 'listMode',  rgb: [250, 204, 21], fg: '#422006' },
-    { id: 'today',     label: 'Hari Ini',  icon: 'today',     rgb: [251, 146, 60], fg: '#431407' },
-    { id: 'board',     label: 'Papan',     icon: 'boardMode', rgb: [56, 189, 248], fg: '#082F49' },
-    { id: 'upcoming',  label: 'Terjadwal', icon: 'upcoming',  rgb: [244, 63, 94],  fg: '#FFFFFF' }
+    { id: 'dashboard', label: 'Kalender', icon: 'dashboard', rgb: [94, 190, 151],  fg: '#071D16' },
+    { id: 'week',      label: 'Minggu',   icon: 'week',      rgb: [46, 204, 143],  fg: '#052E16' },
+    { id: 'pinboard',  label: 'Pinboard', icon: 'pinboard',  rgb: [250, 204, 21],  fg: '#422006' },
+    { id: 'board',     label: 'Papan',    icon: 'boardMode', rgb: [110, 231, 183], fg: '#064E3B' },
+    { id: 'focus',     label: 'Fokus',    icon: 'focus',     rgb: [214, 247, 232], fg: '#071D16' }
   ];
 
   var BAR_HEIGHT = 60;
@@ -138,25 +138,27 @@
 
   function resolveTabIdxFromStore() {
     var ui = S.getUI();
-    if (ui.activeView !== 'todo') return 0; // Dashboard
-    if (ui.displayMode === 'board') return 3; // Papan
-    if (ui.filterDue === 'today') return 2; // Hari Ini
-    if (ui.filterDue === 'upcoming') return 4; // Terjadwal
-    return 1; // Daftar
+    if (ui.activeView === 'week') return 1;
+    if (ui.activeView === 'focus') return 4;
+    if (ui.activeView === 'todo') {
+      if (ui.displayMode === 'board') return 3;
+      return 2; // Pinboard / Daftar
+    }
+    return 0; // Kalender (Dashboard)
   }
 
   function applyTabAction(idx) {
     var tab = TABS[idx] || TABS[0];
     if (tab.id === 'dashboard') {
       S.navigate({ activeView: 'dashboard' });
-    } else if (tab.id === 'list') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'all', projectId: null, areaId: null });
-    } else if (tab.id === 'today') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'today', projectId: null, areaId: null });
+    } else if (tab.id === 'week') {
+      S.navigate({ activeView: 'week' });
+    } else if (tab.id === 'pinboard') {
+      S.navigate({ activeView: 'todo', displayMode: 'pinboard', due: 'all', projectId: null, areaId: null });
     } else if (tab.id === 'board') {
       S.navigate({ activeView: 'todo', displayMode: 'board', due: 'all', projectId: null, areaId: null });
-    } else if (tab.id === 'upcoming') {
-      S.navigate({ activeView: 'todo', displayMode: 'list', due: 'upcoming', projectId: null, areaId: null });
+    } else if (tab.id === 'focus') {
+      S.navigate({ activeView: 'focus' });
     }
   }
 
@@ -192,6 +194,7 @@
 
     var d = buildBarPath(state.width, BAR_HEIGHT, bx, state.meltDepth);
     dom.barPath.setAttribute('d', d);
+    if (dom.clipPath) dom.clipPath.setAttribute('d', d);
     if (dom.barStroke) dom.barStroke.setAttribute('d', d);
 
     if (dom.gooNeck) {
@@ -211,10 +214,12 @@
     dom.bead.style.transform =
       'translate3d(' + (bx - BEAD_R).toFixed(2) + 'px, ' + beadY.toFixed(2) + 'px, 0) ' +
       'scale(' + scaleX.toFixed(3) + ', ' + scaleY.toFixed(3) + ')';
-    dom.bead.style.background = rgbString(rgb);
+    dom.bead.style.background =
+      'radial-gradient(circle at 32% 24%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.08) 44%, rgba(7,29,22,0.16) 100%), ' +
+      rgbString(rgb);
     dom.bead.style.color = tab.fg;
     dom.bead.style.boxShadow =
-      '0 8px 22px ' + rgbString(rgb, 0.42) + ', inset 0 1px 1px rgba(255,255,255,0.45)';
+      '0 10px 26px ' + rgbString(rgb, 0.48) + ', inset 0 1.5px 1.5px rgba(255,255,255,0.72), inset 0 -2px 4px rgba(7,29,22,0.22)';
 
     if (state.hoverIdx !== hoverIdx || !dom.beadIcon.innerHTML) {
       state.hoverIdx = hoverIdx;
@@ -323,7 +328,18 @@
       '<path class="meniscus-goo-neck"></path>' +
       '</g>' +
       '</svg>' +
+      '<div class="meniscus-glass-backing" aria-hidden="true"></div>' +
       '<svg class="meniscus-bar-svg" aria-hidden="true">' +
+      '<defs>' +
+      '<clipPath id="meniscus-bar-clip" clipPathUnits="userSpaceOnUse">' +
+      '<path class="meniscus-clip-path"></path>' +
+      '</clipPath>' +
+      '<linearGradient id="meniscus-rim-grad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="rgba(214,247,232,0.52)" />' +
+      '<stop offset="48%" stop-color="rgba(94,190,151,0.14)" />' +
+      '<stop offset="100%" stop-color="rgba(214,247,232,0.22)" />' +
+      '</linearGradient>' +
+      '</defs>' +
       '<path class="meniscus-bar-fill"></path>' +
       '<path class="meniscus-bar-stroke"></path>' +
       '</svg>' +
@@ -341,6 +357,7 @@
       gooSvg: root.querySelector('.meniscus-goo-svg'),
       gooNeck: root.querySelector('.meniscus-goo-neck'),
       barPath: root.querySelector('.meniscus-bar-fill'),
+      clipPath: root.querySelector('.meniscus-clip-path'),
       barStroke: root.querySelector('.meniscus-bar-stroke'),
       bead: root.querySelector('#meniscus-bead'),
       beadIcon: root.querySelector('.meniscus-bead-icon'),

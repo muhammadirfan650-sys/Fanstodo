@@ -15,7 +15,7 @@
   var lastKnownToday = U.todayISO();
 
   function getStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
+    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
   }
 
   function getResolvedTheme(pref) {
@@ -35,7 +35,7 @@
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'dark' ? '#000000' : '#F2F2F7');
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#071D16' : '#EBF9F2');
     }
 
     var btn = document.getElementById('theme-toggle-btn');
@@ -43,6 +43,10 @@
       btn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;
       btn.setAttribute('title', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
       btn.setAttribute('aria-label', resolved === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
+    }
+    var topThemeBtn = document.querySelector('[data-toggle-theme]');
+    if (topThemeBtn) {
+      topThemeBtn.innerHTML = resolved === 'dark' ? U.ICONS.sun : U.ICONS.moon;
     }
   }
 
@@ -158,7 +162,7 @@
     applyTheme();
 
     var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-    var validHashes = ['dashboard', 'todo'];
+    var validHashes = ['dashboard', 'week', 'todo', 'focus'];
     if (validHashes.indexOf(hash) !== -1) {
       S.setActiveView(hash);
     }
@@ -167,6 +171,14 @@
     if (themeBtn) themeBtn.addEventListener('click', toggleQuickTheme);
 
     S.subscribe(renderAll);
+    if (Fanstodo.Focus) {
+      Fanstodo.Focus.subscribe(function () {
+        var curView = S.getUI().activeView;
+        if (curView === 'focus' || curView === 'dashboard') {
+          R.renderMainView();
+        }
+      });
+    }
     if (Fanstodo.Sheets) Fanstodo.Sheets.init();
     I.init();
     if (Fanstodo.Meniscus) Fanstodo.Meniscus.init();
